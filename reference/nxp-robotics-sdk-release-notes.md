@@ -30,6 +30,26 @@ new features introduced, and the known limitations for that specific version.
 
 ## Releases
 
+### v0.8.0
+
+#### Overview
+
+TODO
+
+#### Software components & versions
+
+TODO
+
+#### Supported platforms & capabilities
+
+#### New features
+
+**Robotics SDK**
+
+- Removed "--no-venv" build option. This has been a no-op for a while now.
+- Removed "--skip-preflight" build option. It is assumed that all packages
+are already present on the build machine (handled via Docker builds).
+
 ### v0.7.0
 
 #### Overview

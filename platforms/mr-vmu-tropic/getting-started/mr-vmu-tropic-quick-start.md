@@ -34,7 +34,9 @@ For MR-VMU-Tropic the platform is `mr-vmu-tropic`. Run `west sdk list` for the a
 - `<west topdir>/bin/mr-vmu-tropic/nxp_mr-tropic_default.bin` — application firmware (@ `0x70020000`)
 - `<west topdir>/bin/mr-vmu-tropic/nxp_mr-tropic_default.px4` — PX4 firmware container (for QGroundControl / PX4 uploader)
 
-## Flash with LinkServer
+## Booting with PX4:
+
+### First time boot: Flash with LinkServer
 
 Use this route for the initial bring-up — it programs the PX4 bootloader (needed only once, on a blank board) and, optionally, a first application image directly to QSPI. Once the bootloader is present, prefer the [PX4 firmware upload](#flash-the-px4-application-recommended) route below for routine application updates.
 
@@ -58,7 +60,7 @@ The LinkServer can be installed from [here](https://www.nxp.com/design/design-ce
 
    Reset the board; the bootloader chainloads the app at `0x70020000`.
 
-## Flash the PX4 application (recommended)
+### Flash the PX4 application (recommended)
 
 Once the PX4 bootloader is on the board, PX4 firmware is delivered as a `.px4` container (`nxp_mr-tropic_default.px4`) and uploaded over USB — no debug probe needed. The board's PX4 bootloader accepts the upload when the board is (re)connected; the uploader waits for it and resets automatically.
 
@@ -78,27 +80,85 @@ Once the PX4 bootloader is on the board, PX4 firmware is delivered as a `.px4` c
 
 > ℹ️ The `.px4` container carries the same signed application as `nxp_mr-tropic_default.bin`; use the `.px4` upload path for day-to-day PX4 updates and the LinkServer `.bin` path only when it is necessary to (re)install the bootloader or recover a bricked board.
 
-## Erase all flash (recovery)
 
-```sh
-LinkServer flash MIMXRT1064xxxxA:EVK-MIMXRT1064 erase
-```
-
-Use this to wipe the QSPI flash before a clean re-flash.
-
-## Zephyr
+## Booting with Zephyr:
 
 The MR-VMU-Tropic platform also publishes Zephyr sample images for board bring-up and peripheral checks:
 
 ```
-<west topdir>/bin/mr-vmu-tropic/zephyr/<sample>/zephyr.bin
+<west topdir>/bin/mr-vmu-tropic/zephyr/<sample>/zephyr.signed.bin
 ```
 
 where `<sample>` is any one of `hello_world`, `gpio`, `bmi08x_icm45686`, `bmm350`, `bmp390`, `pwmLED`, `can`, `sdcard`, `dhcpv4_client`, `usb`, `watchdog`, `rtc`.
 
-Flash one with the same LinkServer command, at the flash base:
+### First time boot: Flash MCUBoot with LinkServer
+
+Use this route for the **initial bring-up**: it programs the McuBoot bootloader (needed only once, on a blank board).
+
+   ```sh
+   LinkServer flash MIMXRT1064xxxxA:EVK-MIMXRT1064 load --addr 0x70000000 nxp_mr_tropic_mcuboot.bin
+   ```
+
+### Flash the Zephyr application
+
+After the very first image upload and boot, there are 2 ways to update the M7 application image in flash memory: 
+* On the J1 USB port, using a [Mcumgr](https://docs.zephyrproject.org/latest/services/device_mgmt/mcumgr.html) client (**recommended**)
+* On the J3 Debug port using MCU Link debugger and the Linkserver app
+
+#### Flash the application using an Mcumgr client
+
+This method assumes the MCUboot binary has already been loaded in flash (see [First time boot: Flash MCUBoot with LinkServer](#first-time-boot-flash-mcuboot-with-linkserver)).
+In this setup the M7 core starts executing MCUboot immediately upon power-on or reset. MCUboot is configured to enter serial recovery mode (DFU) over the serial port: it waits up to 5 seconds 
+(BOOT_SERIAL_WAIT_FOR_DFU_TIMEOUT) for a client connection before booting the existing flash image (if that exists). The output on the serial console should look like this:
+<p align="left">
+  <img src="../../common/resources/mcuboot_dfu_console.png" alt="MCUboot DFU console" width="600">
+</p>
+
+During this interval the user can connect from the host PC using one of the clients available in the open-source community.
+Current deployment has been tested with [mcumgr-client](https://github.com/vouch-opensource/mcumgr-client) and [smpmgr](https://pypi.org/project/smpmgr/).
+
+**Flashing with mcumgr-client**
+
+1. Download and install the mcumgr-client on your Linux host using [these instructions] (https://github.com/vouch-opensource/mcumgr-client#download)
+2. Run the client from the command line:
+
+	```sh
+	sudo <your-path-to>/mcumgr-client -d <your-serial-port> -b 115200 upload /<your-path-to-M7-image>/zephyr.signed.bin
+	```
+
+3. Reboot. 
+
+**Flashing with smpmgr**
+
+1. Install the client on Windows or Linux using pip:
+	
+	```sh
+	pip install smpmgr
+	```
+
+2. Run the client from the command line:
+
+	```sh
+	smpmgr --port <your-serial-port> --baudrate 115200 image upload /<your-path-to-M7-image>/zephyr.signed.bin
+	```
+
+> ℹ️ <your-serial-port> would be COM<n> on Windows, or /dev/ttyACM<n> on Linux
+> ℹ️ On Linux you might need to run the command with sudo -E env PATH="$PATH" 
+
+3. Reboot.
+
+#### Flashing with Linkserver
+
+Connect the debug probe on the J3 port and load the image with LinkServer command:
 
 ```sh
-LinkServer flash MIMXRT1064xxxxA:EVK-MIMXRT1064 load \
-    --addr 0x70000000 zephyr.bin
+LinkServer flash MIMXRT1064xxxxA:EVK-MIMXRT1064 load --addr 0x70020000 zephyr.signed.bin
+```
+
+## Erase all flash (recovery)
+
+Use this to wipe the QSPI flash before a clean re-flash.
+
+```sh
+LinkServer flash MIMXRT1064xxxxA:EVK-MIMXRT1064 erase
 ```

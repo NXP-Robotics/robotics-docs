@@ -95,28 +95,85 @@ Example:
 <img src="resources/hardware-setup.png" alt="hardware-setup" width="50%">
 
 
-## Flash with LinkServer
-The LinkServer can be installed from [here](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/linkserver-for-microcontrollers:LINKSERVER). Make sure it is installed correctly and visible by running `LinkServer -v` on a terminal.
+## Flashing and booting 
 
+### First time boot: Flash MCUboot with LinkServer
+
+Use these instruction for the **initial board bring-up**, to program the MCUboot bootloader (needed only once, on a blank board).
+
+The LinkServer can be installed from [here](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/linkserver-for-microcontrollers:LINKSERVER). Make sure it is installed correctly and visible by running `LinkServer -v` on a terminal.
 It is possible to update the firmware of the MCU-Link-MR debugger before flashing, in order to detect the connection properly. To do so, follow the steps from the official documentation.
 
-Open a terminal and follow these steps in order to flash the MR-MCXN-T1:
-
-1. Flash the bootloader
+Open a terminal and type:
 
    ```sh
    LinkServer flash MCXN947 load --addr 0x10000000 mcuboot.bin
    ```
 
-2. Flash the signed app into slot0
+
+### Flash the Zephyr application
+
+After the very first image upload and boot, there are 2 ways to update the M33 application image in flash memory: 
+* On the USB port, using a [MCUmgr](https://docs.zephyrproject.org/latest/services/device_mgmt/mcumgr.html) client (**recommended**)
+* On the Debug port using MCU Link debugger and the Linkserver app
+
+#### Flash the application using an MCUmgr client
+
+This method assumes the MCUboot binary has already been loaded in flash (see [First time boot: Flash MCUboot with LinkServer](#first-time-boot-flash-mcuboot-with-linkserver)).
+In this setup the M33 core 0 starts executing MCUboot immediately upon power-on or reset. MCUboot is configured to enter serial recovery mode (DFU) over the serial port: it waits up to 5 seconds 
+(BOOT_SERIAL_WAIT_FOR_DFU_TIMEOUT) for a client connection before booting the existing flash image (if that exists). The output on the serial console should look like this:
+<p align="left">
+  <img src="../../common/resources/mcuboot_dfu_console.png" alt="MCUboot DFU console" width="600">
+</p>
+
+During this interval the user can connect from the host PC using one of the clients available in the open-source community.
+Current deployment has been tested with [mcumgr-client](https://github.com/vouch-opensource/mcumgr-client) and [smpmgr](https://pypi.org/project/smpmgr/).
+
+**Flashing with mcumgr-client**
+
+1. Download and install the mcumgr-client on your Linux host using [these instructions](https://github.com/vouch-opensource/mcumgr-client#download)
+2. Run the client from the command line:
+
+	```sh
+	sudo <your-path-to>/mcumgr-client -d <your-serial-port> -b 115200 upload /<your-path-to-M33-image>/zephyr.signed.bin
+	```
+
+3. Reboot. MCUboot boots, validates the slot0 image, and chainloads it; application output appears on the CDC-ACM console.
+
+**Flashing with smpmgr**
+
+1. Install the client on Windows or Linux using pip:
+	
+	```sh
+	pip install smpmgr
+	```
+
+2. Run the client from the command line:
+
+	```sh
+	smpmgr --port <your-serial-port> --baudrate 115200 image upload /<your-path-to-M33-image>/zephyr.signed.bin
+	```
+
+> ℹ️ <your-serial-port> would be COM<n> on Windows, or /dev/ttyACM<n> on Linux
+> ℹ️ On Linux you might need to run the command with sudo -E env PATH="$PATH" 
+
+3. Reboot. MCUboot boots, validates the slot0 image, and chainloads it; application output appears on the CDC-ACM console.
+
+#### Flashing with Linkserver
+
+1. Connect the debug probe and load the signed app into slot0 with LinkServer command:
 
    ```sh
    LinkServer flash MCXN947 load --addr 0x1001C000 zephyr.signed.bin
    ```
 
-   Use the absolute address (flash base + slot offset), not the bare partition offset. On Windows the LinkServer path is e.g. `C:\NXP\LinkServer_26.6.137\LinkServer`.
+> ⚠ Use the **absolute** address (flash base + slot offset), not the bare partition offset. On Windows the LinkServer path is e.g. `C:\NXP\LinkServer_26.6.137\LinkServer`.
 
-3. Watch the MCU-Link-MR console for serial output (using a serial terminal at 115200 baudrate):
+2. Reboot. Watch the MCU-Link-MR console for serial output
+
+   ```sh
+   screen /dev/ttyACM0 115200      # or: minicom / tio / picocom
+   ```
 
    MCUboot boots, validates the slot0 image, and chainloads it; sample output appears on the CDC-ACM console.
 

@@ -91,7 +91,59 @@ Set boot switch SW2 before powering the board (and before attaching any ARA M.2 
 
 See [Flashing the Cortex-A Linux Image](../user-manual/configuring-the-hardware.md#flashing-the-cortex-a-linux-image) for full details.
 
-## Flash the Cortex-M RTOS firmware (pyOCD)
+## Cortex-M firmware update
+
+After the very first image upload and boot (using uuu), there are 2 ways to update the M7 application image in flash memory: 
+* On the J6 serial port, using [MCUmgr](https://docs.zephyrproject.org/latest/services/device_mgmt/mcumgr.html) client (**recommended**)
+* On the J7 Debug port using MCU Link debugger
+
+### Flash the Cortex-M RTOS firmware using an MCUmgr client
+
+This method assumes the "System Monitor" binary (for the M33 core) and the MCUboot binary (for the M7 core) have already been loaded in eMMC or SD card (as part of the initial boot image, loaded using uuu).
+In this setup the M7 starts executing MCUboot immediately upon power-on or reset. MCUboot is configured to enter serial recovery mode (DFU) over the serial port: it waits up to 5 seconds 
+(BOOT_SERIAL_WAIT_FOR_DFU_TIMEOUT) for a client connection before booting the existing flash image (if that exists). The output on the serial console should look like this:
+<p align="left">
+  <img src="../../common/resources/mcuboot_dfu_console.png" alt="MCUboot DFU console" width="600">
+</p>
+
+During this interval the user can connect from the host PC using one of the clients available in the open-source community.
+Current deployment has been tested with [mcumgr-client](https://github.com/vouch-opensource/mcumgr-client) and [smpmgr](https://pypi.org/project/smpmgr/).
+
+**Flashing with mcumgr-client**
+
+1. Download and install the mcumgr-client on your Linux host using [these instructions](https://github.com/vouch-opensource/mcumgr-client#download)
+2. Run the client from the command line:
+
+	```sh
+	sudo <your-path-to>/mcumgr-client -d <your-serial-port> -b 921600 upload --slot 0 /<your-path-to-M7-image>/nxp_imx95_default.mcuboot.bin
+	```
+
+3. Wait for approximately 90 seconds for the upload to complete
+4. Reboot. Now the M7 RTOS shell is reachable from the board's Linux console on `/dev/ttynsh`:
+
+   ```sh
+   picocom /dev/ttynsh
+   ```
+**Flashing with smpmgr**
+
+1. Install the client using pip:
+	
+	```sh
+	pip install smpmgr
+    ```
+2. Run the client from the command line:
+
+	```sh
+	smpmgr --port <your-serial-port> --baudrate 921600 image upload /<your-path-to-M7-image>/nxp_imx95_default.mcuboot.bin
+	```
+
+> ℹ️ <your-serial-port> would be COM<n> on Windows, or /dev/ttyUSB<n> on Linux
+> ℹ️ On Linux you might need to run the command with sudo -E env PATH="$PATH" 
+
+3. Wait for approximately 100 seconds for the upload to complete
+4. Reboot. Now the M7 RTOS shell is reachable from the board's Linux console on `/dev/ttynsh`:
+   
+### Flash the Cortex-M RTOS firmware using pyOCD and JTAG probe
 
 1. Clone the NXP-Robotics pyOCD fork (the i.MX95 target is not in mainline pyOCD):
 

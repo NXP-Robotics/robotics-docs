@@ -83,7 +83,7 @@ The following table lists the versions of the main software components integrate
 | Real-time | Cerebri (CogniPilot) | ZROS integration apps | MR-MCXN-T1 shield nodes (OFLO, GNSS, IO) |
 | Real-time | ESC firmware (AM32) | 2.20 | MR-ESC-AM32 |
 | Compute | eIQ Neutron SDK | 3.1.2 | Neutron NPU inference stack (MR-NavQ95) |
-| Compute | Ara SDK | 2.1.1 | ARA240 NPU runtime (rt-ara-sdk, MR-NavQ95) |
+| Compute | Ara SDK | 3.0 | ARA240 NPU runtime (rt-sdk-ara2, MR-NavQ95) |
 
 #### Supported platforms and capabilities
 
@@ -174,8 +174,8 @@ Hardware
   (real-time) and A55 (application) cores; achieving functional-safety compliance may require
   software changes, including redesign of selected components and interfaces. (TARS-400)
 - Thermal Management: System designers should account for overall thermal management. In particular,
-  Ara240 modules require active cooling and include a separate 5V cooling fan with its own connector.
-  When an Ara240 DNPU is running inference workloads, it generates heat that, if not adequately
+  ARA240 modules require active cooling and include a separate 5V cooling fan with its own connector.
+  When an ARA240 DNPU is running inference workloads, it generates heat that, if not adequately
   managed, can raise the temperature of the i.MX95 on the MR-NavQ95 board. The MPU is configured to
   activate thermal protection at approximately 85 °C, allowing the i.MX95 to reduce its clock
   frequency and prevent overheating. This expected behavior may reduce performance during sustained
@@ -184,7 +184,7 @@ Hardware
   deployment. In enclosed or stationary installations with limited airflow, consider cooling fans or
   other active cooling to provide sufficient airflow and keep the board below its throttling
   threshold, thereby maintaining full inference performance. (TARS-476, TARS-490)
-- Ara240 cable adapter for NavQ95: The cooling fan on the current ARA2-M2-16G-GT (Ara240 16 GB M.2
+- ARA240 cable adapter for NavQ95: The cooling fan on the current ARA2-M2-16G-GT (ARA240 16 GB M.2
   Module) EVK can be powered from any suitable 5V source in the system. For convenience, a cable
   adapter is available from NXP and listed as an accessory on the MR-NavQ95-KIT webpage.
   P/N: MR-NAVQ95-FANCB

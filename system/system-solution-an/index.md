@@ -57,7 +57,7 @@ software domains running across one or more boards:
 - Compute domain (Linux / Application Processor) — the high-level
   "brain": ROS 2, the camera and vision pipeline, on-device AI
   inference, and connectivity. This runs on the Cortex-A cores of the
-  MR-NavQ95 (i.MX 95), optionally accelerated by an Ara240 vision-AI NPU
+  MR-NavQ95 (i.MX 95), optionally accelerated by an ARA240 vision-AI NPU
   module.
 
 - Real-time domain (RTOS / firmware) — the deterministic "reflexes":
@@ -304,7 +304,7 @@ different purposes:
 
 - Conceptual view (Figure 7) — shows the logical stages (capture,
   inference, post-process) and where inference is offloaded (Neutron NPU
-  or Ara240). Use it to understand the flow at a glance and to see the
+  or ARA240). Use it to understand the flow at a glance and to see the
   accelerator choice.
 
 - Concrete pipeline view (Figure 8) — shows an actual GStreamer /

@@ -3,7 +3,7 @@
 ## Introduction
 
 This application note describes the hardware video and JPEG codecs of the
-**MR-NavQ95**. The VPU is part of
+MR-NavQ95. The VPU is part of
 the i.MX&nbsp;95 itself, so the capabilities and most figures also apply to other
 i.MX&nbsp;95 boards running a similar software stack.
 
@@ -34,7 +34,7 @@ measurements.
 |---|---|
 | Codecs (decode and encode) | H.264 Baseline, Constrained Baseline, Main, High up to Level 5.2; HEVC Main up to Level 5.1 |
 | Not supported | VP8, VP9, MPEG-2, MPEG-4, VC-1; 10-bit decoding (HEVC Main10, H.264 High10) |
-| Total capacity | 4K at 60 fps, **shared by all decoders and encoders**; up to 32 instances |
+| Total capacity | 4K at 60 fps, shared by all decoders and encoders; up to 32 instances |
 | Resolution | decoder 64x64 to 4096x4096, encoder 256x128 to 4096x4096 |
 | Decoder output | NV12, I420, NV21; downscaling during decode, down to 1/8 |
 | Encoder input | NV12 (native), I420, NV21, P010 (10-bit), YUV 4:2:2 (Y42B, NV16, YUY2), YUV 4:4:4 (NV24), RGB (RGBA, BGRx) |
@@ -42,7 +42,7 @@ measurements.
 | Encoder limits | no B-frames, no interlaced video, no long-term reference frames |
 | JPEG (separate mxc-jpeg block) | JPEG and Motion JPEG, YUV / RGB / grayscale, encoder up to 8192x8192, up to 4 streams |
 
-**B-frames:** the encoder never produces B-frames, so each input frame gives one
+B-frames: the encoder never produces B-frames, so each input frame gives one
 output frame, in order. The decoder does support B-frames, but it has to reorder
 them, and that raises decode latency from ~3 ms to ~69 ms at 1080p30. Streams
 encoded by this VPU are therefore always low-latency to decode.
@@ -62,7 +62,7 @@ automatically.
 
 All pipelines below were run on MR-NavQ95 for this note; only the file names
 have been changed. Three elements are there only for the measurement and can be
-removed in your own pipelines:
+removed in production pipelines:
 
 - `identity eos-after=300` stops the pipeline after 300 frames (10 s at 30 fps).
 - `identity name=lat_in sync=true` releases each frame at the real frame rate
@@ -98,8 +98,9 @@ gst-launch-1.0 filesrc location=video_h264.mp4 ! qtdemux ! h264parse ! identity 
 ### Encode
 
 The test application fed the encoders raw frames from memory through `appsrc`,
-with caps `video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1`. For
-your own pipeline, replace `appsrc` with your raw video source.
+with caps `video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1`. In a
+production pipeline, `appsrc` is replaced by the raw video source, for example a
+camera. The lines below are pipeline descriptions, not complete commands.
 
 ```
 appsrc name=src ! v4l2h264enc extra-controls="encode,video_bitrate_mode=1,video_bitrate=8000000,video_gop_size=30" ! \
@@ -179,7 +180,7 @@ gst-launch-1.0 filesrc location=video.mjpeg ! image/jpeg,framerate=30/1 ! jpegpa
 |---|---|
 | Board / software | MR-NavQ95 (6 x Cortex-A55, 16 GB RAM), Ubuntu 24.04.5, Linux 6.18.37-2.1.0, GStreamer 1.28.1, VPU firmware 4.0.1 |
 | Test content | Big Buck Bunny, 1080p and 2160p, 30 and 60 fps; 10 s per case, 201 cases, all passed |
-| Decoder inputs (MP4) | **original clip**: H.264 High with B-frames; **VPU re-encoded**: H.264 High and HEVC Main without B-frames, CBR 8 / 12 / 25 / 40 Mbps for 1080p30 / 1080p60 / 2160p30 / 2160p60 |
+| Decoder inputs (MP4) | original clip: H.264 High with B-frames; VPU re-encoded: H.264 High and HEVC Main without B-frames, CBR 8 / 12 / 25 / 40 Mbps for 1080p30 / 1080p60 / 2160p30 / 2160p60 |
 | Encoder input | raw NV12 frames from memory |
 | CPU % | 100 % = one fully used core (of 6); for encoders it includes the application feeding the frames |
 
@@ -207,7 +208,7 @@ Output format and downscaling (fps; H.264 = original clip with B-frames):
 | Downscaled to 960x540 / 480x270 (2160p also to 1920x1080) | 317.0 | 97.6-97.9 | 320.8-322.2 | 102.7-103.1 |
 
 Neither system-memory output nor downscaling slows the decoder. The test did
-not read the pixels, so your own CPU processing of the frames is not included.
+not read the pixels, so any CPU processing of the frames is not included.
 
 Real-time playback, single stream: 0 late frames at 1080p30, 1080p60, 2160p30
 and 2160p60, for both H.264 (with B-frames) and HEVC, using 2.6-6.1 % CPU.
@@ -239,10 +240,10 @@ Delivered bitrate at 1080p30 (kbps):
 | HEVC kbps | 1538 | 885 | 519 | 307 |
 
 At 2160p30, CBR targets of 10 / 25 / 50 Mbps delivered 9.5 / 17.0 / 18.0 Mbps
-(H.264) and 9.5 / 13.6 / 13.9 Mbps (HEVC). **With this content the bitrate
+(H.264) and 9.5 / 13.6 / 13.9 Mbps (HEVC). With this content the bitrate
 stopped rising at about 6 Mbps (H.264) / 5 Mbps (HEVC) at 1080p30 and
-18 / 14 Mbps at 2160p30.** The cause was not investigated, so check the bitrate
-with your own content. Rate-control settings barely change the speed (293-325 fps
+18 / 14 Mbps at 2160p30. The cause was not investigated, so the bitrate should be
+checked with the target content. Rate-control settings barely change the speed (293-325 fps
 at 1080p).
 
 Other settings, 1080p30, 8 Mbps target:
@@ -293,8 +294,8 @@ H.264, 293-294 fps HEVC).
 
 ### Several streams at once
 
-All instances share the VPU, so the **total throughput stays the same however
-many streams there are** (tested up to 16).
+All instances share the VPU, so the total throughput stays the same however
+many streams there are (tested up to 16).
 
 Concurrent decoders, maximum throughput:
 
@@ -331,7 +332,7 @@ Decoder and encoder together:
 | Transcode H.264 -> HEVC, 1080p60, 12 Mbps | 156.6 |
 | Transcode H.264 -> HEVC, 2160p30, 25 Mbps | 45.7 |
 | Transcode HEVC -> H.264, 2160p30, 25 Mbps | 47.5 |
-| Transcode H.264 -> H.264, 2160p60, 40 Mbps | 46.2 (**not** real time) |
+| Transcode H.264 -> H.264, 2160p60, 40 Mbps | 46.2 (not real time) |
 
 ### Memory and start-up time
 
@@ -345,8 +346,8 @@ Decoder and encoder together:
 ## Sizing guide
 
 Decoders and encoders share the VPU's time. To check whether a set of streams
-fits, **multiply each stream's frame rate by its VPU time per frame and add the
-results. The total must stay below 1000 ms per second**, with some margin.
+fits, multiply each stream's frame rate by its VPU time per frame and add the
+results. The total must stay below 1000 ms per second, with some margin.
 
 | VPU time per frame | 720p | 1080p | 2160p |
 |---|---|---|---|
@@ -360,7 +361,7 @@ Example: 4 cameras encoded as H.264 1080p30 (4 x 30 x 3.3 = 396 ms) plus one HEV
 2160p30 decode (30 x 9.7 = 291 ms) adds up to 687 ms, so it fits. The rule
 matches every real-time result above: for example 8 x H.264 1080p30 decode is
 672 ms (passes) and 16 streams is 1344 ms (fails). Decode time depends on the
-stream, so measure with your own content when close to the limit.
+stream, so measure with the target content when close to the limit.
 
 ---
 
@@ -379,12 +380,12 @@ included.
 | HEVC decoder | 3.54 / 3.69 / 26.7 | 10.28 / 10.42 / 51.1 |
 | H.264 decoder, with B-frames | 69.37 / 203.76 / 270.4 | 76.63 / 211.29 / 344.2 |
 
-- **Encoders:** ~6 ms at 1080p (also 5.8-5.9 ms at 1080p60) and ~20 ms at
+- Encoders: ~6 ms at 1080p (also 5.8-5.9 ms at 1080p60) and ~20 ms at
   2160p30, for both H.264 and HEVC.
-- **Decoders, streams without B-frames:** 3-4 ms at 1080p and 9-10 ms at 2160p,
+- Decoders, streams without B-frames: 3-4 ms at 1080p and 9-10 ms at 2160p,
   very stable (p95 within 0.25 ms of the average). That is only 0.4-0.6 ms above
   the VPU time per frame.
-- **Decoder, stream with B-frames:** 69 ms average, because the decoder holds
+- Decoder, stream with B-frames: 69 ms average, because the decoder holds
   frames back to put them in display order. For low latency, use streams without
   B-frames, for example streams encoded by this VPU.
 - `display_delay_enable=1,display_delay=0` made no measurable difference on
@@ -403,7 +404,7 @@ included.
 | `v4l2jpegenc` does not negotiate | Missing colorimetry in the raw caps | Add `colorimetry=1:4:7:1` before the encoder |
 | Wrong timestamps or latency with `.h264` / `.h265` files | Raw stream: only the first frame has a timestamp | Wrap it in MP4: `ffmpeg -r <fps> -i in.h264 -c copy -f mp4 out.mp4` |
 | Late frames with several streams | Shared VPU budget exceeded | See the [Sizing guide](#sizing-guide); reduce resolution, frame rate or stream count |
-| Bitrate lower than the CBR / VBR target | Seen with easy-to-compress content | Check with your own content; use fixed QP for constant quality |
+| Bitrate lower than the CBR / VBR target | Seen with easy-to-compress content | Check with the target content; use fixed QP for constant quality |
 | Lower performance than in this note | Another process is using the VPU | `sudo sh -c 'cat /sys/kernel/debug/wave6/instance.*'` lists the open VPU instances with their fps and VPU time per frame |
 
 ---
@@ -425,4 +426,5 @@ included.
 
 - V4L2 codec controls: <https://www.kernel.org/doc/html/latest/userspace-api/media/v4l/ext-ctrls-codec.html>
 - GStreamer documentation: <https://gstreamer.freedesktop.org>
+- i.MX&nbsp;Linux Reference Manual: https://www.nxp.com/docs/en/reference-manual/RM00293.pdf
 - i.MX&nbsp;95 Applications Processor Reference Manual (VPU and JPEG chapters)

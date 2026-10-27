@@ -37,6 +37,7 @@ The i.MX 95 mobile-robotics vehicle computer.
 - Application Notes
   - [Hardware Architecture and Reference Design](platforms/mr-navq95/application-notes/hardware-overview/index.md)
   - [Camera](platforms/mr-navq95/application-notes/camera/index.md)
+  - [VPU (Hardware Video Codec)](platforms/mr-navq95/application-notes/vpu/index.md)
   - [Ethernet](platforms/mr-navq95/application-notes/ethernet/index.md)
   - [eIQ Neutron NPU](platforms/mr-navq95/application-notes/eiq-neutron-npu/index.md)
   - [ARA-240 DNPU](platforms/mr-navq95/application-notes/ara-240-dnpu/index.md)

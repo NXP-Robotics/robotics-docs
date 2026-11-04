@@ -144,36 +144,34 @@ At boot, U-Boot:
 
 1. Loads the base DTB from the boot medium into memory at `fdt_addr_r`.
 2. Resizes the in-memory DTB to leave room for overlay data.
-3. Iterates over the three connector overlay variables (`csi_b2b`, `dsicsi_b2b`, `eth_b2b`).
-4. For each variable that is not `none` and not empty, loads the named `.dtbo` file into
-   `ov_addr_r` and calls `fdt apply` to merge the overlay into the in-memory DTB.
+3. Iterates over the whitespace-separated list of `.dtbo` filenames in the
+   `robotics_overlays` environment variable.
+4. For each filename, loads the `.dtbo` file into `ov_addr_r` and calls `fdt apply`
+   to merge the overlay into the in-memory DTB.
 5. Boots the kernel with the fully patched device tree.
 
 ---
 
 ### Environment Variables
 
-The relevant variables are defined in
-`board/nxp/imx95_evk/imx95_evk.env` under the `CONFIG_TARGET_IMX95_NAVQ` guard.
+The relevant variables are defined in `board/nxp/imx95_navq/imx95_navq.env`.
 
-#### Overlay selection variables
+#### Overlay selection variable
 
-| Variable     | Default value                          | Connector / function            |
-|--------------|----------------------------------------|---------------------------------|
-| `csi_b2b`    | `imx95-navq-csi-imx219.dtbo`           | Port A — CSI-only (camera)      |
-| `dsicsi_b2b` | `imx95-navq-dsicsi-imx219.dtbo`        | Port B — DSI/CSI combo          |
-| `eth_b2b`    | `imx95-navq-sja1110a.dtbo`             | Ethernet B2B (SJA1110A switch)  |
+| Variable             | Default value                                                                                   | Description                                                                 |
+|-----------------------|--------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| `robotics_overlays`  | `imx95-navq-csi-imx219.dtbo imx95-navq-dsicsi-imx219.dtbo imx95-navq-sja1110a.dtbo`              | Whitespace-separated list of `.dtbo` filenames (from the boot partition root) to apply on top of the base DTB before booting Linux |
 
-Set any variable to `none` (or leave it empty) to skip that overlay entirely.
+To skip all overlays, set `robotics_overlays` to an empty string. To change the set of
+overlays, list only the `.dtbo` files that should be applied.
 
 #### Helper commands
 
 | Command           | What it does                                                     |
-|-------------------|------------------------------------------------------------------|
+|-------------------|--------------------------------------------------------------------|
 | `apply_one`       | Loads `${ovfile}` using `${get_cmd}`, then calls `fdt apply`     |
-| `apply_overlays`  | Sets the FDT address, resizes the blob, then runs `apply_one` for each active connector variable |
+| `apply_overlays`  | Sets the FDT address, resizes the blob, then runs `apply_one` for each filename in `${robotics_overlays}` |
 | `boot_os`         | Runs `apply_overlays`, then boots the kernel with `booti`        |
-| `modules_help`    | Prints the list of available `.dtbo` files for each connector    |
 
 ---
 
@@ -183,24 +181,19 @@ Set any variable to `none` (or leave it empty) to skip that overlay entirely.
 apply_overlays=
     fdt addr ${fdt_addr_r};
     fdt resize 0x20000;
-    echo "NavQ-B connectors: csi_b2b=${csi_b2b} dsicsi_b2b=${dsicsi_b2b}";
-    if test "${csi_b2b}" != none; then if test "${csi_b2b}" != ""; then
-        setenv ovfile ${csi_b2b}; run apply_one; fi; fi;
-    if test "${dsicsi_b2b}" != none; then if test "${dsicsi_b2b}" != ""; then
-        setenv ovfile ${dsicsi_b2b}; run apply_one; fi; fi;
-    if test "${eth_b2b}" != none; then if test "${eth_b2b}" != ""; then
-        setenv ovfile ${eth_b2b}; run apply_one; fi; fi;
+    echo Applying DT overlays: ${robotics_overlays};
+    for ovfile in ${robotics_overlays}; do run apply_one; done;
 ```
 
-For each connector, `apply_one` does:
+For each overlay filename, `apply_one` does:
 
 ```
 apply_one=
-    echo "  overlay: ${ovfile}";
+    echo overlay: ${ovfile};
     if ${get_cmd} ${ov_addr_r} ${ovfile}; then
         if fdt apply ${ov_addr_r}; then true;
-        else echo "  WARN: failed to apply ${ovfile}"; fi;
-    else echo "  WARN: ${ovfile} not found on boot partition"; fi;
+        else echo WARN: failed to apply ${ovfile}; fi;
+    else echo WARN: ${ovfile} not found on boot partition; fi;
 ```
 
 - `${get_cmd}` is set by the active boot path (`mmcboot` sets it to
@@ -220,44 +213,42 @@ mmcboot
         |-- apply_overlays
         |     |-- fdt addr ${fdt_addr_r}
         |     |-- fdt resize 0x20000
-        |     |-- apply_one  (csi_b2b overlay)
-        |     |     |-- fatload mmc -> ov_addr_r  (.dtbo)
-        |     |     `-- fdt apply ${ov_addr_r}
-        |     |-- apply_one  (dsicsi_b2b overlay)
-        |     `-- apply_one  (eth_b2b overlay)
+        |     `-- for ovfile in ${robotics_overlays}: apply_one
+        |           |-- fatload mmc -> ov_addr_r  (.dtbo)
+        |           `-- fdt apply ${ov_addr_r}
         `-- booti ${loadaddr} - ${fdt_addr_r}
 ```
 
 ---
 
-### Selecting a Different Module
+### Selecting a Different Set of Modules
 
-From the U-Boot prompt, run `run modules_help` to see all available overlays:
-
-```
-=> run modules_help
-NavQ-B module selection (one .dtbo per connector):
-  csi_b2b    (port A, CSI-only): imx95-navq-csi-{imx219,imx477}.dtbo | none
-  dsicsi_b2b (port B, DSI/CSI): imx95-navq-dsicsi-{imx219,imx477,disp-7inch,disp-5inch,lt8912b}.dtbo | none
-  current: csi_b2b=imx95-navq-csi-imx219.dtbo dsicsi_b2b=imx95-navq-dsicsi-imx219.dtbo
-  example: setenv dsicsi_b2b imx95-navq-dsicsi-disp-7inch.dtbo; saveenv
-```
-
-To permanently switch, for example, port B to an imx477 camera:
+From the U-Boot prompt, check the current overlay list:
 
 ```
-=> setenv dsicsi_b2b imx95-navq-dsicsi-imx477.dtbo
+=> printenv robotics_overlays
+robotics_overlays=imx95-navq-csi-imx219.dtbo imx95-navq-dsicsi-imx219.dtbo imx95-navq-sja1110a.dtbo
+```
+
+To permanently switch, for example, to an imx477 camera on the DSI/CSI connector while
+keeping the other overlays:
+
+```
+=> setenv robotics_overlays "imx95-navq-csi-imx219.dtbo imx95-navq-dsicsi-imx477.dtbo imx95-navq-sja1110a.dtbo"
 => saveenv
 => reset
 ```
 
-To disable a connector overlay (e.g. no camera on port A):
+To disable all overlays (e.g. no camera, display, or Ethernet modules attached):
 
 ```
-=> setenv csi_b2b none
+=> setenv robotics_overlays ""
 => saveenv
 => reset
 ```
+
+The environment can be changed from the U-Boot console on either SD or eMMC, without
+rebuilding U-Boot.
 
 ---
 
@@ -267,10 +258,10 @@ To disable a connector overlay (e.g. no camera on port A):
    hardware and build it to produce a `.dtbo` binary.
 2. Copy the `.dtbo` file to the FAT boot partition of the eMMC or SD card
    (the same partition that holds `Image` and `imx95-navq.dtb`).
-3. At the U-Boot prompt, point the appropriate connector variable to the new file:
+3. At the U-Boot prompt, add the new filename to the `robotics_overlays` list:
 
    ```
-   => setenv csi_b2b imx95-navq-csi-mymodule.dtbo
+   => setenv robotics_overlays "${robotics_overlays} imx95-navq-csi-mymodule.dtbo"
    => saveenv
    ```
 

@@ -6,6 +6,7 @@ Including the MR-MCXN-T1-OFLO, MR-MCXN-T1-GNSS, MR-MCXN-T1-IO and MR-MCXN-T1-UWB
 This guide explains how to obtain MR-MCXN-T1 firmware, either prebuilt or built from source with the NXP Robotics SDK, and how to flash it using NXP LinkServer. It applies to both Zephyr and MCXN-T1-ROS2 nodes (CogniPilot) stacks.
 
 Two application stacks are available, both built via `west sdk build --stack`:
+
 | Stack | `--stack` | What it is | Typical use |
 |-------|-----------|------------|-------------|
 | Zephyr | `zephyr` (default) | Stock Zephyr samples for this board | Peripheral bring-up and validation |

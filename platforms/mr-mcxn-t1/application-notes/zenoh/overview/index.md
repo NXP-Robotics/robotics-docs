@@ -77,6 +77,12 @@ The node is a zenoh client, and `<locator>` is the **remote router** address. Th
 zenoh_px4 config net client tcp/10.58.0.1:7447
 zenoh_px4 restart
 ```
+
+Optional, to persist the configuration across reboots:
+```bash
+zenoh_px4 config save
+```
+
 On the router host, start `rmw_zenohd` and check:
 ```bash
 ros2 topic list | grep /fmu/in
@@ -90,6 +96,12 @@ PX4's zenoh module can only *connect* in peer mode: it sets `MODE`/`CONNECT` but
 zenoh_px4 config net peer tcp/0.0.0.0:7447      # all interfaces (or tcp/<node IP>:7447)
 zenoh_px4 restart
 ```
+
+Optional, to persist the configuration across reboots:
+```bash
+zenoh_px4 config save
+```
+
 There is no ROS 2 discovery in this mode. Only the CDR payload, which is identical in both modes, reaches PX4 uORB.
 
 ### Configure PX4 and check the data
@@ -121,23 +133,26 @@ Run on the PX4 NSH shell. The application page tells you which `<px4_topic>` to 
    ```
 
 ## Known issues and limitations
-There is a known limitation on PX4: the Zenoh communication is not working with the standard publishers/subscribers default configuration. It needs to be trimmed.
+1. There is a known limitation on PX4: the Zenoh communication is not working with the standard publishers/subscribers default configuration. It needs to be trimmed.
 
-Run these commands on PX4 NSH shell:
-```bash
-zenoh stop
-cd /fs/microsd/zenoh
-echo -n "" > pub.csv
-echo -n "" > sub.csv
+   Run these commands on PX4 NSH shell:
+   ```bash
+   zenoh stop
+   cd /fs/microsd/zenoh
+   echo -n "" > pub.csv
+   echo -n "" > sub.csv
 
-(for oflo)
-zenoh config add subscriber /fmu/in/distance_sensor distance_sensor
-zenoh config add subscriber /fmu/in/sensor_optical_flow sensor_optical_flow
-
-(for gnss and io_exp)
-zenoh config add subscriber /fmu/in/sensor_gnss sensor_gnss
-
-(for uwb)
-zenoh config add subscriber /fmu/in/sensor_uwb sensor_uwb
-```
+   (for oflo)
+   zenoh config add subscriber /fmu/in/distance_sensor distance_sensor
+   zenoh config add subscriber /fmu/in/sensor_optical_flow sensor_optical_flow
+   zenoh config add subscriber /fmu/in/sensor_combined sensor_combined
+   
+   (for gnss and io_exp)
+   zenoh config add subscriber /fmu/in/sensor_gnss sensor_gnss
+   zenoh config add publisher /fmu/out/rtcm_corrections rtcm_corrections
+   
+   (for uwb)
+   zenoh config add subscriber /fmu/in/sensor_uwb sensor_uwb
+   ```
+2. If you save the zenoh configuration (`zenoh_px4 config save`) on MR-MCXN-T1 node, you need to power-cycle the board because, while the configuration is being written into memory, the DMA sensor data flow is interrupted and it doesn't recover properly after that.
 

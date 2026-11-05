@@ -34,6 +34,7 @@ Open the console and run:
 zros topic list
 zros topic echo optical_flow_raw     # flow deltas + surface quality
 zros topic echo argus                # distance
+zros topic echo imu0                 # IMU
 zros topic info optical_flow_raw
 ```
 
@@ -47,14 +48,16 @@ Check the topic data on ROS 2:
 ```bash
 ros2 topic echo /fmu/in/sensor_optical_flow
 ros2 topic echo /fmu/in/distance_sensor
+ros2 topic echo /fmu/in/sensor_combined
 ```
 
 #### [Scenario 2: Peer - PX4 (no router)](../../overview/index.md#scenario-2-peer---px4-no-router), then [Configure PX4 and check the data](../../overview/index.md#configure-px4-and-check-the-data)
 
-Add subscriber on PX4 (no PX4 rebuild needed, both are stock in `dds_topics.yaml`):
+Add subscriber on PX4:
 ```bash
 zenoh config add subscriber /fmu/in/distance_sensor distance_sensor
 zenoh config add subscriber /fmu/in/sensor_optical_flow sensor_optical_flow
+zenoh config add subscriber /fmu/in/sensor_combined sensor_combined
 ```
 
 Configure PX4 in peer mode:
@@ -66,6 +69,7 @@ Check the topic data on PX4:
 ```bash
 listener sensor_optical_flow
 listener distance_sensor
+listener sensor_combined
 ```
 
 ## Known issues and limitations

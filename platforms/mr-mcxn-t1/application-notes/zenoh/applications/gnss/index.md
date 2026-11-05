@@ -1,7 +1,7 @@
 # MR-MCXN-T1 GNSS Node (`gnss`)
 
 ## Overview
-One MR-MCXN-T1 board with the **MR-MCXN-T1-GNSS** shield (u-blox NEO-F9P) runs the `gnss` app. Each GNSS fix is published on the ZROS topic `nav_sat_fix` inside the MCU. The `zenoh_px4` bridge converts it to `px4_msgs/SensorGnss` and sends it over zenoh to PX4 uORB `sensor_gnss` (`/fmu/in/sensor_gnss`, 10 Hz) or to ROS 2.
+One MR-MCXN-T1 board with the **MR-MCXN-T1-GNSS** shield (u-blox NEO-F9P) runs the `gnss` app. Each GNSS fix is published on the ZROS topic `nav_sat_fix` inside the MCU. The `zenoh_px4` bridge converts it to `px4_msgs/SensorGnss` and sends it over zenoh to PX4 uORB `sensor_gnss` (`/fmu/in/sensor_gnss`, 1 Hz) or to ROS 2.
 
 RTK is supported. PX4 publishes RTCM3 corrections on `/fmu/out/rtcm_corrections` (`px4_msgs/RtcmData`), and the node forwards them to the F9P.
 
@@ -14,7 +14,7 @@ PX4 rtcm_corrections (RTCM3) -> zenoh -> zenoh_px4 -> F9P      (optional, RTK)
 - MR-MCXN-T1 base board + MR-MCXN-T1-GNSS shield.
 - A GNSS antenna connected to the shield.
 - The node on the T1 Ethernet network with PX4 or a zenoh router.
-- For RTK: a source of RTCM3 corrections on PX4, e.g. QGroundControl with an NTRIP caster or base station.
+- For RTK: a source of RTCM3 corrections on PX4, e.g. QGroundControl with an NTRIP client connected to an NTRIP caster (such as: rtk2go.com)
 
 ## Step 1 — Build (or download)
 Use the SDK as described in the [Quick Start, Download or build](../../../../getting-started/mr-mcxn-t1-quick-start.md#download-or-build-the-artifacts):
@@ -47,7 +47,7 @@ ros2 topic echo /fmu/in/sensor_gnss
 
 #### [Scenario 2: Peer - PX4 (no router)](../../overview/index.md#scenario-2-peer---px4-no-router), then [Configure PX4 and check the data](../../overview/index.md#configure-px4-and-check-the-data)
 
-Add subscriber on PX4 (PX4 rebuild needed):
+Add subscriber on PX4 (be aware of [Known issues and limitations](../../overview/index.md#known-issues-and-limitations))
 ```bash
 zenoh config add subscriber /fmu/in/sensor_gnss sensor_gnss
 ```
@@ -62,7 +62,12 @@ Check the topic data on PX4:
 listener sensor_gnss
 ```
 
-## Step 5 (optional) — RTK corrections
+Check the correction data received by PX4 from the caster:
+```bash
+listener rtcm_corrections
+```
+
+## Step 5 — RTK corrections
 1. On PX4, publish the corrections to the node:
    ```bash
    zenoh config add publisher /fmu/out/rtcm_corrections rtcm_corrections

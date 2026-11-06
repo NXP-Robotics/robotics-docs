@@ -56,6 +56,8 @@ The AM32 version is kept in the filename, so the exact version suffix depends on
 
 Device name: `MCXA133` (interface SWD, speed 4000 kHz).
 
+The LinkServer can be installed from [here](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/linkserver-for-microcontrollers:LINKSERVER). Make sure it is installed correctly and visible by running `LinkServer -v` on a terminal. On Windows the LinkServer path is e.g. `C:\NXP\LinkServer_<ver>\LinkServer.exe`.
+
 1. Flash the bootloader (first time / blank device)
 
    ```sh

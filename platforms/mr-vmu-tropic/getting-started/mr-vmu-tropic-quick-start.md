@@ -38,6 +38,8 @@ For MR-VMU-Tropic the platform is `mr-vmu-tropic`. Run `west sdk list` for the a
 
 Use this route for the initial bring-up — it programs the PX4 bootloader (needed only once, on a blank board) and, optionally, a first application image directly to QSPI. Once the bootloader is present, prefer the [PX4 firmware upload](#flash-the-px4-application-recommended) route below for routine application updates.
 
+The LinkServer can be installed from [here](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/linkserver-for-microcontrollers:LINKSERVER). Make sure it is installed correctly and visible by running `LinkServer -v` on a terminal. On Windows the LinkServer path is e.g. `C:\NXP\LinkServer_<ver>\LinkServer.exe`.
+
 1. Flash the bootloader (first time / blank board)
 
    ```sh

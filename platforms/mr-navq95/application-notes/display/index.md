@@ -18,7 +18,30 @@ Note: Remove the MR-NAVQ95E-CAM module to see the connector name.
 
 ## Bootloader
 
-Stop in U-Boot and set the display overlay in the `dsicsi_b2b` variable:
+Stop in U-Boot and add the display overlay for the DSICSI_B2B port. The
+U-Boot variable depends on the release. Run `printenv robotics_overlays`: if the
+variable is defined, use the robotics-0.8.0 method, otherwise use the
+robotics-0.7.0 method. See
+[Device-tree overlays in U-Boot](../../user-manual/installing-software-tools.md#device-tree-overlays-in-u-boot)
+for details.
+
+### robotics-0.8.0 and later
+
+All overlays are listed in the single `robotics_overlays` variable. Replace the
+DSICSI camera overlay (`imx95-navq-dsicsi-*.dtbo`) with the display overlay and
+keep the overlays of the other connectors:
+
+```bash
+=> printenv robotics_overlays
+robotics_overlays=imx95-navq-csi-imx219.dtbo imx95-navq-dsicsi-imx219.dtbo imx95-navq-sja1110a.dtbo
+=> setenv robotics_overlays "imx95-navq-csi-imx219.dtbo imx95-navq-dsicsi-disp-7inch.dtbo imx95-navq-sja1110a.dtbo"
+=> saveenv
+=> boot
+```
+
+### robotics-0.7.0 and earlier
+
+Set the display overlay in the `dsicsi_b2b` variable:
 
 ```bash
 => setenv dsicsi_b2b imx95-navq-dsicsi-disp-7inch.dtbo
@@ -26,7 +49,7 @@ Stop in U-Boot and set the display overlay in the `dsicsi_b2b` variable:
 => boot
 ```
 
-For the 5" display use `imx95-navq-dsicsi-disp-5inch.dtbo`.
+For the 5" display use `imx95-navq-dsicsi-disp-5inch.dtbo` with either method.
 
 ## Create the weston user
 

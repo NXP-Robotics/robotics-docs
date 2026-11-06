@@ -88,23 +88,50 @@ The OS08A20 uses a 22 pins connector directly, no adapter needed. Its connector 
 ### U-Boot configuration
 
 The camera is enabled by loading the matching device-tree overlay (dtbo) at boot.
-Two environment variables select the overlay per connector: `csi_b2b` for the
-CSI connector and `dsicsi_b2b` for the DSICSI connector. Set the
-one that matches the connector the camera is plugged into; set the other to
-`none` if nothing is connected there.
+The U-Boot environment variable used to select the overlays depends on the
+release. Run `printenv robotics_overlays` in U-Boot: if the variable is defined,
+use the robotics-0.8.0 method, otherwise use the robotics-0.7.0 method.
+See [Device-tree overlays in U-Boot](../../user-manual/installing-software-tools.md#device-tree-overlays-in-u-boot)
+for details on how the overlays are applied.
 
-In U-boot:
+#### robotics-0.8.0 and later
+
+A single variable, `robotics_overlays`, holds a whitespace-separated list of
+all the `.dtbo` files to apply, for every connector. List the overlay of the
+connected camera for the connector in use and omit the overlay of any connector
+with nothing connected. Keep `imx95-navq-sja1110a.dtbo` in the list when the
+Ethernet B2B board is used.
+
+In U-Boot:
 
 ```bash
 ls mmc 0 # list all dtbo files; use mmc 0 for eMMC and mmc 1 for SD card
 
-setenv csi_b2b imx95-navq-csi-imx708.dtbo           # the dtbo of the connected camera; if none is available, enter 'none' instead of a dtbo file name
-setenv dsicsi_b2b imx95-navq-dsicsi-disp-7inch.dtbo # the dtbo of the connected camera; if none is available, enter 'none' instead of a dtbo file name
+printenv robotics_overlays # show the current overlay list
+setenv robotics_overlays "imx95-navq-csi-imx708.dtbo imx95-navq-sja1110a.dtbo" # camera on CSI, nothing on DSICSI
 saveenv
 boot
 ```
 
-Set the variable based on which connector is in use: DSICSI or CSI
+#### robotics-0.7.0 and earlier
+
+One variable per connector selects the overlay: `csi_b2b` for the CSI connector
+and `dsicsi_b2b` for the DSICSI connector. Set the one that matches the
+connector the camera is plugged into; set the other to `none` if nothing is
+connected there.
+
+In U-Boot:
+
+```bash
+ls mmc 0 # list all dtbo files; use mmc 0 for eMMC and mmc 1 for SD card
+
+setenv csi_b2b imx95-navq-csi-imx708.dtbo # the dtbo of the connected camera; if none is available, enter 'none' instead of a dtbo file name
+setenv dsicsi_b2b none                    # the dtbo of the connected camera; if none is available, enter 'none' instead of a dtbo file name
+saveenv
+boot
+```
+
+Select the overlay based on which connector is in use: DSICSI or CSI
 
 Note: Remove the MR-NAVQ95E-CAM module to see connector name
 
@@ -169,7 +196,14 @@ gst-launch-1.0 rtspsrc location=rtsp://<board-ip>:8554/test latency=100 ! rtph26
 
 i.MX&nbsp;95 exposes two MIPI&nbsp;CSI-2 4-lane receivers, so two cameras can run
 concurrently: one on the CSI connector and one on the DSICSI connector.
-Set both `csi_b2b` and `dsicsi_b2b` to the matching overlays. Note the DSI/CSI mux: the
+List both camera overlays in `robotics_overlays` (robotics-0.8.0 and later), or set
+both `csi_b2b` and `dsicsi_b2b` (robotics-0.7.0 and earlier), for example:
+
+```bash
+setenv robotics_overlays "imx95-navq-csi-imx708.dtbo imx95-navq-dsicsi-imx708.dtbo imx95-navq-sja1110a.dtbo"
+```
+
+Note the DSI/CSI mux: the
 DSICSI port is shared with the MIPI-DSI display, so using it for a second camera
 precludes a MIPI-DSI panel on that port. Virtual channels allow up to 8 logical
 streams over the CSI-2 links.

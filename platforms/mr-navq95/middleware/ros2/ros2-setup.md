@@ -7,50 +7,48 @@
 
 This guide covers the full ROS2 setup sequence on a NavQ95 platform, from base installation through environment configuration and additional packages. Setup is organized into three steps:
 
-| Step | Script | Purpose | Status |
-|------|--------|---------|--------|
-| 1 | `install_ros2_base` | ROS2 base installation | Available |
-| 2 | `install_ros2_env`  | Environment setup and RMW configuration | Available |
-| 3 | `install_ros2_pkgs` | NavQ95-specific ROS2 packages | Available |
+| Step | Script | Purpose |
+|------|--------|---------|
+| 1 | `install_ros2_base` | ROS2 base installation |
+| 2 | `install_ros2_env`  | Environment setup and RMW configuration |
+| 3 | `install_ros2_pkgs` | NavQ95-specific ROS2 packages |
 
-> Note: `imx-image-robotics` ships without ROS2 pre-installed. Installing ROS2 after deployment aligns with the upstream ROS2 installation model for Ubuntu-based systems.
+> **Note:** `imx-image-robotics` ships without ROS2 pre-installed. Installing ROS2 after deployment aligns with the upstream ROS2 installation model for Ubuntu-based systems.
 
 ---
 
 ## Prerequisites
 
 - `imx-image-robotics` deployed and booted on the NavQ95.
-- The platform must have internet access so that apt can reach `packages.ros.org`.
+- The platform must have internet access.
 
 ---
 
 ## Quick Install
-> Note: Please execute the following sequence of steps to ensure full versions compatibility.
 
 ```bash
-# Step 1 — ROS2 base installation (latest upstream version)
+# Step 1 — ROS2 base installation
 install_ros2_base
 
-# Step 2 — Environment setup and RMW configuration (latest upstream version)
-install_ros2_env -l
+# Step 2 — Environment setup and RMW configuration
+install_ros2_env
 
-# Step 3 — NavQ95-specific ROS2 packages (latest upstream versions)
-install_ros2_pkgs -l ros-jazzy-demo-nodes-cpp ros-jazzy-rosbag2
-
-# Step 4 — NavQ95-specific ROS2 packages (pinned version)
-install_ros2_pkgs px4_msgs
+# Step 3 — NavQ95-specific ROS2 packages
+install_ros2_pkgs
 ```
 
-Installed versions:
+**Installed packages:**
 
-- ROS2 base: `ros-jazzy-ros-base - latest available version`
-- ROS2 environment: `ros-jazzy-rmw-zenoh-cpp - latest available version`
-- ROS2 packages:
-    - `ros-jazzy-demo-nodes-cpp - latest available version`
-    - `ros-jazzy-rosbag2 - latest available version`
-    - `px4_msgs - default fixed release/1.17`
+The quick install guide makes sure that the scripts will deploy the NavQ95-validated fixed versions of the packages listed below. To check which fixed versions are deployed with a particular release, please refer to the specific [release notes](../../../../reference/nxp-robotics-sdk-release-notes.md).
 
-Both `install_ros2_env` and `install_ros2_pkgs` support all of the following flags, while `install_ros2_base` only supports the `[-i]` `[-h]` flags. — run `<script_name> -h` for details:
+- **ROS2 base**: `ros-jazzy-ros-base`
+- **ROS2 environment**: `ros-jazzy-rmw-zenoh-cpp`
+- **ROS2 packages**:
+    - `ros-jazzy-demo-nodes-cpp`
+    - `ros-jazzy-rosbag2`
+    - `px4_msgs`
+
+All three scripts support the following flags - run `<script_name> -h` for details:
 
 ```
 <script_name> [-i] [-l] [-h]
@@ -63,15 +61,20 @@ Both `install_ros2_env` and `install_ros2_pkgs` support all of the following fla
 Flags can be combined, e.g.: <script_name> -i -l
 ```
 
+**Re-running after a failure** — the scripts are idempotent, safe to re-run after fixing the reported issue. Use `-i` to be prompted before each step:
+
+```bash
+<script_name> -i
+# Answer [Y/n] before each step; press Enter to run, n to skip
+```
+
 ---
 
 ## Installation — ROS2 Base
 
 ### Overview
 
-`install_ros2_base` installs `ros-jazzy-ros-base` following the official ROS 2 Jazzy deb installation steps. It always installs the latest upstream version if ROS2 is not already installed — no version pinning or `apt-mark hold` is applied.
-
-> Note: If `ros-jazzy-ros-base` is already installed, the script detects it automatically. If the installed version matches the latest, the install step is skipped. If it is older, the script prompts for an upgrade (auto-upgrade after 10 seconds).
+`install_ros2_base` installs `ros-jazzy-ros-base` following the official ROS 2 Jazzy deb installation steps.
 
 It also installs `ros-dev-tools` and reports the active ROS2 distro, middleware, and installed package version.
 
@@ -82,11 +85,25 @@ Run on the platform:
 ```bash
 install_ros2_base
 ```
+Base package is installed at its fixed version and held to prevent unintended upgrades.
 
-Expected output on success:
+To install a specific build, override the fixed version before running:
+
+```bash
+export ROS_FIXED_VERSION=<version>
+install_ros2_base
+```
+
+To install the latest upstream version instead, use the `-l` (latest) flag - it will ignore the pinned `ROS_FIXED_VERSION`:
+
+```bash
+install_ros2_base -l
+```
+
+**Expected output on success:**
 
 ```
-ROS2 Jazzy base installer -- mode: non-interactive, version: latest upstream
+ROS2 Jazzy base installer -- mode: non-interactive, version: <version>
 
 === Step 1/7: Set locale (UTF-8) ===
 ...
@@ -99,7 +116,7 @@ SUCCESS. All steps completed.
 NOTE: ROS2 is not yet active in this shell. Run: source /opt/ros/jazzy/setup.bash
 ```
 
-On failure, if a shell command exits with a non-zero status (e.g. apt update fails due to no network), the script exits immediately and prints:
+**On failure**, if a shell command exits with a non-zero status (e.g. apt update fails due to no network), the script exits immediately and prints:
 
 ```
 ERROR: Installation aborted at line <N>. Fix the issue above and re-run the script.
@@ -128,21 +145,6 @@ dpkg-query -W -f='${Version}\n' ros-jazzy-ros-base  # -> <version>
 ros2 doctor --report | grep -i "middleware name"    # -> rmw_fastrtps_cpp (default)
 ```
 
-### Troubleshooting
-
-No internet access — the platform requires internet access to reach `packages.ros.org`. Verify connectivity before running any script:
-
-```bash
-curl -I https://packages.ros.org
-```
-
-Re-running after a failure — all scripts are idempotent, safe to re-run after fixing the reported issue. Use `-i` to be prompted before each step:
-
-```bash
-install_ros2_base -i
-# Answer [Y/n] before each step; press Enter to run, n to skip
-```
-
 ---
 
 ## Installation — ROS2 Environment
@@ -155,6 +157,8 @@ install_ros2_base -i
 2. Generating a persistent ROS2 environment config file (`~/.ros2rc`) that sources ROS2 Jazzy and sets `RMW_IMPLEMENTATION=rmw_zenoh_cpp`.
 3. Reporting the installed versions and active configuration.
 
+> **Prerequisite:** ROS2 base must be installed first (`install_ros2_base`).
+
 ### Option A: Automated
 
 Run on the platform:
@@ -162,12 +166,7 @@ Run on the platform:
 ```bash
 install_ros2_env
 ```
-
-The script installs the following NavQ95-validated fixed version of `ros-jazzy-rmw-zenoh-cpp` (arm64):
-
-```
-ros-jazzy-rmw-zenoh-cpp=0.2.9-1noble.20260612.051449
-```
+The Zenoh package is installed at its fixed version and held to prevent unintended upgrades.
 
 To install a specific build, override the fixed version before running:
 
@@ -199,12 +198,12 @@ export ROS2RC_PATH=/custom/path/ros2rc
 install_ros2_env
 ```
 
-Expected output on success:
+**Expected output on success:**
 
 ```
 ROS2 Jazzy env configurator -- mode: non-interactive, version: fixed ros-jazzy-rmw-zenoh-cpp (<version>)
 
-=== Step 1/3: Install ros-jazzy-rmw-zenoh-cpp (fixed <version>) ===
+=== Step 1/3: Install ros-jazzy-rmw-zenoh-cpp (<version>) ===
 ...
 ros-jazzy-rmw-zenoh-cpp set on hold.
 
@@ -222,11 +221,11 @@ SUCCESS. All steps completed.
 To activate the ROS2 Zenoh environment, run:
   source /home/<user>/.ros2rc
 
-To activate automatically on every login, add it to the shell startup script:
+To activate automatically on every login, add it to your shell startup script:
   echo "source /home/<user>/.ros2rc" >> ~/.bashrc
 ```
 
-On failure, the script exits immediately and prints:
+**On failure**, the script exits immediately and prints:
 
 ```
 ERROR: Installation aborted at line <N>. Fix the issue above and re-run the script.
@@ -270,40 +269,25 @@ printenv | grep RMW_IMPLEMENTATION                              # -> RMW_IMPLEME
 dpkg-query -W -f='${Version}\n' ros-jazzy-rmw-zenoh-cpp        # -> <version>
 ```
 
-### Troubleshooting
-
-`/opt/ros/jazzy/setup.bash` not found — the ROS2 base installation must be completed first:
-
-```bash
-install_ros2_base
-```
-
-Re-running after a failure — the script is idempotent, safe to re-run after fixing the reported issue. Use `-i` to be prompted before each step:
-
-```bash
-install_ros2_env -i
-# Answer [Y/n] before each step; press Enter to run, n to skip
-```
-
 ---
 
 ## Installation — ROS2 Packages
 
 ### Overview
 
-`install_ros2_pkgs` installs a set of NavQ95-specific ROS2 packages on top of the ROS2 base and environment setup. Each package is installed at a NavQ95-validated fixed version and held to prevent unintended upgrades.
+`install_ros2_pkgs` installs a set of NavQ95-specific ROS2 packages on top of the ROS2 base and environment setup.
 
 Packages installed:
 
 ```
-ros-jazzy-demo-nodes-cpp      (0.33.11-1noble.20260612.180159)   # demo nodes (talker/listener)
-ros-jazzy-rosbag2             (0.26.11-1noble.20260612.202546)   # record and play back topics
-px4_msgs                      (release/1.17)                     # PX4 uORB message definitions
+ros-jazzy-demo-nodes-cpp         # demo nodes (talker/listener)
+ros-jazzy-rosbag2                # record and play back topics
+px4_msgs                         # PX4 uORB message definitions
 ```
 
-> Prerequisite: ROS2 base must be installed first (`install_ros2_base`). Some packages may also require the ROS2 environment setup (`install_ros2_env`).
+> **Prerequisite:** ROS2 base must be installed first (`install_ros2_base`). Some packages may also require the ROS2 environment setup (`install_ros2_env`).
 
-> Note: `px4_msgs` build scope. `px4_msgs` is built from source on the board. By default, only the message definitions required by the T1 usecase (`DistanceSensor.msg` and `Sensor*.msg`) are compiled, instead of the full set of 200+ messages. This reduces build time by roughly 90%, down to about 3 minutes (versus 30-60 minutes for the full set). Use the `--all-px4-msgs` flag to build every message definition instead.
+> **Note — `px4_msgs` build scope:** `px4_msgs` is built from source on the board. By default, only the message definitions required by the T1 usecase (`DistanceSensor.msg` and `Sensor*.msg`) are compiled, instead of the full set of 200+ messages. This reduces build time by roughly 90%, down to about 3 minutes (versus 30-60 minutes for the full set). Use the `--all-px4-msgs` flag to build every message definition instead.
 
 ### Install
 
@@ -313,7 +297,7 @@ Run on the platform:
 install_ros2_pkgs
 ```
 
-Each package is installed at its fixed version and held via `apt-mark hold` to prevent unintended upgrades.
+Each package is installed at its fixed version and held to prevent unintended upgrades.
 
 To install a specific build, override the fixed version before running (one variable per package, `ROS2PKG_<ID>_VERSION`):
 
@@ -379,27 +363,13 @@ dpkg-query -W -f='${Version}\n' <package-name>
 
 For a functional check, follow the usage tips printed by the script at the end of the installation.
 
-### Troubleshooting
-
-Re-running after a failure — the script is idempotent, safe to re-run after fixing the reported issue. Use `-i` to be prompted before each package:
-
-```bash
-install_ros2_pkgs -i
-# Answer [Y/n] before each package; press Enter to run, n to skip
-```
-
----
-
-## Known issues
-
-Some of the ROS2 components containing fixed versions in the scripts are obsolete and failing to install, for full compatibility please execute the scripts as instructed in the quick install section and check which versions have been tested in the build release notes.
-
 ---
 
 ## Version History
 
 | Version | Description |
 |---------|-------------|
+| v8 | `install_ros2_base`, `install_ros2_env`, `install_ros2_pkgs`: restore fixed-version pinning and `-l` flag<br>|
 | v7 | `install_ros2_base`: remove fixed-version and `apt-mark hold`; script installs latest version<br>`install_ros2_env`, `install_ros2_pkgs`: add note to use `-l` flag as fixed versions are no longer available for installation |
 | v6 | `install_ros2_pkgs`: `px4_msgs` now builds only T1-required messages (`DistanceSensor`, `Sensor*`) by default. Add `--all-px4-msgs` flag to build all messages |
 | v5 | `install_ros2_base`: add early version conflict check; `apt-mark hold` only applied in fixed-version mode |

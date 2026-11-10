@@ -50,6 +50,11 @@ TODO
 - Removed "--skip-preflight" build option. It is assumed that all packages
 are already present on the build machine (handled via Docker builds).
 
+**Compute domain (Linux / Application Processor)**
+
+- Added support for the WM8962 codec found on the **X-NAVQ95-IO** expansion
+board.
+
 ### v0.7.0
 
 #### Overview

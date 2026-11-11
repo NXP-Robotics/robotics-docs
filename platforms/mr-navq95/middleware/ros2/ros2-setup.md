@@ -25,6 +25,7 @@ This guide covers the full ROS2 setup sequence on a NavQ95 platform, from base i
 ---
 
 ## Quick Install
+> Note: Please execute the following sequence of steps to ensure full versions compatibility.
 
 ```bash
 # Step 1 — ROS2 base installation
@@ -36,6 +37,12 @@ install_ros2_env
 # Step 3 — NavQ95-specific ROS2 packages
 install_ros2_pkgs
 ```
+
+> Note: When using fixed mode (no `-l`), all three scripts draw packages from the same frozen snapshot that `install_ros2_base` selects for the pinned `ros-base` version. This ensures a consistent, coherent package sync across the whole ROS2 installation.
+> - **Fixed mode (default):** packages are installed from the dated snapshot set by `install_ros2_base` (`snapshots.ros.org`).
+> - **Latest mode (`-l`):** packages are installed from `packages.ros.org`; if the board's source is a dated snapshot, the script temporarily switches to `packages.ros.org` and restores it afterwards.
+
+> **Warning — version mixing:** Only applies when `install_ros2_base` is run without `-l` (fixed mode). In that case, running `install_ros2_env` or `install_ros2_pkgs` with `-l` will pull packages from a different sync than `ros-base`, resulting in a mixed-sync installation, which may cause incompatibilities.
 
 **Installed packages:**
 
@@ -53,9 +60,9 @@ All three scripts support the following flags - run `<script_name> -h` for detai
 ```
 <script_name> [-i] [-l] [-h]
 
-  (no flags)  Non-interactive: run all steps unattended, installs fixed version(s)
+  (no flags)  Non-interactive: run all steps unattended, installs from active ROS apt source
   -i          Interactive: prompt [Y/n] before each step
-  -l          Latest: install latest upstream packages (ignoring pinned ROS_FIXED_VERSION)
+  -l          Latest: install latest upstream packages from packages.ros.org
   -h          Show this help and exit
 
 Flags can be combined, e.g.: <script_name> -i -l
@@ -74,9 +81,7 @@ Flags can be combined, e.g.: <script_name> -i -l
 
 ### Overview
 
-`install_ros2_base` installs `ros-jazzy-ros-base` following the official ROS 2 Jazzy deb installation steps.
-
-It also installs `ros-dev-tools` and reports the active ROS2 distro, middleware, and installed package version.
+`install_ros2_base` installs `ros-jazzy-ros-base` following the official ROS 2 Jazzy deb installation steps. It also installs `ros-dev-tools` and reports the active ROS2 distro, middleware, and installed package version.
 
 ### Option A: Automated
 
@@ -85,7 +90,7 @@ Run on the platform:
 ```bash
 install_ros2_base
 ```
-Base package is installed at its fixed version and held to prevent unintended upgrades.
+The script installs `ros-jazzy-ros-base` from the matching dated ROS snapshot (fixed mode default).
 
 To install a specific build, override the fixed version before running:
 
@@ -103,9 +108,16 @@ install_ros2_base -l
 **Expected output on success:**
 
 ```
-ROS2 Jazzy base installer -- mode: non-interactive, version: <version>
+ROS2 Jazzy base installer -- mode: non-interactive, version: fixed (<version>)
 
 === Step 1/7: Set locale (UTF-8) ===
+...
+=== Step 5/7: Install ros-jazzy-ros-base (fixed <version>, source -> snapshot) ===
+Canceled hold on ros-jazzy-ros-base.
+Selected snapshot: <snapshot-date>
+SUCCESS: Installed ros-jazzy-ros-base=<version> from snapshot <snapshot-date>.
+NOTE: The ROS apt source is now permanently set to snapshot <snapshot-date>.
+      All future apt installs will use packages from this frozen sync.
 ...
 === Step 7/7: Report installation ===
 ROS_DISTRO = jazzy
@@ -114,6 +126,7 @@ ros-jazzy-ros-base installed version: <version>
 
 SUCCESS. All steps completed.
 NOTE: ROS2 is not yet active in this shell. Run: source /opt/ros/jazzy/setup.bash
+NOTE: ROS apt source is set to the snapshot chosen for <version>.
 ```
 
 **On failure**, if a shell command exits with a non-zero status (e.g. apt update fails due to no network), the script exits immediately and prints:
@@ -157,6 +170,8 @@ ros2 doctor --report | grep -i "middleware name"    # -> rmw_fastrtps_cpp (defau
 2. Generating a persistent ROS2 environment config file (`~/.ros2rc`) that sources ROS2 Jazzy and sets `RMW_IMPLEMENTATION=rmw_zenoh_cpp`.
 3. Reporting the installed versions and active configuration.
 
+No version pin is applied to `ros-jazzy-rmw-zenoh-cpp` in fixed mode — Zenoh is drawn from the same frozen snapshot as `ros-base`, guaranteeing a consistent sync without an explicit pin.
+
 > **Prerequisite:** ROS2 base must be installed first (`install_ros2_base`).
 
 ### Option A: Automated
@@ -166,16 +181,9 @@ Run on the platform:
 ```bash
 install_ros2_env
 ```
-The Zenoh package is installed at its fixed version and held to prevent unintended upgrades.
+The script installs `ros-jazzy-rmw-zenoh-cpp` from the board's active ROS apt source (the snapshot set by `install_ros2_base`).
 
-To install a specific build, override the fixed version before running:
-
-```bash
-export ZENOH_FIXED_VERSION=<version>
-install_ros2_env
-```
-
-To install the latest upstream version instead, use the `-l` (latest) flag — it will ignore the pinned `ZENOH_FIXED_VERSION`:
+To install the latest upstream version instead, use the `-l` flag:
 
 ```bash
 install_ros2_env -l
@@ -201,11 +209,10 @@ install_ros2_env
 **Expected output on success:**
 
 ```
-ROS2 Jazzy env configurator -- mode: non-interactive, version: fixed ros-jazzy-rmw-zenoh-cpp (<version>)
+ROS2 Jazzy env configurator -- mode: non-interactive, version: from active ROS apt source
 
-=== Step 1/3: Install ros-jazzy-rmw-zenoh-cpp (<version>) ===
+=== Step 1/3: Install ros-jazzy-rmw-zenoh-cpp (from active ROS apt source) ===
 ...
-ros-jazzy-rmw-zenoh-cpp set on hold.
 
 === Step 2/3: Generate ros2rc environment config ===
 Generating /home/<user>/.ros2rc ...
@@ -244,8 +251,7 @@ Install the Zenoh RMW package manually:
 
 ```bash
 sudo apt update
-sudo apt install ros-jazzy-rmw-zenoh-cpp=<version>
-sudo apt-mark hold ros-jazzy-rmw-zenoh-cpp
+sudo apt install ros-jazzy-rmw-zenoh-cpp
 ```
 
 Then create `~/.ros2rc`:
@@ -297,16 +303,7 @@ Run on the platform:
 install_ros2_pkgs
 ```
 
-Each package is installed at its fixed version and held to prevent unintended upgrades.
-
-To install a specific build, override the fixed version before running (one variable per package, `ROS2PKG_<ID>_VERSION`):
-
-```bash
-export ROS2PKG_<ID>_VERSION=<version>
-install_ros2_pkgs
-```
-
-To install the latest upstream versions instead, use the `-l` (latest) flag — it will ignore the fixed versions:
+Apt packages are installed from the board's active ROS apt source. To install the latest upstream versions instead (and clone the latest `px4_msgs` branch), use the `-l` flag:
 
 ```bash
 install_ros2_pkgs -l
@@ -369,6 +366,7 @@ For a functional check, follow the usage tips printed by the script at the end o
 
 | Version | Description |
 |---------|-------------|
+| v9 | All scripts: install packages from active ROS apt source (snapshot selected by `install_ros2_base`); fixed mode pins apt source to matching snapshot<br>`install_ros2_env`: replace `ZENOH_FIXED_VERSION` with `RMW_ZENOH_PKG` override |
 | v8 | `install_ros2_base`, `install_ros2_env`, `install_ros2_pkgs`: restore fixed-version pinning and `-l` flag<br>|
 | v7 | `install_ros2_base`: remove fixed-version and `apt-mark hold`; script installs latest version<br>`install_ros2_env`, `install_ros2_pkgs`: add note to use `-l` flag as fixed versions are no longer available for installation |
 | v6 | `install_ros2_pkgs`: `px4_msgs` now builds only T1-required messages (`DistanceSensor`, `Sensor*`) by default. Add `--all-px4-msgs` flag to build all messages |

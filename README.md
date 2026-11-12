@@ -47,6 +47,8 @@ The i.MX 95 mobile-robotics vehicle computer.
 - Middleware
   - [ROS 2 Setup](platforms/mr-navq95/middleware/ros2/ros2-setup.md)
   - [ROS 2 Multinode Communication](platforms/mr-navq95/middleware/ros2/ros2-multinode.md)
+- Flight Stack
+  - [Betaflight on MR_NavQ95](platforms/mr-navq95/flight-stack/betaflight/betaflight-documentation.md)
 
 ### MR-VMU-Tropic
 

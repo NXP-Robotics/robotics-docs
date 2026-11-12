@@ -49,6 +49,8 @@ The i.MX 95 mobile-robotics vehicle computer.
   - [ROS 2 Multinode Communication](platforms/mr-navq95/middleware/ros2/ros2-multinode.md)
 - Flight Stack
   - [Betaflight on MR_NavQ95](platforms/mr-navq95/flight-stack/betaflight/betaflight-documentation.md)
+- Product Notices
+  - [Cable issues in initial kits](platforms/mr-navq95/product-notices/cable-issues/index.md)
 
 ### MR-VMU-Tropic
 

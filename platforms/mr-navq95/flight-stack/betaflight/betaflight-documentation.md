@@ -26,26 +26,6 @@ continues to run perception, AI, ROS 2, and connectivity.
 Both stacks run on the same M7 core and use the same MCUboot boot flow. Only
 one can be active at a time.
 
-## Port status
-
-The NavQ95 Betaflight port (`NAVQ95` target, board identifier `N095`) is under
-active development. The following table summarizes the current peripheral
-support.
-
-| Peripheral | Status | Notes |
-| --- | --- | --- |
-| IMU (ICM-45686) | Working | SPI1, gyro + accelerometer |
-| Barometer (BMP581) | Working | I2C1, address 0x46 |
-| Magnetometer | Working | I2C1, address 0x14 |
-| Motor outputs (PWM) | Working | Default motor protocol |
-| Motor outputs (DShot) | Not yet supported | `DEFAULT_MOTOR_PROTOCOL = MOTOR_PROTOCOL_PWM` |
-| RC receiver (SBUS) | Working | UART5, default configuration |
-| RC receiver (CRSF / ELRS) | In progress | UART5 or UART7 |
-| GPS | In progress | — |
-| Blackbox (SD card) | Working | SDIO 4-bit |
-| Configuration storage | Working | FlexSPI1 NOR, 8 KB (two 4 KB sectors) |
-| Console / CLI | Working | LPUART2 (VCP) |
-| MSP (Configurator) | Working | UART7 |
 
 ## Serial port mapping
 
@@ -57,10 +37,6 @@ is essential for wiring and configuration.
 | VCP (Virtual COM Port) | LPUART2 | CLI console | M7 debug UART (directly accessible via the board serial console) |
 | UART5 | LPUART5 | SBUS receiver input | IO expansion board — see the [Hardware Overview](../../user-manual/hardware.md) for the exact connector and pinout |
 | UART7 | LPUART7 | MSP (Betaflight Configurator) | IO expansion board — directly accessible header pins |
-
-> Note: UART5 pads are muxed through the System Manager over SCMI. UART7 pads
-> are directly muxed via IOMUXC. Both are configured automatically by the
-> firmware at startup.
 
 ## Building
 
@@ -127,7 +103,7 @@ pyocd flash -t mimx95_cm7_mx25um --base-address 0x28020000 \
     betaflight_<version>_NAVQ95.bin -f 10m
 ```
 
-Use the **signed `.bin`** (not `.bin.raw` or `.elf`). MCUboot verifies the
+Use the **signed `.bin`** (not `.bin.raw` or `.elf`, `.bin` is the signed image). MCUboot verifies the
 image header on boot.
 
 > Note: NOR writes are not fully stable in the current release — retry until
@@ -142,7 +118,7 @@ For the full pyOCD installation options and flashing details, see the
 
 ## Connecting the Betaflight App (Configurator)
 
-The [Betaflight App](https://app.betaflight.com) is a web-based tool used to
+The [Betaflight App](https://downloads.betaflight.com/) is a desktop-based tool used to
 configure all aspects of the flight controller: receiver mapping, PID tuning,
 motor outputs, sensor calibration, modes, OSD, and blackbox. It communicates
 with the firmware over the MSP (MultiWii Serial Protocol).
@@ -153,15 +129,15 @@ with the firmware over the MSP (MultiWii Serial Protocol).
    on the IO expansion board (TX, RX, GND). UART7 is the MSP port.
 
 2. **Open the Betaflight App:** Navigate to
-   [https://app.betaflight.com](https://app.betaflight.com) in a Chromium-based
-   browser (Chrome, Edge). The app requires the Web Serial API.
+   [\[https://app.betaflight.com](https://downloads.betaflight.com/) and download the version that is most 
+   suitable for your operating system, then install it.
 
 3. **Connect:**
    - Select the serial port corresponding to your USB-to-UART adapter.
    - Baud rate: **115200** (MSP default).
    - Click **Connect**.
 
-4. The app should detect the board as `N095` and display the status page.
+4. The app should detect the board as `Betaflight FTDI` and display the status page.
 
 > Note: The Betaflight App is a progressive web app — it always runs the latest
 > version from the browser, no installation required.
@@ -239,16 +215,6 @@ memory layout is defined in the linker script `navq95_flexspi.ld`:
 
 Configuration is stored in the FlexSPI NOR at offset `0xE00000` from the image
 base (two 4 KB sectors, 8 KB total).
-
-## Known limitations
-
-- **DShot is not supported.** Motor output is PWM only. DShot support is under
-  investigation (see TARS-1170, TARS-1171).
-- **GPS is not yet enabled** (TARS-1175).
-- **ELRS / CRSF receiver support is in progress** (TARS-1174).
-- **Angle and Horizon modes** may exhibit instability (TARS-1181).
-- **RPMsg coexistence with Linux** is being evaluated; the current image runs
-  standalone on the M7 without RPMsg (TARS-1169).
 
 ## References
 

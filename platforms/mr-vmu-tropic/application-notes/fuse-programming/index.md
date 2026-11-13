@@ -126,9 +126,6 @@ Figure 7. Example generated burn_user_OTP_cfg_win.bat file in the workspace
 |---------|-------------|
 | BOOT_CFG | Boot configuration fuse field |
 | BT_FUSE_SEL | Boot fuse selection bit |
-| EVK | Evaluation kit |
-| FMU | Flight management unit |
-| MCU | Microcontroller unit |
 | OTP | One-time programmable |
 | VMU | Vehicle management unit |
 

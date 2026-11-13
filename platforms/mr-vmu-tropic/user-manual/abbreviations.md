@@ -6,7 +6,6 @@
 | DShot | Digital Shot (digital ESC control protocol) |
 | ELRS | ExpressLRS (radio-control link) |
 | ESC | Electronic speed controller |
-| GNSS | Global Navigation Satellite System |
 | GPS | Global Positioning System |
 | MCU | Microcontroller unit |
 | OSD | On-screen display |

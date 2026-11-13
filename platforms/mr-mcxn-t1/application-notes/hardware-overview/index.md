@@ -371,7 +371,6 @@ Hardware integration should always be checked against the released schematic, bi
 | CDR | Common Data Representation |
 | DAC | Digital-to-analog converter |
 | ESD | Electrostatic discharge |
-| FBS | FlatBuffers schema |
 | GNSS | Global Navigation Satellite System |
 | GPIO | General-purpose input/output |
 | GPS | Global Positioning System |

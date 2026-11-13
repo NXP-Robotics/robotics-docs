@@ -199,14 +199,11 @@ This application note provides a system-level hardware overview and should be us
 | DShot | Digital Shot (digital ESC control protocol) |
 | ELRS | ExpressLRS (radio-control link) |
 | ESC | Electronic speed controller |
-| FMU | Flight management unit |
-| GNSS | Global Navigation Satellite System |
 | MCU | Microcontroller unit |
 | OSD | On-screen display |
 | PHY | Physical-layer transceiver |
 | PWM | Pulse-width modulation |
 | RC | Radio control |
-| RTC | Real-time clock |
 | RTOS | Real-time operating system |
 | SBUS | Serial bus (radio-control receiver protocol) |
 | SPI | Serial Peripheral Interface |

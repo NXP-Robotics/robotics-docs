@@ -2,9 +2,7 @@
 
 | Acronym | Description |
 |---------|-------------|
-| BSP | Board support package |
 | DTB | Device tree blob |
-| DTBO | Device tree blob overlay |
 | eMMC | Embedded MultiMediaCard |
 | NPU | Neural processing unit |
 | RTOS | Real-time operating system |

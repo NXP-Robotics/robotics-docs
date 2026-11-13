@@ -99,17 +99,13 @@ This application note provides a system-level hardware overview and should be us
 | CAN FD | Controller Area Network Flexible Data-rate |
 | CSI | Camera Serial Interface |
 | eMMC | Embedded MultiMediaCard |
-| MCU | Microcontroller unit |
 | MIPI | Mobile Industry Processor Interface |
 | NPU | Neural processing unit |
 | PCIe | Peripheral Component Interconnect Express |
 | PHY | Physical-layer transceiver |
-| ROS 2 | Robot Operating System 2 |
-| SAI | Serial audio interface |
 | SGMII | Serial Gigabit Media-Independent Interface |
 | SoC | System on chip |
 | SPI | Serial Peripheral Interface |
-| TSN | Time-Sensitive Networking |
 | UART | Universal asynchronous receiver-transmitter |
 
 ## 12. References

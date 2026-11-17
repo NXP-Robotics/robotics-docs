@@ -11,7 +11,7 @@ see the [MR-NavQ95 overview](../overview.md).
 
 Unlike the single-MCU platforms, the MR-NavQ95 requires flashing two images with two
 different tools: the Cortex-A Linux `.wic` image with UUU, and the Cortex-M RTOS firmware
-with pyOCD. The Cortex-A image is flashed first.
+with a MCUmgr client. The Cortex-A image is flashed first.
 
 ## Get the artifacts first
 
@@ -53,9 +53,9 @@ MR-NavQ95 has two images that are flashed separately, in this order:
 | Domain | Image | Artifact (in `bin/mr-navq95/`) | Tool | Target |
 |--------|-------|--------------------------------|------|--------|
 | 1. Cortex-A (Linux) | Ubuntu root filesystem | `linux/imx-image-robotics-imx95-navq.rootfs.wic.zst` | UUU | eMMC or SD card |
-| 2. Cortex-M (RTOS) | Signed M7 firmware | `realtime/nxp_imx95_default.mcuboot.bin` | pyOCD | NOR flash |
+| 2. Cortex-M (RTOS) | Signed M7 firmware | `realtime/nxp_imx95_default.signed.bin` | mcumgr-client | NOR flash |
 
-> ℹ️ Use the signed `nxp_imx95_default.mcuboot.bin` image for the default TCM-based deployment. MCUboot verifies this image during startup. The `nxp_imx95_ddr.bin` variant is an alternative M7 firmware configuration that runs primarily from external DDR memory instead of TCM and is not packaged as an MCUboot-signed image.
+> ℹ️ Use the signed `nxp_imx95_default.signed.bin` image for the default TCM-based deployment. MCUboot verifies this image during startup. The `nxp_imx95_ddr.bin` variant is an alternative M7 firmware configuration that runs primarily from external DDR memory instead of TCM and is not packaged as an MCUboot-signed image.
 >
 > ⚠️ The Cortex-A Linux image must be flashed first; flash the Cortex-M firmware only after the board reaches the Linux login prompt.
 
@@ -63,6 +63,7 @@ MR-NavQ95 has two images that are flashed separately, in this order:
 
 - USB Type-C from USB1 (J13) — the Serial Download port used by UUU (Cortex-A flashing).
 - USB Type-C from DEBUG USB (J10) — exposes two serial consoles (Cortex-A and Cortex-M), 115200 baud, 8N1.
+- Serial connection to UART7 port - used by the MCUmgr client to connect to MCUboot and load the M7 firmware 
 - JTAG probe (NXP MCU-Link or J-Link) on the JTAG connector (J7) — used by pyOCD for Cortex-M flashing.
 - 9–52 V DC power supply on the power input connector J9.
 
@@ -91,10 +92,10 @@ Set boot switch SW2 before powering the board (and before attaching any ARA M.2 
 
 See [Flashing the Cortex-A Linux Image](../user-manual/configuring-the-hardware.md#flashing-the-cortex-a-linux-image) for full details.
 
-## Cortex-M firmware update
+## Cortex-M firmware update from host PC
 
 After the very first image upload and boot (using uuu), there are 2 ways to update the M7 application image in flash memory: 
-* On the J6 serial port, using [MCUmgr](https://docs.zephyrproject.org/latest/services/device_mgmt/mcumgr.html) client (**recommended**)
+* On the J6 serial port, using an open-source client for [MCUmgr](https://docs.zephyrproject.org/latest/services/device_mgmt/mcumgr.html) (**recommended**)
 * On the J7 Debug port using MCU Link debugger
 
 ### Flash the Cortex-M RTOS firmware using an MCUmgr client
@@ -111,11 +112,11 @@ Current deployment has been tested with [mcumgr-client](https://github.com/vouch
 
 **Flashing with mcumgr-client**
 
-1. Download and install the mcumgr-client on your Linux host using [these instructions](https://github.com/vouch-opensource/mcumgr-client#download)
+1. Download and install the mcumgr-client executable on your Linux host using [these instructions](https://github.com/vouch-opensource/mcumgr-client#download)
 2. Run the client from the command line:
 
 	```sh
-	sudo <your-path-to>/mcumgr-client -d <your-serial-port> -b 921600 upload --slot 0 /<your-path-to-M7-image>/nxp_imx95_default.mcuboot.bin
+	sudo <your-path-to>/mcumgr-client -d <your-serial-port> -b 921600 upload --slot 0 /<your-path-to-M7-image>/nxp_imx95_default.signed.bin
 	```
 
 3. Wait for approximately 90 seconds for the upload to complete
@@ -126,7 +127,7 @@ Current deployment has been tested with [mcumgr-client](https://github.com/vouch
    ```
 **Flashing with smpmgr**
 
-1. Install the client using pip:
+1. Install the smpmgr client using pip:
 	
 	```sh
 	pip install smpmgr
@@ -134,7 +135,7 @@ Current deployment has been tested with [mcumgr-client](https://github.com/vouch
 2. Run the client from the command line:
 
 	```sh
-	smpmgr --port <your-serial-port> --baudrate 921600 image upload /<your-path-to-M7-image>/nxp_imx95_default.mcuboot.bin
+	smpmgr --port <your-serial-port> --baudrate 921600 image upload /<your-path-to-M7-image>/nxp_imx95_default.signed.bin
 	```
 
 > ℹ️ <your-serial-port> would be COM<n> on Windows, or /dev/ttyUSB<n> on Linux
@@ -174,7 +175,7 @@ Current deployment has been tested with [mcumgr-client](https://github.com/vouch
 
    ```sh
    pyocd flash -t mimx95_cm7_mx25um --base-address 0x28020000 \
-       nxp_imx95_default.mcuboot.bin -f 10m
+       nxp_imx95_default.signed.bin -f 10m
    ```
 
    > NOR writes are not fully stable in the current release — retry until pyOCD reports 0 pages programmed (confirms flash matches the binary). The clock can be dropped to `4m` after repeated failures.
@@ -186,3 +187,26 @@ Current deployment has been tested with [mcumgr-client](https://github.com/vouch
    ```
 
 See [Flashing the Cortex-M RTOS Firmware](../user-manual/configuring-the-hardware.md#flashing-the-cortex-m-rtos-firmware) for full details, including the CM33-AP fallback.
+
+## Cortex-M serial recovery from Cortex-A Linux
+
+This procedure can be used in case of a failed boot of the Coretx-M7 core caused by flash image corruption.
+In this situation the MCUboot will print a notification on the M7 serial console and wait for a client to supply a valid image:
+<p align="left">
+  <img src="../../common/resources/mcuboot_serial_recovery_console.png" alt="MCUboot DFU console" width="600">
+</p>
+
+The new image can be supplied in two ways: 
+1. directly from the host PC using the same procedure described in section [Flash the Cortex-M RTOS firmware using an MCUmgr client](#flash-the-cortex-m-rtos-firmware-using-an-mcumgr-client)
+2. from a backup location in the Cortex-A55 Linux file system, using the [prebuilt mcumgr-client executable for ARM](https://github.com/vouch-opensource/mcumgr-client/releases/download/v0.1.0/mcumgr-client-linux-aarch64.zip), connected on a physical loopback serial connection from the USB port (J12) routed through a USB-to-serial adapter, to the M7 UART7 port.
+
+In the second case the mcumgr-client and M7 image can be downloaded to your PC and then loaded to the MR-Navq95 A55-Linux file system through a regular ethernet connection with scp.
+This also requires configuring a compatible IP for your MR-Navq95 ethernet connection to your PC 
+
+   ```sh
+   user@imx95-navq:~$ sudo ifconfig br0.20 up <your-board-IP> netmask 255.255.255.0          #in this particular case we are using br0.20 interface routed through the trx6 physical port
+   user@imx95-navq:~$ scp <your-userid>@<IP-of-your-connected-PC>/<path-on-your-PC>/mcumgr-client .
+   user@imx95-navq:~$ scp <your-userid>@<IP-of-your-connected-PC>/<path-on-your-PC>/nxp_mr-navq95_default.signed.bin .
+   user@imx95-navq:~$ chmod u+x mcumgr-client 
+   user@imx95-navq:~$ ./mcumgr-client -d /dev/ttyUSB0 -b 921600 -t 120 upload --slot 0 nxp_mr-navq95_default.signed.bin
+   ```

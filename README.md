@@ -74,6 +74,27 @@ The i.MX RT1064 flight management unit.
 - Flight Stack
   - [PX4 Documentation Reference](platforms/mr-vmu-tropic/flight-stack/px4/px4-documentation.md)
 
+### MR-VMU-RT1176
+
+The i.MX RT1176 real-time vehicle management unit (Pixhawk FMUv6X-RT).
+
+- [Overview](platforms/mr-vmu-rt1176/overview.md)
+- Quick Start
+  - [MR-VMU-RT1176 Quick Start](platforms/mr-vmu-rt1176/getting-started/mr-vmu-rt1176-quick-start.md)
+- User Manual
+  - [Introduction](platforms/mr-vmu-rt1176/user-manual/introduction.md)
+  - [Finding platform resources](platforms/mr-vmu-rt1176/user-manual/finding-resources.md)
+  - [Getting ready](platforms/mr-vmu-rt1176/user-manual/getting-ready.md)
+  - [Hardware Overview](platforms/mr-vmu-rt1176/user-manual/hardware.md)
+  - [Configuring the hardware](platforms/mr-vmu-rt1176/user-manual/configuring-the-hardware.md)
+  - [Abbreviations](platforms/mr-vmu-rt1176/user-manual/abbreviations.md)
+  - [References](platforms/mr-vmu-rt1176/user-manual/references.md)
+- Application Notes
+  - [Hardware Architecture and Reference Design](platforms/mr-vmu-rt1176/application-notes/hardware-overview/index.md)
+  - [Programming Boot Configuration Fuses](platforms/mr-vmu-rt1176/application-notes/fuse-programming/index.md)
+- Flight Stack
+  - [PX4 Documentation Reference](platforms/mr-vmu-rt1176/flight-stack/px4/px4-documentation.md)
+
 ### MR-MCXN-T1
 
 The MCXN947 intelligent T1 sensor/IO node.

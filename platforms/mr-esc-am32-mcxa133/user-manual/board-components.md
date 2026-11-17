@@ -23,7 +23,7 @@ The table below provides additional detail on the board interfaces.
 | Motor phase A | 3.5 mm bullet connector | Motor phase A |
 | Motor phase B | 3.5 mm bullet connector | Motor phase B |
 | Motor phase C | 3.5 mm bullet connector | Motor phase C |
-| Debug | JST-GH 6-pin | SWD debug connector (modified Pixhawk Debug Mini) |
+| Debug | JST-SH 6-pin | SWD debug connector (modified Pixhawk Debug Mini) |
 | VBAT+ | Red wire / solder pad | Battery + (2S–6S) |
 | VBAT- | Black wire / solder pad | Battery - |
 | G | 3-pin Dupont / black | GND |

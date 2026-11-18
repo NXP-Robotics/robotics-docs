@@ -135,6 +135,19 @@ The MCXA133 AM32-based electronic speed controller.
 - Application Notes
   - [Hardware Architecture and Reference Design](platforms/mr-esc-am32-mcxa133/application-notes/hardware-overview/index.md)
 
+## Capabilities
+
+Cross-platform view of what the SDK enables, with links to the per-platform guides.
+
+- Perception
+  - [Smart Vision](capabilities/perception/smart-vision.md)
+- Autonomy
+  - Navigation: rendered from the [robotics-autonomy](https://github.com/nxp-robotics/robotics-autonomy) repository README
+  - [VSLAM](capabilities/autonomy/vslam.md)
+- Flight Stacks
+  - PX4: [MR-NavQ95](https://nxp-robotics.github.io/robotics-docs/platforms/mr-navq95/flight-stack/px4/px4-documentation.html), [MR-VMU-RT1176](platforms/mr-vmu-rt1176/flight-stack/px4/px4-documentation.md)
+  - Betaflight: [MR-NavQ95](platforms/mr-navq95/flight-stack/betaflight/betaflight-documentation.md)
+
 ## System (cross-platform)
 
 - [System Level Integration Guide](system/system-solution-an/index.md)
@@ -148,6 +161,7 @@ The MCXA133 AM32-based electronic speed controller.
 | Folder | Contents |
 | --- | --- |
 | [`platforms/`](platforms/) | Per-board documentation, grouped by document type (overview, user manual, application notes, middleware, flight stack, quick start). |
+| [`capabilities/`](capabilities/) | Cross-platform capability pages (perception, autonomy, flight stacks). |
 | [`system/`](system/) | Cross-platform System Level Integration Guide and other multi-board topics. |
 | [`reference/`](reference/) | Release notes and other reference material. |
 | [`cheatsheets/`](cheatsheets/) | Printable board cheat sheets referenced from the hardware overviews. |

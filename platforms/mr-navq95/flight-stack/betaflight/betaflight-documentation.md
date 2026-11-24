@@ -26,6 +26,11 @@ continues to run perception, AI, ROS 2, and connectivity.
 Both stacks run on the same Cortex-M7 core and use the same MCUboot boot flow.
 Only one can be active at a time.
 
+> Important: Betaflight needs its own boot image. It uses a dedicated System
+> Manager configuration, U-Boot configuration and Linux device-tree overlay
+> that move the SD card to the Cortex-M7. See
+> [Boot image for Betaflight](#boot-image-for-betaflight) before flashing.
+
 ## Port structure
 
 The port is split into a generic MCU target and a board configuration:
@@ -52,7 +57,7 @@ repository (`configs/NXPI/MR_NAVQ95/config.h`), included in Betaflight as the
 | ESC telemetry | FlexIO1 receive-only UART | |
 | Receiver | SBUS on LPUART6 | |
 | GPS | LPUART5 | |
-| Blackbox | microSD card, USDHC2 4-bit | |
+| Blackbox | microSD card, USDHC2 4-bit | Needs the Betaflight boot image; the SD slot is then not available to Linux |
 | Battery voltage | ADC channel 0 (VIN) | No current sensing on the board |
 | CAN | FlexCAN2, FlexCAN3 | DroneCAN |
 | Beeper | PWM header pin 9 | Only while DIP switch S1 is ON |
@@ -85,6 +90,94 @@ header:
 | 8 | ESC telemetry input | GPIO_IO22 |
 | 9 | Beeper (with S1 ON) | GPIO_IO23 |
 
+## Boot image for Betaflight
+
+The default MR-NavQ95 boot image is set up for PX4. Betaflight needs a
+different split of hardware resources between the Cortex-A55 (Linux) and the
+Cortex-M7, so it uses a dedicated boot image built from three Betaflight
+variants:
+
+| Component | Default (PX4) | Betaflight variant | Repository |
+| --- | --- | --- | --- |
+| System Manager configuration | `mr-navq95.cfg` | `mr-navq95-betaflight.cfg` | [robotics-sm](https://github.com/NXP-Robotics/robotics-sm) |
+| U-Boot configuration | `imx95_navq_defconfig` | `imx95_navq_betaflight_defconfig` | [robotics-uboot](https://github.com/NXP-Robotics/robotics-uboot) |
+| Linux device-tree overlay | - | `imx95-navq-betaflight.dtbo` | [robotics-linux](https://github.com/NXP-Robotics/robotics-linux) |
+
+<!-- Check that the three GitHub links above exist. -->
+
+### System Manager resource changes
+
+The Betaflight System Manager configuration differs from the default one in
+these resources:
+
+| Resource | Default (PX4) | Betaflight | Used by Betaflight for |
+| --- | --- | --- | --- |
+| USDHC2 and the SD2 pads (SD card slot) | Owned by Cortex-A55 (Linux) | Owned by Cortex-M7 | Blackbox logging on the microSD card |
+| GPIO1 | No access from Cortex-M7 | Cortex-M7 access | ICM-45686 chip select (`GPIO1_IO11`) |
+| IOMUXC | No access from Cortex-M7 | Cortex-M7 access | Pin multiplexing done by the firmware |
+
+All other Cortex-M7 resources used by Betaflight (LPUART2, LPUART5, LPUART6,
+LPUART7, LPSPI1, LPI2C1, LPI2C6, FlexIO1, TPM3 to TPM5, FlexCAN2, FlexCAN3,
+ADC, FlexSPI1 NOR) are assigned to the Cortex-M7 in both configurations.
+
+<!-- IOMUXC access is a temporary measure until pin multiplexing goes through the System Manager (SCMI). Remove that row when it changes. -->
+
+### Consequences for Linux
+
+- **The SD card slot is not available to Linux.** USDHC2 belongs to the
+  Cortex-M7, so the Linux image must be flashed to and booted from **eMMC**
+  (`SW2[1:4]` = `0101`). Insert the microSD card for blackbox logs only.
+- **U-Boot** uses the `imx95-navq-betaflight` device tree, which marks USDHC2
+  as reserved. Its environment adds `imx95-navq-betaflight.dtbo` to the
+  `robotics_overlays` list.
+- **Linux** must boot with the `imx95-navq-betaflight.dtbo` overlay, which
+  marks USDHC2 as reserved. Without it, Linux faults while probing the SD
+  controller and does not finish booting. The overlay is part of the standard
+  Linux image, and the Betaflight U-Boot applies it automatically.
+
+> Warning: Always use the Betaflight System Manager, the Betaflight U-Boot and
+> the Betaflight overlay together. Mixing a Betaflight System Manager with the
+> default U-Boot or without the overlay prevents Linux from booting.
+
+### Building the Betaflight boot image with Yocto
+
+The MR-NavQ95 Yocto layer
+([meta-nxp-robotics](https://github.com/NXP-Robotics/meta-nxp-robotics))
+builds the Betaflight boot image when these two variables are set in the
+build directory's `conf/local.conf`:
+
+```bash
+echo 'UBOOT_CONFIG = "betaflight"'    >> <build_dir>/conf/local.conf
+echo 'IMXBOOT_VARIANT = "betaflight"' >> <build_dir>/conf/local.conf
+```
+
+- `UBOOT_CONFIG` selects the Betaflight U-Boot (`imx95_navq_betaflight_defconfig`).
+- `IMXBOOT_VARIANT` selects the Betaflight System Manager configuration
+  (`mr-navq95-betaflight`) for the boot container.
+
+If neither variable is set, the default (PX4) boot image is built.
+
+<!-- Add the exact boot image file name produced by Yocto, and the SDK/download location if the Betaflight boot image is published. -->
+
+### Flashing order
+
+1. Flash the Linux image to **eMMC**, as described in the
+   [MR-NavQ95 Quick Start](../../getting-started/mr-navq95-quick-start.md#flash-the-cortex-a-linux-image-uuu).
+2. Flash the Betaflight boot image to the eMMC boot partition, with the board
+   in Serial Downloader mode (`SW2[1:4]` = `1001`):
+
+   ```sh
+   ./uuu -b emmc <betaflight-boot-image>
+   ```
+
+3. Set the boot switches to eMMC (`SW2[1:4]` = `0101`) and power-cycle. Wait
+   for the Linux login prompt.
+4. Flash the Betaflight firmware to the Cortex-M7 NOR flash, as described in
+   [Flashing](#flashing).
+
+To go back to PX4, flash the default boot image again with the same `uuu`
+command, then flash the PX4 firmware.
+
 ## Building
 
 ### Using the Robotics SDK (recommended)
@@ -93,7 +186,7 @@ header:
 west sdk build -p mr-navq95 -s betaflight
 ```
 
-The build produces the following artifacts in `bin/mr-navq95/realtime/betaflight/`:
+The build produces the following artifacts in `bin/mr-navq95/realtime/`:
 
 <!-- Verify the output sub-directory and the file names after one SDK build. -->
 
@@ -147,9 +240,10 @@ Zephyr firmware.
 
 ### Prerequisites
 
+- The Betaflight boot image flashed, and Linux booted from eMMC (see
+  [Boot image for Betaflight](#boot-image-for-betaflight)).
 - JTAG probe (NXP MCU-Link or J-Link) connected to
   [Main J7 DEBUG](../../user-manual/hardware.md#main-j7-debug).
-- Linux booted on the Cortex-A55 before flashing the Cortex-M7.
 - The NXP-Robotics pyOCD fork (the i.MX 95 target is not in mainline pyOCD).
   See the
   [MR-NavQ95 Quick Start](../../getting-started/mr-navq95-quick-start.md#flash-the-cortex-m-rtos-firmware-using-pyocd-and-jtag-probe)

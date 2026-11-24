@@ -13,6 +13,10 @@ datasheet.
 
 ### Clock configuration
 
+> Note: NXP no longer uses the term "master". It appears in this document
+> only as the expansion of MCLK, the signal name used by the I2S interface
+> and the WM8962B codec data sheet.
+
 The WM8962 codec is configured as the **BCLK** and **LRCLK** provider.
 
 The WM8962 codec generates all of its clocks internally, using a crystal

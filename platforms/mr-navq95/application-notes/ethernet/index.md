@@ -291,8 +291,8 @@ other SI. This is what makes M7&harr;A55 communication work on this board
 ## 4. gPTP (IEEE 802.1AS) time synchronization
 
 The MR-NavQ95 can act as an IEEE&nbsp;802.1AS (gPTP) time-aware bridge
-(boundary clock) across the SJA1110 switch ports. A grandmaster connected on one
-switch port and time receivers connected on the other switch ports stay
+(boundary clock) across the SJA1110 switch ports. A time server connected on one
+switch port and time clients connected on the other switch ports stay
 synchronized through the NavQ95, which relays gPTP between the ports.
 
 This is provided by two of the auto-enabled services described in
@@ -301,13 +301,17 @@ Section&nbsp;2.3: `gptp-bridge.service` (the ptp4l boundary clock) and
 
 ### 4.1 Role and topology
 
-- The NavQ95 runs as a boundary clock / time-aware bridge - not a grandmaster
-  and not a plain slave.
-- `trx1` is the grandmaster-facing port; `trx2`..`trx6` face the downstream
-  time receivers.
-- The NavQ95 never becomes grandmaster: `gmCapable` is disabled and
+> Note: NXP no longer uses the term "master". It appears here only in
+> "Best Master Clock Algorithm" (BMCA), the name defined by IEEE 1588 and
+> IEEE 802.1AS. This document otherwise uses "time server" and "time client".
+
+- The NavQ95 runs as a boundary clock / time-aware bridge - not a time server
+  and not a plain time client.
+- `trx1` is the time-server-facing port; `trx2`..`trx6` face the downstream
+  time clients.
+- The NavQ95 never becomes the time server: `gmCapable` is disabled and
   `priority1`/`priority2` are set to the lowest usable value (254), so the BMCA
-  (Best Master Clock Algorithm) always selects the real grandmaster reachable
+  (Best Master Clock Algorithm) always selects the real time server reachable
   via `trx1`.
 
 ### 4.2 Configuration summary
@@ -354,7 +358,7 @@ systemctl status gptp-bridge phc2sys-gptp
 ```
 
 Follow the ptp4l log to confirm the boundary clock has locked to the
-grandmaster (look for the servo reaching a steady state with small offsets and
+time server (look for the servo reaching a steady state with small offsets and
 ports reaching the expected PTP states):
 
 ```bash
@@ -381,7 +385,7 @@ services first (see Section&nbsp;5).
 The board has two independent hardware clock (PHC) domains:
 
 - The **SJA1110 switch PHC**, disciplined by the ptp4l boundary clock
-  (`gptp-bridge.service`) from the grandmaster reachable on `trx1`.
+  (`gptp-bridge.service`) from the time server reachable on `trx1`.
 - The **i.MX&nbsp;95 NETC/ENETC PHC** exposed on the `end1` conduit interface.
 
 These two PHCs are not coupled in hardware, so by default the NETC PHC does not
@@ -458,6 +462,10 @@ This stops the services immediately and prevents them from starting on the next
 boot.
 
 ### 5.2 Create VLANs and assign ports manually
+
+> Note: NXP no longer uses the term "master". The commands in this section
+> keep the "master" keyword because it is part of the Linux iproute2
+> "ip link" syntax, which NXP does not control.
 
 The example bash script below (must be executed as `root`) creates VLANs 10
 and 20, assigning `trx1`, `trx2`, `trx3` to VLAN 10 and `trx4`, `trx5`, `trx6` to
@@ -555,8 +563,12 @@ correct.
 
 ### 5.5 Safe teardown ordering
 
+> Note: NXP no longer uses the term "master". The commands in this section
+> keep the "nomaster" keyword because it is part of the Linux iproute2
+> "ip link" syntax, which NXP does not control.
+
 When tearing the configuration down manually, delete the VLAN upper interfaces
-and unenslave the ports **before** deleting `br0` and stop anything holding a
+and detach the ports from the bridge **before** deleting `br0` and stop anything holding a
 socket on those interfaces (ptp4l / phc2sys) first. Deleting `br0` while a bound
 socket or an upper still references it can hang with
 `unregister_netdevice: waiting for br0 to become free`.
@@ -569,7 +581,7 @@ sudo systemctl stop phc2sys-netc phc2sys-gptp gptp-bridge
 sudo ip link del br0.10
 sudo ip link del br0.20
 
-# 3. unenslave ports
+# 3. detach ports from the bridge
 for p in trx1 trx2 trx3 trx4 trx5 trx6; do sudo ip link set "$p" nomaster; done
 
 # 4. delete the bridge

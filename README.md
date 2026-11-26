@@ -42,6 +42,7 @@ The i.MX 95 mobile-robotics vehicle computer.
   - [eIQ Neutron NPU](platforms/mr-navq95/application-notes/eiq-neutron-npu/index.md)
   - [ARA-240 DNPU](platforms/mr-navq95/application-notes/ara-240-dnpu/index.md)
   - [Cellular Modem](platforms/mr-navq95/application-notes/modem/index.md)
+  - [RTK GNSS](platforms/mr-navq95/application-notes/rtk-gnss/index.md)
   - [Remote ID Transmitter](platforms/mr-navq95/application-notes/remote-id-transmitter/bluetooth-remote-id-transmitter.md)
   - [LimeSDR-Micro](platforms/mr-navq95/application-notes/limesdr-micro/index.md)
 - Middleware

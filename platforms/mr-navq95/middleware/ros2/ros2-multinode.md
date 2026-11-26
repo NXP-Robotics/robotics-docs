@@ -129,7 +129,7 @@ zenoh_px4 restart
 
 MCXN-T1 Configuration Reference
 
-For more details on MCXN-T1 configuration and application-specific IP addresses, refer to the [MCXN-T1 Zenoh guide](../../../mr-mcxn-t1/application-notes/zenoh/index.md).
+For more details on MCXN-T1 configuration and application-specific IP addresses, refer to the [MCXN-T1 Zenoh guide](../../../mr-mcxn-t1/application-notes/zenoh/overview/index.md).
 
 ---
 
@@ -220,7 +220,7 @@ Pass criteria: `ros2 topic echo` prints decoded messages from MCXN-T1. No errors
 
 In this topology MCXN-T1 communicates directly with PX4 running on the NavQ95 M7 core over a peer-to-peer Zenoh link (no router involved). The MCXN-T1 node acts as the listener and PX4 connects to it.
 
-For the full configuration and validation steps, refer to [Scenario 2 — MR-MCXN-T1 node (peer) / PX4 (peer)](../../../mr-mcxn-t1/application-notes/zenoh/index.md#scenario-2-mr-mcxn-t1-node-peer-px4-peer) in the MCXN-T1 Zenoh guide.
+For the full configuration and validation steps, refer to [Scenario 2: Peer - PX4 (no router)](../../../mr-mcxn-t1/application-notes/zenoh/overview/index.md#scenario-2-peer---px4-no-router) in the MCXN-T1 Zenoh guide.
 
 ---
 

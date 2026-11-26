@@ -165,7 +165,7 @@ Figure 8. CAN0 and CAN1 buses with dual connectors
 
 The Hub includes three onboard motion and environmental sensors for experimentation.
 
-The BMM350 and BMP581 are currently disabled in software so that their shared pins can provide a dedicated UART console that captures Zephyr logs from the start of boot. To make these pins available to the sensors, the Zephyr console can instead be routed through USB CDC. I3C is the preferred interface for the BMM350 and BMP581 and is expected to be enabled once the upstream Zephyr drivers are stable. The ICM-45686 uses a separate SPI interface and is not affected by this pin-multiplexing constraint.
+The BMM350 and BMP581 are currently disabled in the Zephyr board support (the `i3c0` node and both sensors have `status = "disabled"`) for two reasons: the I3C bus stalls in a busy-wait at start-up with the current driver, and keeping I3C off frees FlexComm1 for the LPUART1 console, which captures Zephyr logs from the start of boot. To use the sensors, re-enable `i3c0` and the two sensor nodes in a devicetree overlay once the I3C start-up issue is resolved, and route the Zephyr console through USB CDC instead. I3C is the preferred interface for the BMM350 and BMP581. The ICM-45686 uses a separate SPI interface and is not affected by this pin-multiplexing constraint.
 
 - ICM-45686: a six-axis inertial measurement unit combining a three-axis accelerometer and three-axis gyroscope for measuring linear acceleration and angular motion.
 - BMM350: a three-axis magnetometer for measuring magnetic-field direction and supporting heading estimation.
@@ -377,9 +377,9 @@ This section provides only the software context needed to understand the intende
 
 The software enablement framework uses Zephyr on the MCU and separates local driver work from ROS-oriented data exchange. It provides a path for sensor and actuator data to move between the MR-MCXN-T1 node and a ROS 2-based host system over 100BASE-T1 Ethernet.
 
-ZROS is an open-source library that provides a ROS-oriented topic layer on the MCU. It supports preparing, formatting, inspecting, and exchanging sensor or actuator data in a manner similar to ROS 2 topics on a Linux host and includes an efficient zero-copy buffer mechanism.
+ZROS is an open-source library that provides a ROS-oriented topic layer on the MCU. It supports preparing, formatting, inspecting, and exchanging sensor or actuator data in a manner similar to ROS 2 topics on a Linux host and includes an efficient zero-copy buffer mechanism. Topics hold the latest sample of a statically allocated C structure.
 
-ZROS uses FlatBuffers internally for efficient MCU-side data handling. For ROS 2 interoperability, data can be statically packed into the CDR representation generated from ROS 2 IDL definitions. Zenoh-pico provides the transport and routing layer used to move data between the MCU node and the rest of the robotics system.
+ZROS itself has no serialization format. For ROS 2 and PX4 interoperability, the `zenoh_px4` bridge converts the topic data into `px4_msgs` types and encodes them as CDR with Micro-CDR. Zenoh-pico provides the transport and routing layer used to move data between the MCU node and the rest of the robotics system.
 
 The NXP Robotics SDK provides a curated and validated set of software components, tools, and documentation tested together on this hardware platform. NXP contributes improvements and fixes to upstream projects on a scheduled basis, so the latest upstream code may differ from the version included in an SDK release.
 

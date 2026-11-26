@@ -44,6 +44,31 @@ boxes are planned.
 
 ## 1. Overview
 
+### 1.1 What is inside a modern drone
+
+A modern drone is a distributed system of interconnected compute nodes. Each
+node implements one of these functions:
+
+| Function | Role |
+|---|---|
+| Autonomy compute | Fuses sensor data, runs AI, and makes mission decisions |
+| Flight management unit (FMU) | Stabilizes the vehicle and runs the real-time control loops |
+| Motor control (one ESC per motor) | Converts flight commands into precise and efficient propulsion |
+| Perception and localization | Determines position, movement, and surroundings |
+| Communication | Maintains the command, control, and telemetry links to the ground |
+| Networking | Connects the distributed compute and sensor nodes |
+| Energy management | Monitors, protects, and optimizes the battery |
+
+Drones are moving from remotely piloted aircraft running deterministic control
+loops to autonomous, software-defined systems running a perception-to-action
+loop. This increases the need for AI processing, more and better sensors,
+connectivity, safety, and security, while size, weight, and power remain
+constrained. The NXP Robotics SDK addresses this with open-source software
+(ROS 2, Ubuntu, PX4, Zephyr), a deterministic real-time domain kept separate
+from the AI workloads, and reusable reference hardware.
+
+### 1.2 The NXP Robotics SDK
+
 The NXP Robotics SDK provides validated software for a family of
 mobile-robotics boards that together cover the full compute-to-actuation
 range of a drone. A typical NXP drone is built from two cooperating
@@ -113,6 +138,23 @@ Compute (A55) and Real-time (M7) domains; sensor nodes and the flight controller
 (MR-VMU-Tropic or MR-VMU-RT1176) share a 100BASE-T1 Ethernet fabric; ESCs are
 driven over DShot/PWM.
 
+### Evolution of drone interconnects
+
+The way the nodes are connected changes with the size of the vehicle:
+
+- Small drones: the flight controller connects to the ESCs, GNSS, receiver,
+  telemetry radio, and camera mostly over UART and I2C, and drives the motors
+  with PWM or DShot.
+- Mid-size drones: CAN or CAN-FD buses and 100BASE-T1 Ethernet connect the
+  flight controller to the ESCs, battery management, RTK GNSS, UWB, and
+  payloads, with parallels to automotive architectures.
+- Next generation: a 100BASE-T1 Ethernet backbone connects every sensor and
+  actuator node to the flight controller and the companion computer, and a
+  single board such as the MR-NavQ95 can host both.
+
+The NXP Robotics SDK supports this Ethernet-based architecture, while keeping
+UART, CAN, and PWM/DShot for existing peripherals.
+
 ### Interconnects
 
 | Interconnect                              | Where it is used                                                                  | Notes                                                                                                |
@@ -166,6 +208,27 @@ The layers, top to bottom:
 - Sensors, Actuators & Hardware — cameras (MIPI-CSI), GNSS / IMU /
   optical flow / UWB, 100BASE-T1 (SJA1110 / TJA1103) and CAN,
   motors (DShot / PWM).
+
+### Open-source flight stacks
+
+The flight stack is the real-time software that runs on the flight
+controller. The main open-source flight stacks are:
+
+| Flight stack | Main use | Status | NXP hardware support | Language, RTOS, license |
+|---|---|---|---|---|
+| PX4 | Hobby, academic, commercial, and defense (autonomous) | Active | i.MX RT106x, i.MX RT117x, S32K1, S32K3, i.MX 95 (Cortex-M7), i.MX 8M Plus (Cortex-M) | C, C++; NuttX; BSD-3-Clause |
+| ArduPilot | Hobby, commercial, and defense (autonomous) | Active | i.MX RT1176 (port to Zephyr in progress) | C++, C; ChibiOS; GPL-3.0 |
+| Betaflight | Hobby (racing and freestyle) | Active | i.MX 95 (MR-NavQ95, 0.8.0), i.MX RT1176, i.MX RT1064 | C; GPL-3.0 |
+| CogniPilot | Academic (autonomous) | Active | i.MX RT106x, i.MX RT117x, S32K1, S32K3, i.MX 95 (Cortex-M) | C; Zephyr; Apache-2.0 |
+| INAV | Hobby (autonomous) | Active | None | C; GPL-3.0 |
+| Paparazzi | Academic (autonomous) | Active | LPC2148 | C; GPL-2.0 |
+
+PX4 and ArduPilot have the largest developer and user communities. Zephyr is
+becoming a common RTOS foundation for these stacks: CogniPilot already runs on
+Zephyr, PX4 on Zephyr is being developed with the i.MX RT1176 among the first
+flight controllers, and ArduPilot on Zephyr has a first public proof of
+concept on the i.MX RT1176. The NXP Robotics SDK provides Zephyr support on
+the MR-NavQ95, MR-VMU-Tropic, and MR-MCXN-T1.
 
 ## 5. The communication fabric
 
@@ -289,6 +352,17 @@ matrix.
 > not repeated here.
 
 ### 7.2 Camera and Vision AI
+
+The MR-NavQ95 provides two inference accelerators:
+
+| | eIQ Neutron NPU | ARA-240 DNPU |
+|---|---|---|
+| Hardware | Built into the i.MX 95 | M.2 module in the top M.2 Key M slot |
+| Runtime | eIQ Neutron SDK, TensorFlow Lite with the Neutron delegate | Ara runtime SDK (rt-sdk-ara2) |
+| Model format | Quantized INT8 TensorFlow Lite | Precompiled `.dvm` models |
+| Vision examples | YOLOv8, MoveNet pose | YOLOv8, YOLOX detection |
+| Generative AI | Small language models (below about 1B parameters) | LLMs such as Qwen2.5-7B-Instruct and Qwen2.5-1.5B-Coder |
+| Measured detection rate | YOLOv8n 37, YOLOX-s 15, YOLOv8x 3.3 inferences per second | YOLOv8n 298, YOLOX-s 154, YOLOv8x 16 inferences per second |
 
 Two complementary views describe the Vision-AI data path. They serve
 different purposes:

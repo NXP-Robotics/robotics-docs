@@ -55,7 +55,7 @@ MR-NavQ95 has two images that are flashed separately, in this order:
 | 1. Cortex-A (Linux) | Ubuntu root filesystem | `linux/imx-image-robotics-imx95-navq.rootfs.wic.zst` | UUU | eMMC or SD card |
 | 2. Cortex-M (RTOS) | Signed M7 firmware | `realtime/nxp_imx95_default.mcuboot.bin` | mcumgr-client | NOR flash |
 
-> ℹ️ Use the signed `nxp_imx95_default.mcuboot.bin` image for the default TCM-based deployment. MCUboot verifies this image during startup. The `nxp_imx95_ddr.bin` variant is an alternative M7 firmware configuration that runs primarily from external DDR memory instead of TCM and is not packaged as an MCUboot-signed image.
+> ℹ️ Use the signed `nxp_imx95_default.mcuboot.bin` image for the default TCM-based deployment. MCUboot verifies this image during startup. The SDK image carries an MCUboot hash but no signature; to sign it with a private key for a product, see <a href="../../../sdk/index.html#mcuboot-image-signing">MCUboot image signing</a>. The `nxp_imx95_ddr.bin` variant is an alternative M7 firmware configuration that runs primarily from external DDR memory instead of TCM and is not packaged as an MCUboot-signed image.
 >
 > ⚠️ The Cortex-A Linux image must be flashed first; flash the Cortex-M firmware only after the board reaches the Linux login prompt.
 
@@ -64,7 +64,7 @@ MR-NavQ95 has two images that are flashed separately, in this order:
 - USB Type-C from USB1 (J13) — the Serial Download port used by UUU (Cortex-A flashing).
 - USB Type-C from DEBUG USB (J10) — exposes two serial consoles (Cortex-A and Cortex-M), 115200 baud, 8N1.
 - Serial connection to UART7 port - used by the MCUmgr client to connect to MCUboot and load the M7 firmware 
-- JTAG probe (NXP MCU-Link or J-Link) on the JTAG connector (J7) — used by pyOCD for Cortex-M flashing.
+- JTAG probe ([NXP MCU-Link](https://github.com/NXP-Robotics/robotics-docs/blob/robotics-0.8.0/platforms/common/mcu-link-mr.md) or J-Link) on the JTAG connector (J7) — used by pyOCD for Cortex-M flashing.
 - 9–52 V DC power supply on the power input connector J9.
 
 Set boot switch SW2 before powering the board (and before attaching any ARA M.2 module, which physically covers SW2). See [MR-NavQ95 Board Overview](../user-manual/hardware.md) for the full `SW2[1:4]` map and connector locations.

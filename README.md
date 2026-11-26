@@ -22,6 +22,12 @@ across several boards live under [`system/`](system/).
 
 ## Platforms
 
+### Common
+
+Content shared by several platforms.
+
+- [MCU-Link-MR Debug Probe](platforms/common/mcu-link-mr.md)
+
 ### MR-NavQ95
 
 The i.MX 95 mobile-robotics vehicle computer.
@@ -116,7 +122,11 @@ The MCXN947 intelligent T1 sensor/IO node.
   - [References](platforms/mr-mcxn-t1/user-manual/references.md)
 - Application Notes
   - [Hardware Architecture and Reference Design](platforms/mr-mcxn-t1/application-notes/hardware-overview/index.md)
-  - [Zenoh Communication](platforms/mr-mcxn-t1/application-notes/zenoh/index.md)
+  - [Zenoh Communication](platforms/mr-mcxn-t1/application-notes/zenoh/overview/index.md)
+    - [Optical flow node](platforms/mr-mcxn-t1/application-notes/zenoh/applications/oflo/index.md)
+    - [GNSS node](platforms/mr-mcxn-t1/application-notes/zenoh/applications/gnss/index.md)
+    - [IO GNSS node](platforms/mr-mcxn-t1/application-notes/zenoh/applications/io_exp/index.md)
+    - [UWB ranging node](platforms/mr-mcxn-t1/application-notes/zenoh/applications/uwb_ranging/index.md)
 
 ### MR-ESC-AM32
 

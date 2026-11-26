@@ -97,6 +97,30 @@ bitbake imx-image-robotics
 
 > Note: The build may take a significant amount of time depending on the host machine's resources. The output image will be located in `build/tmp/deploy/images/imx95-navq/`.
 
+#### What the meta-nxp-robotics layer adds
+
+The `robotics-linux-manifest` pins every Yocto layer used for the image: the
+Yocto Project release, the NXP i.MX Linux BSP layers (`meta-imx`,
+`meta-freescale` and related layers), companion layers such as `meta-zephyr`,
+`meta-arm`, `meta-qt6`, and `meta-clang`, and `meta-nxp-robotics`, the
+MR-NavQ95 BSP layer. `repo sync` places the layers under `sources/`, and
+`imx-setup-release.sh` adds them to `build/conf/bblayers.conf`.
+
+`meta-nxp-robotics` provides:
+
+- Machine `imx95-navqdesktop`: the MR-NavQ95 board configuration, device-tree
+  overlays (SJA1110 switch, cameras, DSI displays), U-Boot, LPDDR5 timings,
+  the System Manager configuration, MCUboot for the Cortex-M7, and the
+  open-source Mesa GPU stack.
+- Distro `imx-desktop-xwayland`: a systemd-based distribution whose toolchain
+  and libraries match the Ubuntu 24.04 ABI, so that Ubuntu packages can be
+  installed with `apt` during the build.
+- Image `imx-image-robotics`: an Ubuntu 24.04 root file system with the
+  Yocto-built kernel, firmware, and BSP, the AI/ML stack (TensorFlow Lite with
+  the Neutron delegate, ONNX Runtime, PyTorch, NNStreamer, ARA240 runtime),
+  and the robotics components (MAVLink router, MAVSDK, Remote ID, ROS 2 setup
+  scripts, RPMsg services, libcamera). The default login is `user` / `user`.
+
 Once the build completes, proceed to [Flashing the Cortex-A Linux Image](configuring-the-hardware.md#flashing-the-cortex-a-linux-image) to write the image to the board.
 
 ## Getting the Cortex-M RTOS firmware
@@ -113,17 +137,39 @@ Follow the [NXP Robotics SDK README](https://github.com/nxp-robotics/robotics-sd
 └── nxp_imx95_ddr.bin               # DDR image, unsigned
 ```
 
-> Use the signed `nxp_imx95_default.mcuboot.bin` for the default/TCM image — MCUboot verifies it on boot. The DDR image is intentionally unsigned.
+> Use the signed `nxp_imx95_default.mcuboot.bin` for the default/TCM image — MCUboot verifies it on boot. The DDR image is intentionally unsigned. The SDK image carries an MCUboot hash but no signature; to sign it with a private key for a product, see <a href="../../../sdk/index.html#mcuboot-image-signing">MCUboot image signing</a>.
 
 ### Option 2: Build from Source
 
 Use the NXP Robotics SDK to build the RTOS firmware from source:
 
 ```sh
-west sdk build --platform navq95 --stack px4
+west sdk build --platform mr-navq95 --stack px4
 ```
 
-The output firmware will be located in the `build/` directory and also copied to `bin/mr-navq95/realtime/`.
+The output firmware is located in the `build/` directory and is also copied to `bin/mr-navq95/realtime/`. To sign the build output with a private key, see <a href="../../../sdk/index.html#mcuboot-image-signing">MCUboot image signing</a>.
+
+To build PX4 directly from the PX4 source tree instead, use the PX4 make targets:
+
+| Target | Image | Boot |
+|---|---|---|
+| `make nxp_imx95_default` | Runs from TCM, executed in place from the octal NOR flash | Started by MCUboot from slot 0; the image must be wrapped in an MCUboot header and trailer |
+| `make nxp_imx95_ddr` | Runs from DDR | Loaded by Linux; no MCUboot header |
+
+Run `make nxp_imx95_default boardconfig` to change board options. The SDK
+build wraps the default image for MCUboot automatically. For a manual PX4
+build, wrap the image with the `imgtool.py` script shipped in the PX4 tree,
+using the same parameters as the SDK:
+
+```sh
+python3 scripts/imgtool.py sign --version 1.0.0 --header-size 0x800 \
+    --slot-size 0x700000 --pad-header \
+    build/nxp_imx95_default/nxp_imx95_default.bin nxp_imx95_default.mcuboot.bin
+```
+
+This adds the MCUboot header and an SHA-256 hash, but no signature, because
+no `--key` is passed. See <a href="../../../sdk/index.html#mcuboot-image-signing">MCUboot image signing</a>
+for signing with a private key.
 
 ---
 

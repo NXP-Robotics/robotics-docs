@@ -13,7 +13,8 @@ Two application stacks are available, both built via `west sdk build --stack`:
 | MCXN-T1-ROS2 nodes (CogniPilot) | `mcxn-t1-ros2-nodes` | CogniPilot ROS 2 / zenoh sensor-node apps | Running the board as a robotics sensor node |
 
 Each build produces two images — the MCUboot bootloader and the signed
-application — which must be flashed to different addresses.
+application — which must be flashed to different addresses. To build both with
+a private key, see <a href="../../../sdk/index.html#mcuboot-image-signing">MCUboot image signing</a>.
 
 ## Download or build the artifacts
 
@@ -61,6 +62,52 @@ west sdk build --platform mr-mcxn-t1 --stack mcxn-t1-ros2-nodes  # all MCXN-T1-R
 
 For MR-MCXN-T1 the platform is `mr-mcxn-t1`. Run `west sdk list` for the authoritative list.
 
+### Zephyr samples
+
+The Zephyr stack builds stock Zephyr samples that check one part of the board
+each. Select the shield with `--shield` and the sample by name, for example
+`west sdk build --platform mr-mcxn-t1 --shield oflo sensor_shell`. Only one
+shield can be fitted and selected at a time, because the shields share the
+stacking-header pins.
+
+| `--shield` | Sample | What it checks |
+|---|---|---|
+| `t1` (no shield) | `hello_world` | MCUboot chainloading and the LPUART1 console |
+| `t1` | `dhcpv4_client` | 100BASE-T1 Ethernet through the TJA1103 PHY, DHCP |
+| `t1` | `accel_polling` | On-board ICM-45686 IMU on LPSPI8 |
+| `t1` | `can_counter` | FlexCAN0 and the TJA1462 transceiver |
+| `t1` | `led_strip` | APA102 RGB LED driven through FlexIO SPI |
+| `t1` | `cdc_acm` | USB device, CDC-ACM |
+| `t1` | `watchdog`, `rtc` | Windowed watchdog (WWDT0) and real-time clock |
+| `t1` | `zms` | Key-value storage in the 32 KB storage partition at offset `0x1F8000` |
+| `t1` | `gptp_grandmaster`, `gptp_time_receiver` | gPTP (IEEE 802.1AS) time synchronization over 100BASE-T1 (see below) |
+| `io` | `uart_pass` | UART pass-through between the console and an IO-shield UART |
+| `io` | `qdec` | Quadrature decoder input |
+| `io` | `pwm_shell` | PWM outputs, driven from the shell with the `pwm` commands |
+| `oflo` | `sensor_shell` | All OFLO shield sensors (PAA3905, AFBR-S50, ICM-42688-P, ICM-45686), with `sensor info` and `sensor get` |
+| `oflo` | `6dof_motion_drdy` | ICM-45686 IMU of the shield, data-ready interrupt |
+| `f9p` | `gnss` | u-blox NEO-F9P fix, position, time, and satellites (needs an antenna with sky view) |
+| `uwb` | `ranging_controller`, `ranging_controlee` | NXP SR250 UWB ranging between two boards |
+
+### gPTP time synchronization
+
+The `gptp_grandmaster` and `gptp_time_receiver` samples build the Zephyr
+gPTP sample for two IEEE 802.1AS roles:
+
+- `gptp_grandmaster`: the standard gPTP sample, which takes part in the best
+  master clock selection.
+- `gptp_time_receiver`: the same sample with a static time-receiver
+  configuration (`CONFIG_NET_GPTP_STATIC_TIME_RECEIVER`). Announce handling and
+  the best master clock selection are bypassed, the port is fixed in the
+  time-receiver role, and the clock follows the received Sync and Follow_Up
+  messages. Use it on networks that follow the IEEE 802.1AS automotive
+  profile, whose bridges do not send Announce messages.
+
+An MR-MCXN-T1 time receiver can also follow the MR-NavQ95, which runs a gPTP
+boundary clock across the SJA1110 switch ports. See
+[gPTP time synchronization](../../mr-navq95/application-notes/ethernet/index.md#4-gptp-ieee-8021as-time-synchronization)
+in the MR-NavQ95 Ethernet application note.
+
 More details on how to build the examples can be found in the [robotics-sdk README](https://github.com/nxp-robotics/robotics-sdk/blob/robotics-0.8.0/README.md).
 ## What to flash
 
@@ -83,13 +130,14 @@ Example:
 ```
 
 > - Flash the signed application (`zephyr.signed.bin`) at the slot0 address `0x1001C000`, not the raw `zephyr.bin` at flash base. MCUboot lives at flash base and chainloads the signed app in slot0. Writing an unsigned image at `0x10000000` will not boot.\
+> - The SDK images carry an MCUboot hash but no signature, and the SDK MCUboot checks only the hash. See <a href="../../../sdk/index.html#mcuboot-image-signing">MCUboot image signing</a> before using them in a product.
 > - The MCUboot bootloader is identical in layout across stacks; on a board that already has the bootloader only `zephyr.signed.bin` needs re-flashing at `0x1001C000` when switching between a Zephyr sample and a MCXN-T1-ROS2 node app (as long as both were signed with the same key set).
 
 ## Required hardware and connection setup
 
 - MR-MCXN-T1 base board and USB cable into the board's native USB-C connector, for power supply.
 - MR-MCXN-T1 shield variant (OFLO, GNSS, IO, or UWB) mounted on the MR-MCXN-T1 board.
-- MCU-Link-MR used for flash / debug and USB cable for power supply. This connection can be used for serial console output as well. It enumerates as `/dev/ttyACM0` (Linux/macOS) or `MCU-Link VCom Port (COM*)` (Windows) for the CDC-ACM console.
+- MCU-Link-MR (see [MCU-Link-MR Debug Probe](https://github.com/NXP-Robotics/robotics-docs/blob/robotics-0.8.0/platforms/common/mcu-link-mr.md)) used for flash / debug and USB cable for power supply. This connection can be used for serial console output as well. It enumerates as `/dev/ttyACM0` (Linux/macOS) or `MCU-Link VCom Port (COM*)` (Windows) for the CDC-ACM console.
 - 10-Pin SH Debug cable to connect the MCU-Link-MR (Pixhawk Debug Full 10 port) to the MR-MCXN-T1 base board (DEBUG port).
 
 <img src="resources/hardware-setup.png" alt="hardware-setup" width="50%">

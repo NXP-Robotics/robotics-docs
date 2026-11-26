@@ -5,6 +5,15 @@ Remote ID broadcast is a standard in its own right and is required on most drone
 
 For more information, see the [ARK Electronics RemoteIDTransmitter project](https://github.com/ARK-Electronics/RemoteIDTransmitter).
 
+Drone regulations differ by country and region. They commonly require the
+operator to register, the drone to broadcast Remote ID over Wi-Fi or
+Bluetooth, and flights without special approval to stay in uncontrolled
+airspace within visual line of sight. Check the rules that apply where the
+drone is flown, for example:
+
+- European Union: [EASA civil drones](https://www.easa.europa.eu/en/domains/civil-drones)
+- United States: [FAA Unmanned Aircraft Systems](https://www.faa.gov/uas)
+
 ## Usage
 
 The Remote ID Transmitter (rid-transmitter) is preinstalled on the Linux image. It must be connected to a PX4 instance. This document uses PX4 SITL (simulated); the same steps may apply to PX4 running on the Cortex-M7 core.

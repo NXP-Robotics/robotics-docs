@@ -79,7 +79,7 @@ Board A sends each ranging result over Ethernet using zenoh, to PX4 or ROS 2 (se
 
 ## Step 5 — Send the data to PX4 / ROS 2
 Choose one of the connection scenarios described in the [Overview — Connection scenarios](../../overview/index.md#connection-scenarios) chapter:
-#### [Scenario 1: Client - Zenoh Router (ROS 2)](../../overview/index.md#scenario-1-client---zenoh-router-ros-2)
+### [Scenario 1: Client - Zenoh Router (ROS 2)](../../overview/index.md#scenario-1-client---zenoh-router-ros-2)
 
 Check the topic data on ROS 2:
 
@@ -87,7 +87,7 @@ Check the topic data on ROS 2:
 ros2 topic echo /fmu/in/sensor_uwb
 ```
 
-#### [Scenario 2: Peer - PX4 (no router)](../../overview/index.md#scenario-2-peer---px4-no-router), then [Configure PX4 and check the data](../../overview/index.md#configure-px4-and-check-the-data)
+### [Scenario 2: Peer - PX4 (no router)](../../overview/index.md#scenario-2-peer---px4-no-router), then [Configure PX4 and check the data](../../overview/index.md#configure-px4-and-check-the-data)
 
 On the Robotics SDK PX4 image, add the sensor_uwb subscriber at runtime:
 ```bash

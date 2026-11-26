@@ -11,7 +11,7 @@ A newly manufactured board, or any board containing a new unprogrammed processor
 
 ## Programming the bootloader (first time)
 
-On a blank board, use a LinkServer-compatible probe (MCU-Link) on the Dronecode debug connector to program the bootloader, and optionally a first application image, to fixed offsets in the RT1064 QSPI flash region. This route is used for the initial bring-up and for recovering a bricked board.
+On a blank board, use a LinkServer-compatible probe ([MCU-Link-MR](https://github.com/NXP-Robotics/robotics-docs/blob/robotics-0.8.0/platforms/common/mcu-link-mr.md)) on the Dronecode debug connector to program the bootloader, and optionally a first application image, to fixed offsets in the RT1064 QSPI flash region. This route is used for the initial bring-up and for recovering a bricked board.
 
 ## Updating the PX4 application (routine)
 

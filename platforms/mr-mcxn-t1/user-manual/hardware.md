@@ -217,6 +217,60 @@ file.
 
 Test pads on the bottom side: CLK is the PHY reference clock (P1_4), GND is ground.
 
+## Zephyr board support
+
+The Zephyr board name is `mr_mcxn_t1/mcxn947/cpu0`, defined in
+`boards/nxp/mr_mcxn_t1` of the
+[NXP Robotics Zephyr tree](https://github.com/nxp-robotics/robotics-zephyr-rtos).
+
+| Item | Setting |
+|---|---|
+| Core clock | 150 MHz from PLL0, sourced from the 24 MHz crystal (set in `board.c`) |
+| Console, shell, and MCUmgr | LPUART1 on FlexComm1, 115200 baud |
+| CAN bus | FlexCAN0 is the default `zephyr,canbus` device |
+| Default configuration | MPU and hardware stack protection, TrustZone secure image, `CONFIG_MAIN_STACK_SIZE=4096` |
+| Flash runners | LinkServer, J-Link, and pyOCD |
+
+The internal flash is divided as follows:
+
+| Partition | Offset | Size | Absolute address |
+|---|---|---|---|
+| MCUboot | `0x000000` | 112 KB | `0x10000000` |
+| Image slot 0 | `0x01C000` | 952 KB | `0x1001C000` |
+| Image slot 1 | `0x10A000` | 952 KB | `0x1010A000` |
+| Storage (ZMS) | `0x1F8000` | 32 KB | `0x101F8000` |
+
+> Note: The BMM350 magnetometer and the BMP581 barometer are disabled in the
+> Zephyr board support in this release. The I3C bus stalls at start-up with
+> the current driver, and keeping I3C off frees FlexComm1 for the console.
+
+### Shields
+
+Each add-on board is a Zephyr shield. The SDK `--shield` option selects it,
+and the matching Zephyr shield is applied with `-DSHIELD=<name>`:
+
+| `--shield` | Zephyr shield | Add-on board |
+|---|---|---|
+| `t1` | None | Hub only |
+| `io` | `mr_mcxn_t1_io` | MR-MCXN-T1-IO |
+| `oflo` | `mr_mcxn_t1_ofl` | MR-MCXN-T1-OFLO |
+| `f9p` | `mr_mcxn_t1_f9p` | MR-MCXN-T1-GNSS (F9P) |
+| `uwb` | `mr_mcxn_t1_uwb` | MR-MCXN-T1-UWB (SR250) |
+
+A shield is described by `shield.yml`, `Kconfig.shield`, and a devicetree
+overlay `<name>.overlay` (optionally with `<name>.conf`) in `boards/shields/<name>/`.
+At build time the board devicetree is merged first, then the shield overlay,
+then the overlay of the sample.
+
+Only one shield can be fitted and configured at a time. The shields share pins
+of the stacking header and the FlexComm3, FlexComm6, and FlexComm7 peripherals.
+
+| Shield | MCU peripherals | Devices |
+|---|---|---|
+| OFLO | LPSPI on FlexComm3, 6, 7, and 9 | AFBR-S50 ToF sensor (FlexComm3), ICM-42688-P IMU (FlexComm6), ICM-45686 IMU (FlexComm7), PAA3905 optical-flow sensor (FlexComm9) |
+| F9P | LPUART on FlexComm7 and FlexComm3, LPI2C on FlexComm4 | u-blox NEO-F9P GNSS on FlexComm7 (initial baud rate 38400), second F9P UART for RTCM corrections on FlexComm3, RM3100 magnetometer at address `0x23` on FlexComm4 |
+| UWB | LPSPI on FlexComm7 | NXP SR250 UWB device |
+
 ## Cheat sheet
 
 All connector cards on one A4 landscape sheet: <a href="../../../cheatsheets/MR-MCXN-T1-Hub-cheatsheet.pdf">cheat sheet PDF</a>.

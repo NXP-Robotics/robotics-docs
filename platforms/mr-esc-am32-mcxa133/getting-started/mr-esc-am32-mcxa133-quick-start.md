@@ -49,7 +49,7 @@ The AM32 version is kept in the filename, so the exact version suffix depends on
 ## Connect
 
 - MCU-Link-MR / MCU-Link-Pro (or Segger J-Link) to the ESC's SWD debug connector — used for flash.
-  > ⚠️ The NXP MCU-Link-MR cable differs from the J-Link cable: NXP requires pin 3 NOT connected (connectors are otherwise identical). Using the wrong cable will fail to connect.
+  > ⚠️ The NXP MCU-Link-MR cable differs from the J-Link cable: NXP requires pin 3 NOT connected (connectors are otherwise identical). Using the wrong cable will fail to connect. See [MCU-Link-MR Debug Probe](https://github.com/NXP-Robotics/robotics-docs/blob/robotics-0.8.0/platforms/common/mcu-link-mr.md).
 - For ESC configuration, a flight controller flashed in pass-through mode exposes the ESC as a USB/serial port on the host PC (see the Configure the ESC section below).
 
 ## Flash with LinkServer

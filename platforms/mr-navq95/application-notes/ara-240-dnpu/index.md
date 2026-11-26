@@ -6,13 +6,26 @@ This guide provides the steps to setup and run the ARA240 DNPU with MR-NavQ95. I
 - Setting up the ARA SDK and eIQ AAF Connector, which is a REST-based server for LLM inference
 - Downloading and preparing models (CNNs and LLMs)
 
+## eIQ Neutron NPU and ARA-240 DNPU compared
+
+MR-NavQ95 offers two validated ways to run AI models:
+
+| | eIQ Neutron NPU | ARA-240 DNPU |
+|---|---|---|
+| Hardware | Built into the i.MX 95 | M.2 module in the top M.2 Key M slot |
+| Runtime | eIQ Neutron SDK, TensorFlow Lite with the Neutron delegate (in the BSP image) | Ara runtime SDK (rt-sdk-ara2) |
+| Model format | Quantized INT8 TensorFlow Lite models, converted on a host | Precompiled `.dvm` models, downloaded with `ara2-fetch-models` |
+| Vision examples | YOLOv8, MoveNet pose | YOLOv8, YOLOX detection |
+| Generative AI | Small language models (below about 1B parameters) | LLMs such as Qwen2.5-7B-Instruct and Qwen2.5-1.5B-Coder |
+| Typical use | CNNs and light generative AI with no extra hardware | Large CNN variants and large LLMs |
+
 ## Prerequisites
 
 Hardware:
 
 - MR-NavQ95 board
 - ARA-240 M.2 Module
-- Fan port to USB adapter
+- Power for the ARA-240 fan (see [Hardware Setup](#hardware-setup))
 - 64 GB or greater SD card recommended
 - Internet access for the board
 
@@ -23,7 +36,11 @@ Software:
 ## Hardware Setup
 
 1. Connect ARA240 to top M.2 slot on MR-NavQ95.
-2. The MR-NavQ95 does not have a fan port available for the ARA240 fans. Currently, recommendation is to use a USB adapter and plug the fans in a separate USB port. Alternatively, one of the CAN ports in the CAN expansion board can be used with an adapter.
+2. Power the ARA240 fan. The ARA240 module has its own 5 V fan connector, and the MR-NavQ95 has no dedicated fan header. Use the MR-NAVQ95-FANCB cable adapter (listed as an accessory on the MR-NavQ95-KIT web page), or any suitable 5 V source in the system, for example a USB-to-fan adapter or an adapter on one of the CAN ports of the IO expansion board.
+
+> Note: Set the boot switch SW2 before fitting the ARA240 module. The module covers SW2 once it is installed.
+
+> Warning: Under sustained inference, heat from the ARA240 raises the i.MX 95 temperature. At about 85 °C the i.MX 95 reduces its clock frequency to protect itself, which reduces inference performance. Make sure the ARA240 fan is running and that the system has enough airflow, especially in enclosed or stationary installations.
 
 ## Software setup
 
@@ -174,6 +191,8 @@ The model repositories that `ara2-fetch-models` can download on the board are li
 | `/usr/share/llm/` | Downloaded LLMs |
 
 ## Troubleshooting
+
+- **No models found:** the images and the Vision AI example do not include models. Download them on the board with `sudo ara2-fetch-models` (internet access required). See [Run CNNs](#run-cnns-yolov8-or-yolox).
 
 - **`Permission denied` when an application connects to `/var/run/proxy.sock`:** the application is running as a regular user. See [Running applications as a non-root user](#running-applications-as-a-non-root-user).
 - **`ara2-*` commands fail with `Permission denied` when creating log directories:** run them with `sudo`.

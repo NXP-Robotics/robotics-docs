@@ -9,7 +9,7 @@ Working with the MR-NavQ95 requires the board, a host PC, a debug probe, and the
 
 ## Additional hardware
 
-- A JTAG debug probe (NXP MCU-Link or J-Link) for programming the Cortex-M RTOS firmware
+- A JTAG debug probe ([NXP MCU-Link](https://github.com/NXP-Robotics/robotics-docs/blob/robotics-0.8.0/platforms/common/mcu-link-mr.md) or J-Link) for programming the Cortex-M RTOS firmware
 - A USB Type-C cable for the serial-download port (USB1 / J13)
 - A USB Type-C cable for the debug console (DEBUG USB / J10)
 - A 9 V to 52 V DC power supply (3S to 12S battery) for the power input connector (J9)

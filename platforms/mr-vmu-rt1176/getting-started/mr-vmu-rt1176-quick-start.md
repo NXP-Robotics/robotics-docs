@@ -118,7 +118,7 @@ Run `west sdk list` for the authoritative list of platforms.
 | Connection | Needed for | How |
 |------------|-----------|-----|
 | USB-C | Power on the bench, PX4 upload with QGroundControl, USB ISP | USB-C cable from the board to the PC |
-| Debug and console | Flashing with a debug probe, console output | 10-pin Pixhawk Debug Full connector (JST SM10B), through a Pixhawk debug adapter to a SEGGER J-Link or an MCU-Link-MR. The adapter's USB-C serial port is the console (115200 8N1) |
+| Debug and console | Flashing with a debug probe, console output | 10-pin Pixhawk Debug Full connector (JST SM10B), through a Pixhawk debug adapter to a SEGGER J-Link or an [MCU-Link-MR](https://github.com/NXP-Robotics/robotics-docs/blob/robotics-0.8.0/platforms/common/mcu-link-mr.md). The adapter's USB-C serial port is the console (115200 8N1) |
 | POWER1 / POWER2 | Power in the vehicle | Pixhawk-standard power module, 4.9 V to 5.5 V |
 
 The J-Link steps on this page start the J-Link Commander connected to the board:
@@ -182,6 +182,8 @@ QGroundControl connects to the board and shows the vehicle setup pages. The PX4 
 ## Booting with Zephyr
 
 Zephyr sample images are signed MCUboot images. MCUboot sits at the start of flash (`0x30000000`) and boots the signed application from its primary slot at `0x30020000`. MCUboot replaces the PX4 bootloader; see [Return to PX4](#return-to-px4) to switch back.
+
+The SDK sample images carry an MCUboot hash but no signature. To build MCUboot and an application with a private key, see <a href="../../../sdk/index.html#mcuboot-image-signing">MCUboot image signing</a>.
 
 ### Step 1: Install MCUboot (once)
 

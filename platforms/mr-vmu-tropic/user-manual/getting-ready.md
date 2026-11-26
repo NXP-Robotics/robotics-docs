@@ -16,7 +16,7 @@ Obtaining or building the images with the SDK is covered in the [Deploy and Run 
 
 ## Tools
 
-- A LinkServer-compatible debug probe (MCU-Link) for the initial bootloader programming over the Dronecode debug connector.
+- A LinkServer-compatible debug probe ([MCU-Link-MR](https://github.com/NXP-Robotics/robotics-docs/blob/robotics-0.8.0/platforms/common/mcu-link-mr.md)) for the initial bootloader programming over the Dronecode debug connector.
 - QGroundControl, or the PX4 command-line uploader, for routine PX4 application updates over USB.
 - A USB-C cable for the console and PX4 firmware uploads.
 

@@ -37,7 +37,7 @@ A first fix can take some minutes after starting the node.
 ## Step 4 — Send the data to PX4 / ROS 2
 Choose one of the connection scenarios described in the [Overview — Connection scenarios](../../overview/index.md#connection-scenarios) chapter:
 
-#### [Scenario 1: Client - Zenoh Router (ROS 2)](../../overview/index.md#scenario-1-client---zenoh-router-ros-2)
+### [Scenario 1: Client - Zenoh Router (ROS 2)](../../overview/index.md#scenario-1-client---zenoh-router-ros-2)
 
 Check the topic data on ROS 2:
 
@@ -45,7 +45,7 @@ Check the topic data on ROS 2:
 ros2 topic echo /fmu/in/sensor_gps
 ```
 
-#### [Scenario 2: Peer - PX4 (no router)](../../overview/index.md#scenario-2-peer---px4-no-router), then [Configure PX4 and check the data](../../overview/index.md#configure-px4-and-check-the-data)
+### [Scenario 2: Peer - PX4 (no router)](../../overview/index.md#scenario-2-peer---px4-no-router), then [Configure PX4 and check the data](../../overview/index.md#configure-px4-and-check-the-data)
 
 Add subscriber on PX4 (be aware of [Known issues and limitations](../../overview/index.md#known-issues-and-limitations))
 ```bash

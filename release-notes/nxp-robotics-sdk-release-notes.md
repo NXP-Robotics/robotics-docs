@@ -112,6 +112,9 @@ validation not complete · — = not applicable.
 #### New features
 
 Robotics SDK
+- Each downloaded or built image set now includes its license and SBOM files
+  (`LICENSE`, `SBOM.spdx.json`, and, for PX4, `LICENSE-NuttX` and
+  `SBOM-NuttX.spdx.json`) next to the binaries in `bin/<platform>/`.
 - Removed "--no-venv" build option. This has been a no-op for a while now.
 - Removed "--skip-preflight" build option. It is assumed that all packages
 are already present on the build machine (handled via Docker builds).
@@ -165,6 +168,10 @@ Real-time domain (PX4, Zephyr, ESC)
   mounted on the T1 node (connected to MR-NavQ95) brought up. Integration validation is not
   complete.
 - `dhcpv4_client` Zephyr sample enabled on MR-NavQ95 over the T1 link. (TARS-1004)
+- MR-NavQ95, MR-VMU-Tropic, and MR-MCXN-T1: MCUboot serial recovery, so the
+  Cortex-M application can be updated over a serial port with an MCUmgr
+  client. The images carry an MCUboot hash but no signature; see
+  <a href="../sdk/index.html#mcuboot-image-signing">MCUboot image signing</a>.
 - ESC firmware (AM32 2.20) — DShot300 / DShot600 and PWM on MR-ESC-AM32 (also exercised via
   MR-VMU-RT1176 pass-through).
 
@@ -312,8 +319,9 @@ MR-NavQ95 (i.MX 95 vehicle computer) — Compute and Real-time
 - Compute (Linux): Linux BSP 6.18.20-2.0.0; ROS2; MIPI-CSI camera pipeline and Vision AI example app.
 - ROS2 connectivity: host ↔ board ROS2 communication over Zenoh (`rmw_zenoh`).
 - Connectivity: SJA1110 Ethernet switch; Wi-Fi and Bluetooth; LTE PCIe modem.
-- AI / NPU inference: ARA240 and Neutron NPU validated. ARA240 delivers up to approximately
-  10× the inference performance of Neutron across YOLOv8 / YOLOX models.
+- AI / NPU inference: ARA240 and Neutron NPU validated. In NXP benchmarks on MR-NavQ95, ARA240
+  delivers about 5× to 10× the inference rate of Neutron, depending on the model (for example
+  YOLOv8n 298 vs 37 inferences per second, YOLOX-s 154 vs 15, YOLOv8x 16 vs 3.3).
 - Real-time: PX4 on NuttX running on the real-time control core.
 
 MR-VMU-Tropic (flight controller) — Real-time

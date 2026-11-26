@@ -97,7 +97,7 @@ Hardware:
   (Betaflight App, CLI and Linux console).
 - USB cable for flashing with `uuu` in Serial Downloader mode, as described in
   the [MR-NavQ95 Quick Start](../../getting-started/mr-navq95-quick-start.md#flash-the-cortex-a-linux-image-uuu).
-- JTAG probe (NXP MCU-Link or J-Link) for
+- JTAG probe ([NXP MCU-Link](https://github.com/NXP-Robotics/robotics-docs/blob/robotics-0.8.0/platforms/common/mcu-link-mr.md) or J-Link) for
   [Main J7 DEBUG](../../user-manual/hardware.md#main-j7-debug).
 - Optional: microSD card for blackbox logs.
 
@@ -230,6 +230,10 @@ The output is in `obj/`:
 > Note: The signed image is the `.bin` file. There is no separate
 > `.signed.bin`. If `imgtool` is not on the `PATH`, the build stops with an
 > error. Point to a different installation with `make MR_NAVQ95 IMGTOOL=<path>`.
+
+In both options, the `.bin` file carries an MCUboot hash but no signature. To
+sign it with a private key for a product, see
+<a href="../../../../sdk/index.html#mcuboot-image-signing">MCUboot image signing</a>.
 
 ### Step 3: Flash Linux and the boot image to eMMC
 

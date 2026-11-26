@@ -52,7 +52,16 @@ Key i.MX&nbsp;95 camera capabilities relevant to MR-NavQ95:
 
 ### Connect camera cable
 
-Note: Inserting the cable in the wrong way will damage the camera or the board. Check carefully the images below.
+The camera expansion board has two identical 22-pin camera connectors:
+
+| Connector | i.MX 95 interface | Can connect |
+|---|---|---|
+| CSI_B2B | MIPI CSI-2 port 1 | A camera |
+| DSICSI_B2B | Shared MIPI CSI-2 / MIPI DSI | A camera or a DSI display, but not both at the same time |
+
+Two camera expansion boards can be fitted at the same time, one on each connector.
+
+> Warning: The cable orientation differs between camera types. Inserting the cable the wrong way damages the camera or the camera expansion board. Check the images below for each camera before applying power.
 
 1. imx219, imx708, imx477
 
@@ -83,7 +92,7 @@ Cable type: opposite or same side pins.
 
 The OS08A20 uses a 22 pins connector directly, no adapter needed. Its connector has pins on top and bottom.
 
-!!!ALWAYS make sure to match pin 22 from the camera with pin 1 on the board!!!
+> Warning: For the OS08A20, always match pin 22 of the camera connector with pin 1 of the board connector.
 
 ### U-Boot configuration
 

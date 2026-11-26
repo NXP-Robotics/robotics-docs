@@ -75,6 +75,16 @@ from the power module.
 > Warning: Feed only 5 V into pins 1 and 2. A higher voltage damages the board, because there is
 > no regulator behind this connector.
 
+| Supply | Normal minimum | Normal maximum | Absolute maximum |
+|---|---|---|---|
+| USB (J1) | 4.5 V | 5.5 V | 6 V |
+| POWER1 (J2 pins 1 and 2) | 4.9 V | 5.5 V | 6 V |
+
+The kit includes the MR-VMU-PM02DHV digital power module. It accepts a 9 V to
+52 V battery (3S to 12S), supplies the regulated 5 V to J2, and reports battery
+voltage and current over the J2 I2C pins. Analog voltage and current sensing
+through ADC inputs is not supported on this board.
+
 ### Main J3 DEBUG
 
 <figure class="pinout-figure" data-pinout>
@@ -162,6 +172,19 @@ Serial port for a digital receiver such as ELRS or CRSF. Pin 1 gives 5 V out thr
 fuse, so a shorted receiver cannot pull down the board supply.
 
 > Warning: Pin 1 is a 5 V output. Never feed power into it.
+
+J11 accepts an SBUS receiver (one signal wire) or an ExpressLRS receiver using
+CRSF (bidirectional, telemetry is sent back over the radio link):
+
+| J11 signal | SBUS receiver | ELRS (CRSF) receiver |
+|---|---|---|
+| 5 V | 5 V | VCC |
+| GND | GND | GND |
+| UART RX | SBUS out | TX |
+| UART TX | Not connected | RX |
+
+The kit includes a 3-pin Futaba/Dupont to 4-pin JST-GH cable for SBUS
+receivers, and a 4-pin JST-GH to pigtail cable.
 
 ## GPS, I2C and CAN
 
@@ -293,6 +316,42 @@ keep both wires the same length. The other end needs a 100BASE-T1 device or a me
 | Ref | Board | Function | Type | Notes |
 |---|---|---|---|---|
 | SW2 BOOT | Main | Boot mode button | Push button (NANOT 240 AS) | Holding this button while the board powers up pulls boot mode 0 high and starts the serial downloader over the USB port. The second boot mode pin is tied low on the board. |
+
+## MCU peripheral map
+
+The board is built around the NXP i.MX RT1064 (MIMXRT1064DVJ6B), an Arm Cortex-M7 at 600 MHz with
+1 MB SRAM and 4 MB of in-package QSPI flash. The on-board devices connect to these MCU peripherals:
+
+| Function | Device | MCU peripheral | Notes |
+|---|---|---|---|
+| IMU 1 | TDK ICM-45686 | LPSPI3 | Data-ready interrupt |
+| IMU 2 | Bosch BMI088 (accelerometer and gyroscope) | LPSPI4 | Separate bus from IMU 1 for redundancy |
+| Magnetometer | Bosch BMM350 | LPI2C4, address `0x14` | |
+| Barometer | Bosch BMP390 or BMP388 | LPI2C4, address `0x76` | |
+| External I2C | J4 GPS module (for example IST8310 compass at `0x0e`) and LED driver NCP5623 at `0x39` | LPI2C1 | |
+| Program flash | Winbond W25Q32JV, 4 MB | FlexSPI2 | Execute in place from `0x70000000` |
+| microSD card | | USDHC1 | Logging |
+| Ethernet | TJA1103 100BASE-T1 PHY (P1) | ENET, MDIO address `0x12` | |
+| CAN FD | TJA1462 (J5) | FlexCAN3 | |
+| USB device | J1 | USB1 | |
+| RGB LED and buzzer | | FlexPWM | |
+| Arming button | GPS module (J4) | GPIO | |
+
+## PX4 serial port mapping
+
+PX4 assigns the board UARTs as follows:
+
+| Port | MCU UART | PX4 device | Connector |
+|---|---|---|---|
+| Debug console | LPUART6 | `/dev/ttyS0` | J3 DEBUG |
+| GPS | LPUART2 | `/dev/ttyS1` | J4 GPS |
+| TELEM1 | LPUART3 | `/dev/ttyS2` | J8 TELEM1 |
+| AUX (TELEM3 in QGroundControl) | LPUART4 | `/dev/ttyS3` | J7 AUX |
+| TELEM2 | LPUART5 | `/dev/ttyS4` | J9 TELEM2 |
+| ESC telemetry (one-wire, receive only) | LPUART7 | `/dev/ttyS5` | J12 and J13, pin 4 |
+| RC receiver (SBUS, CRSF) | LPUART8 | `/dev/ttyS6` | J11 RC |
+
+TELEM1 and TELEM2 have hardware RTS/CTS flow control. AUX does not.
 
 ## Notes
 

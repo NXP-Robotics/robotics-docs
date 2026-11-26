@@ -21,7 +21,7 @@ This section assumes using an MR-VMU-RT1176 programmed with Zephyr RTOS-based ES
 
 If the MR-VMU-RT1176 has not been programmed for ESC passthrough, complete these steps:
 
-1. Connect the VMU to the PC using USB-C to supply power. Connect the 10-pin Pixhawk Debug Full connector to the debugger, using either MCU-Link-MR or J-Link with a Pixhawk adapter board.
+1. Connect the VMU to the PC using USB-C to supply power. Connect the 10-pin Pixhawk Debug Full connector to the debugger, using either [MCU-Link-MR](https://github.com/NXP-Robotics/robotics-docs/blob/robotics-0.8.0/platforms/common/mcu-link-mr.md) or J-Link with a Pixhawk adapter board.
 
    <img src="resources/vmu-rt1176-connectors.png" alt="MR-VMU-RT1176 connectors" width="480">
 
@@ -102,7 +102,19 @@ On a blank device it is mandatory to also load the AM32 bootloader together with
 
 ### 2. Configuring the ESC
 
-ESCs require calibration and configuration to match the hardware specifications of both the motor and the flight controller / RC receiver. Calibration of the AM32 ESC is done with the help of a flight controller flashed to run in passthrough mode, which allows the ESC to be connected to a USB/serial port on a PC. Configuration is done via the web-based [AM32 configurator](https://am32.ca/configurator) or with a Windows-based serial tool.
+ESCs require calibration and configuration to match the hardware specifications of both the motor and the flight controller / RC receiver. The configuration tool talks to the ESC over its signal wire through a half-duplex serial link. There are two ways to provide that link:
+
+- A flight controller in passthrough mode, as described in [Setting up the ESC with the RT1176 VMU](#setting-up-the-esc-with-the-rt1176-vmu). ArduPilot, Betaflight, and CogniPilot provide passthrough by default.
+- A USB-to-UART ESC programmer connected directly to the ESC. Off-the-shelf "AM32 ESC programmer" adapters are half-duplex USB-to-UART adapters. An equivalent adapter can be built from a 3.3 V USB-to-UART cable (for example an FTDI TTL-232R-3V3 or an FT234X board) and a 1 kΩ resistor: connect the resistor between the UART TX and RX lines, connect the RX side to the ESC signal pad (S), and connect GND to the ESC ground pad (G).
+
+Two configuration tools are available:
+
+- Online: the [AM32 configurator](https://am32.ca/configurator) in a web browser.
+- Offline: the AM32 ESC Config Tool from the [AM32 downloads page](https://am32.ca/downloads) (`Esc_Config_Tool_<version>_WIN.zip`, `_Linux.zip`, or `_macOS.zip`).
+
+In both tools, select the COM port, set 115200 baud, select the ESC (1 to 4, or M1 to M4), and click Read. Set the motor parameters (input protocol, motor KV, and number of motor poles are the critical values), then click Save to write them to the ESC flash. The saved settings can be applied to the other ESCs.
+
+> Note: The offline tool shows the warning "Boot bit set to 0xFF" when the ESC has no saved configuration yet. The warning disappears after the first configuration is saved.
 
 > Note: After flashing a new image, an error may appear if the entire flash was erased during programming. To fix this, load the default configuration and save it to flash. Then set the other parameters as required — for example, the KV parameter should be set close to 960 (based on the motor characteristics), and the input signal can be either DShot or PWM depending on how the ESC is connected (directly to an RC receiver or via a flight controller).
 
@@ -111,3 +123,20 @@ ESCs require calibration and configuration to match the hardware specifications 
 When connecting the ESC via a flight controller or RC receiver, ensure that the signal coming out of the controller/receiver matches the configuration of the ESC. QGroundControl can be used to configure the flight controller to send the signal to the ESC using either PWM or DShot. For a direct connection to an RC receiver, this configuration is done in the remote-control transmitter unit.
 
 > Note: Pay attention to the polarity of the connector pins when switching between the RT1176 VMU and an RC receiver unit. The i.MX RT1176 VMU connectors have the GND pin on the top side, while the receiver may have it on the bottom side.
+
+### 4. Arming and running the motor
+
+After the ESC is configured, connect the BLDC motor to the three motor phase pads, connect the ESC signal input to the flight controller or receiver, and power the ESC from a 2S to 6S battery or a 6 V to 24 V supply.
+
+- A small green LED shows that power is present.
+- If the configuration is valid, the motor beeps and the ESC arms. The RGB LED turns solid green.
+- If the ESC does not arm, the RGB LED blinks red. The ESC accepts motor commands only when it is armed.
+
+The arming condition depends on the input protocol:
+
+- DShot: the ESC arms only after it receives DShot command 0. Any other value prevents arming. Command 0 is not the same as zero throttle, which is DShot value 48.
+- RC-PWM: the ESC arms when it receives the minimum throttle pulse.
+
+Flight controllers send the arming sequence automatically. These rules are useful when the ESC is driven by a test tool or does not arm. Swapping any two motor phase wires reverses the motor direction.
+
+The AM32 configurator and the flight-controller configuration tools (QGroundControl, Betaflight Configurator) include a motor test function.

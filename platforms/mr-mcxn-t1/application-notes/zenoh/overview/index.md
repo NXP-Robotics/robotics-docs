@@ -50,6 +50,18 @@ This page covers the steps that are **the same for every application**: node def
 
 Mode and locator are runtime settings that you can change from the shell.
 
+The node IP address can also be changed at runtime from the node console, for
+example to move the node to another subnet:
+
+```bash
+net iface                                      # show the current address
+net ipv4 del 1 10.58.0.12                      # remove the default address
+net ipv4 add 1 192.168.10.120 255.255.255.0    # add the new address
+net iface                                      # check the new configuration
+```
+
+The address change is not persistent and is lost at the next reset.
+
 ## General MR-MCXN-T1 shell command reference
 
 | Command | What to check |

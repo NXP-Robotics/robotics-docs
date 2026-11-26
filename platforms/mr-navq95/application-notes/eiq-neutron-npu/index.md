@@ -15,6 +15,19 @@ This guide covers:
 - Converting a model for the Neutron NPU with the `neutron-converter`
 - Deploying and benchmarking the model on the target
 
+## eIQ Neutron NPU and ARA-240 DNPU compared
+
+MR-NavQ95 offers two validated ways to run AI models:
+
+| | eIQ Neutron NPU | ARA-240 DNPU |
+|---|---|---|
+| Hardware | Built into the i.MX 95 | M.2 module in the top M.2 Key M slot |
+| Runtime | eIQ Neutron SDK, TensorFlow Lite with the Neutron delegate (in the BSP image) | Ara runtime SDK (rt-sdk-ara2) |
+| Model format | Quantized INT8 TensorFlow Lite models, converted on a host | Precompiled `.dvm` models, downloaded with `ara2-fetch-models` |
+| Vision examples | YOLOv8, MoveNet pose | YOLOv8, YOLOX detection |
+| Generative AI | Small language models (below about 1B parameters) | LLMs such as Qwen2.5-7B-Instruct and Qwen2.5-1.5B-Coder |
+| Typical use | CNNs and light generative AI with no extra hardware | Large CNN variants and large LLMs |
+
 ## Prerequisites
 
 Hardware:

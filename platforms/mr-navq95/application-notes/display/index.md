@@ -51,6 +51,11 @@ Set the display overlay in the `dsicsi_b2b` variable:
 
 For the 5" display use `imx95-navq-dsicsi-disp-5inch.dtbo` with either method.
 
+The BSP also contains `imx95-navq-dsicsi-lt8912b.dtbo` for an HDMI output
+through an LT8912B DSI-to-HDMI bridge on the DSICSI_B2B port. That setup needs
+the MR-NavQ95 MiniSAS module, which is not yet available, so it is not
+validated in this release.
+
 ## Create the weston user
 
 ```bash

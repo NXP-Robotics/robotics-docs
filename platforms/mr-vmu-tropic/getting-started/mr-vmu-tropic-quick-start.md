@@ -40,7 +40,7 @@ For MR-VMU-Tropic the platform is `mr-vmu-tropic`. Run `west sdk list` for the a
 
 Use this route for the initial bring-up — it programs the PX4 bootloader (needed only once, on a blank board) and, optionally, a first application image directly to QSPI. Once the bootloader is present, prefer the [PX4 firmware upload](#flash-the-px4-application-recommended) route below for routine application updates.
 
-The LinkServer can be installed from [here](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/linkserver-for-microcontrollers:LINKSERVER). Make sure it is installed correctly and visible by running `LinkServer -v` on a terminal. On Windows the LinkServer path is e.g. `C:\NXP\LinkServer_<ver>\LinkServer.exe`.
+The debug probe is described in [MCU-Link-MR Debug Probe](https://github.com/NXP-Robotics/robotics-docs/blob/robotics-0.8.0/platforms/common/mcu-link-mr.md). The LinkServer can be installed from [here](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/linkserver-for-microcontrollers:LINKSERVER). Make sure it is installed correctly and visible by running `LinkServer -v` on a terminal. On Windows the LinkServer path is e.g. `C:\NXP\LinkServer_<ver>\LinkServer.exe`.
 
 1. Flash the bootloader (first time / blank board)
 
@@ -60,14 +60,29 @@ The LinkServer can be installed from [here](https://www.nxp.com/design/design-ce
 
    Reset the board; the bootloader chainloads the app at `0x70020000`.
 
+#### Alternative: flash with a SEGGER J-Link
+
+Connect the probe to J3 DEBUG (Pixhawk Debug Full, JST-SH 10-pin). An adapter
+from the J-Link 20-pin or 10-pin header to Pixhawk Debug Full is required. In
+J-Link Commander, connect to device `MIMXRT1064` over SWD, then run:
+
+```text
+loadbin nxp_mr-tropic_bootloader.bin 0x70000000
+loadbin nxp_mr-tropic_default.bin 0x70020000
+```
+
+The second command is optional. Reset the board after flashing.
+
 ### Flash the PX4 application (recommended)
 
 Once the PX4 bootloader is on the board, PX4 firmware is delivered as a `.px4` container (`nxp_mr-tropic_default.px4`) and uploaded over USB — no debug probe needed. The board's PX4 bootloader accepts the upload when the board is (re)connected; the uploader waits for it and resets automatically.
 
 - With QGroundControl (easiest):
-  1. Open QGroundControl → Vehicle Setup → Firmware.
-  2. Unplug the board, then plug it back in over USB when prompted.
+  1. Open QGroundControl → Vehicle Setup → Firmware. Use a QGroundControl daily build; older releases do not detect the MR-VMU-Tropic bootloader.
+  2. Disconnect all power (USB and battery), then plug the board back in over USB when prompted. Connect it directly to the PC, not through a USB hub.
   3. Choose Advanced settings → Custom firmware file, select `nxp_mr-tropic_default.px4`, and let QGroundControl flash and reboot the board.
+
+  > Note: Selecting "PX4 Pro Stable Release" instead of a custom file installs the upstream PX4 build. That build does not contain the fixes delivered with this SDK release, so use the SDK `.px4` file.
 
 - With the PX4 command-line uploader (from a PX4-Autopilot source tree, useful for CI/scripting):
 
@@ -89,7 +104,31 @@ The MR-VMU-Tropic platform also publishes Zephyr sample images for board bring-u
 <west topdir>/bin/mr-vmu-tropic/zephyr/<sample>/zephyr.signed.bin
 ```
 
-where `<sample>` is any one of `hello_world`, `gpio`, `bmi08x_icm45686`, `bmm350`, `bmp390`, `pwmLED`, `can`, `sdcard`, `dhcpv4_client`, `usb`, `watchdog`, `rtc`.
+Each sample checks one part of the board:
+
+| `<sample>` | Zephyr sample | Peripheral checked |
+|---|---|---|
+| `hello_world` | `samples/hello_world` | Console on LPUART6 (J3 DEBUG), 115200 8N1 |
+| `gpio` | `samples/basic/button` | Arming button (`gpio-keys`) |
+| `pwmLED` | `samples/basic/fade_led` | RGB LED driven by FlexPWM |
+| `bmi08x` | `samples/sensor/accel_polling` | BMI088 accelerometer and gyroscope on LPSPI4 |
+| `icm45686` | `samples/sensor/6dof_motion_drdy` | ICM-45686 IMU on LPSPI3, data-ready interrupt |
+| `bmm350` | `samples/sensor/magn_polling` | BMM350 magnetometer on LPI2C4, address `0x14` |
+| `bmp390` | `samples/sensor/pressure_polling` | BMP390 barometer on LPI2C4, address `0x76` (the same driver also supports the BMP388 fitted on some boards) |
+| `can` | `samples/drivers/can/counter` | FlexCAN3 and the TJA1462 transceiver (J5) |
+| `sdcard` | `samples/subsys/fs/fs_sample` | microSD card on USDHC1 (FAT file system) |
+| `dhcpv4_client` | `samples/net/dhcpv4_client` | 100BASE-T1 Ethernet through the TJA1103 PHY (P1) |
+| `usb` | `samples/subsys/usb/cdc_acm` | USB device (J1), CDC-ACM |
+| `watchdog` | `samples/drivers/watchdog` | Watchdog timer (WDOG0) |
+| `rtc` | `samples/drivers/rtc` | Real-time clock |
+
+The Zephyr board definition is `mr_vmu_tropic` (`boards/nxp/mr_vmu_tropic` in the
+[NXP Robotics Zephyr tree](https://github.com/nxp-robotics/robotics-zephyr-rtos)).
+It divides the 4 MB QSPI flash into an MCUboot partition (128 KB at
+`0x70000000`) and two 1984 KB image slots (slot 0 at `0x70020000`, slot 1 at
+`0x70210000`). The SDK Zephyr images carry an MCUboot hash but no signature;
+see <a href="../../../sdk/index.html#mcuboot-image-signing">MCUboot image signing</a>
+before using them in a product.
 
 ### First time boot: Flash MCUBoot with LinkServer
 

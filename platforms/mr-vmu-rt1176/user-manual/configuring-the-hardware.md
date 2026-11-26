@@ -12,7 +12,7 @@ A newly manufactured board, or any board containing a new unprogrammed i.MX RT11
 
 Boards shipped from March 2024 onward have the PX4 bootloader installed. On a board without a bootloader, or to recover a bricked board, program the bootloader in one of two ways:
 
-- With a debug probe (SEGGER J-Link or MCU-Link-MR) on the Pixhawk Debug Full connector, through a Pixhawk debug adapter.
+- With a debug probe (SEGGER J-Link or [MCU-Link-MR](https://github.com/NXP-Robotics/robotics-docs/blob/robotics-0.8.0/platforms/common/mcu-link-mr.md)) on the Pixhawk Debug Full connector, through a Pixhawk debug adapter.
 - Over USB, without a debug probe, using the i.MX RT1176 boot ROM serial download (ISP) mode and the MCUXpresso Secure Provisioning Tool. The board enters ISP mode with the `reboot -i` command from the MAVLink console, or by holding the BOOT button on the FMU module while powering the board.
 
 ## Updating the PX4 application (routine)

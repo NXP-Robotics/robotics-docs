@@ -55,6 +55,8 @@ AM32 uses it for KISS-format serial telemetry, reporting:
 - accumulated consumption
 - electrical RPM
 
+TX outputs LPUART1 at 115200 baud, 8N1. The flight controller requests a telemetry frame by setting the telemetry bit of a DShot frame. AM32 can also send a frame every 30 ms (the "30 ms telemetry" option), or, in RC-PWM mode, when the flight controller pulls the signal line low for about 30 µs. See the [Input Protocols and Telemetry](../input-protocols/index.md) application note for details.
+
 TX is optional and is not required for motor control. It is separate from bidirectional DShot telemetry, which returns eRPM over the main DShot signal wire and does not require TX. TX may be connected to a compatible flight-controller telemetry input or to a suitable 3.3 V USB-to-UART receiver for diagnostics.
 
 > Note: TX should not normally be connected to the debugger through J13. A modified debug cable must be used with pin 3 removed: a debugger or probe could load or drive the telemetry signal and interfere with operation or SWD access.
@@ -156,7 +158,16 @@ The AM32 firmware implements:
 - Adjustable dead time
 - Sinusoidal startup sequence (optional / configurable)
 
-The MCU calculates the active commutation sector, drives the appropriate gate-driver inputs, and regulates motor power through PWM modulation of the active MOSFET pair. The AM32 software and algorithms are outside the scope of this document; refer to the upstream AM32 repositories and community forums for support.
+The MCU calculates the active commutation sector, drives the appropriate gate-driver inputs, and regulates motor power through PWM modulation of the active MOSFET pair.
+
+Six-step commutation works as follows:
+
+1. In each step, the MCU switches on two of the six MOSFETs, so that one motor phase is connected to the positive supply, a second phase is connected to ground, and the third phase floats.
+2. The current in the two energized windings creates a magnetic field that pulls the permanent-magnet rotor towards the next position.
+3. As the rotor turns, it induces a back-EMF voltage in the floating winding. When that voltage crosses the virtual-neutral level, the rotor is halfway through the step.
+4. The firmware waits for the same time again after the zero-cross and then switches to the next MOSFET pair.
+
+Six steps make one electrical revolution. The step rate gives the electrical RPM (eRPM), which is the value reported in the ESC telemetry. The mechanical RPM is the eRPM divided by the number of motor pole pairs. Motors with more pole pairs give more torque at low speed and finer control. Swapping any two motor phases reverses the direction of rotation. The AM32 software and algorithms are outside the scope of this document; refer to the upstream AM32 repositories and community forums for support.
 
 ## Debug interface
 
@@ -166,7 +177,7 @@ Figure 7. Modified DroneCode Debug Mini interface
 
 J13 is a 6-pin JST-SH connector and provides the hardware programming and debug connection for the MCXA133 MCU. The connector is based on the standard Pixhawk Debug Mini interface but uses a modified pin assignment for this board. A correspondingly modified debug cable must be used: pin 3, which is assigned as a console output on the MR-ESC-AM32, should normally be left disconnected from the debugger. Connecting an unmodified debugger cable may drive or load this console signal and is not recommended.
 
-Any SWD-capable programmer supporting MCX MCUs may be used to program this board. The MCU-Link-MR already includes the corresponding 6-pin JST-SH Dronecode Debug Mini and Standard interface connectors. Otherwise, a Dronecode / PX4 / Pixhawk JTAG-connector debug adapter may be required as documented at [docs.px4.io](https://docs.px4.io).
+Any SWD-capable programmer supporting MCX MCUs may be used to program this board. The [MCU-Link-MR](https://github.com/NXP-Robotics/robotics-docs/blob/robotics-0.8.0/platforms/common/mcu-link-mr.md) already includes the corresponding 6-pin JST-SH Dronecode Debug Mini and Standard interface connectors. Otherwise, a Dronecode / PX4 / Pixhawk JTAG-connector debug adapter may be required as documented at [docs.px4.io](https://docs.px4.io).
 
 <img src="resources/swd-jtag-adapter.svg" alt="Example SWD (JTAG) hardware debugging interface adapter" width="480">
 

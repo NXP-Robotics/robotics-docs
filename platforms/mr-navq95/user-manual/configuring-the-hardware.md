@@ -87,7 +87,7 @@ For boot switch settings and connector locations, see [MR-NavQ95 Board Overview]
 
 - Cortex-A image: The Cortex-A Linux image must be flashed to the board before flashing the Cortex-M firmware. See [Flashing the Cortex-A Linux Image](configuring-the-hardware.md#flashing-the-cortex-a-linux-image).
 - Host PC: Ubuntu is required to run pyOCD. Other Linux distributions may work but are not tested.
-- JTAG probe: A JTAG debug probe (e.g. NXP MCU-Link or J-Link) must be connected between the host PC and the MR-NavQ95 JTAG connector before flashing.
+- JTAG probe: A JTAG debug probe (e.g. [NXP MCU-Link](https://github.com/NXP-Robotics/robotics-docs/blob/robotics-0.8.0/platforms/common/mcu-link-mr.md) or J-Link) must be connected between the host PC and the MR-NavQ95 JTAG connector before flashing.
 - Firmware image: Obtain the RTOS firmware as described in [Getting the Cortex-M RTOS Firmware](installing-software-tools.md#getting-the-cortex-m-rtos-firmware).
 
 ---

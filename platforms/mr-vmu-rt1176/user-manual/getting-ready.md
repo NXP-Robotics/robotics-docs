@@ -14,7 +14,7 @@ The MR-VMU-RT1176 kit contains:
 
 ## Additional hardware
 
-- A debug probe for SWD programming: a SEGGER J-Link or an NXP MCU-Link-MR, connected through a Pixhawk debug adapter to the Pixhawk Debug Full connector
+- A debug probe for SWD programming: a SEGGER J-Link or an NXP [MCU-Link-MR](https://github.com/NXP-Robotics/robotics-docs/blob/robotics-0.8.0/platforms/common/mcu-link-mr.md), connected through a Pixhawk debug adapter to the Pixhawk Debug Full connector
 - A USB-C cable for the console, power during bench work, and PX4 firmware uploads
 - Optional: a 100BASE-T1 to 100BASE-TX adapter, such as the RDDRONE-T1ADAPT, to connect the T1 Ethernet port to a PC
 

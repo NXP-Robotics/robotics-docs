@@ -43,7 +43,17 @@ The MR-NavQ95 board exposes the following Ethernet ports:
   <img src="resources/navq95board.png" alt="MR-NavQ95 board with expansion cards" width="600">
 </p>
 
-### 1.2 T1 adapter
+### 1.2 Switch connection to the i.MX 95
+
+- The SJA1110 connects to the i.MX 95 ENETC Port 2 through a 2500BASE-X
+  (2.5 Gbit/s SGMII) link, which Linux sees as `end1`.
+- Linux configures the switch over SPI (LPSPI4) with the DSA driver.
+- The 100BASE-T1 PHYs of the switch ports are managed over the `mdio_baseT1`
+  MDIO bus.
+- The RJ45 port uses ENETC Port 0 and an RTL8211F 1 Gbit/s PHY over RGMII.
+  It supports TSN and PTP.
+
+### 1.3 T1 adapter
 
 The T1 adapter is used to connect a 100BASE-T1 port to standard RJ45 equipment:
 

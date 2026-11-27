@@ -49,7 +49,7 @@ NXP is introducing ZROS as a new open-source library that provides the ROS-orien
 
 #### Data representation
 
-ZROS uses FlatBuffers (FBS) internally for efficient MCU-side data handling. For ROS 2 interoperability, ZROS can statically pack this data into the CDR representation generated from the ROS 2 IDL definitions. Users normally work through this default ROS 2-compatible path. Customers requiring high performance scenarios can use FlatBuffers instead.
+ZROS topics carry plain C structures. ZROS itself has no serialization format: it copies each sample into and out of the topic buffer. In the MR-MCXN-T1 node applications, the IMU, magnetometer, GNSS, and time-reference topic structures follow the fixed struct layout of the CogniPilot `synapse_fbs` FlatBuffers schema (FBS), and this layout is checked at build time. For PX4 and ROS 2 interoperability, the `zenoh_px4` bridge converts each bridged topic into the matching `px4_msgs` type and encodes it as CDR with Micro-CDR. In this release, only CDR-encoded `px4_msgs` data is sent off the MCU. For the ZROS API, topic backends, and shell commands, see the [ZROS application note](../application-notes/zros/index.md).
 
 ### Zenoh-pico
 

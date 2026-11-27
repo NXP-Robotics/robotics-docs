@@ -122,6 +122,7 @@ The MCXN947 intelligent T1 sensor/IO node.
   - [References](platforms/mr-mcxn-t1/user-manual/references.md)
 - Application Notes
   - [Hardware Architecture and Reference Design](platforms/mr-mcxn-t1/application-notes/hardware-overview/index.md)
+  - [ZROS Publish/Subscribe](platforms/mr-mcxn-t1/application-notes/zros/index.md)
   - [Zenoh Communication](platforms/mr-mcxn-t1/application-notes/zenoh/overview/index.md)
     - [Optical flow node](platforms/mr-mcxn-t1/application-notes/zenoh/applications/oflo/index.md)
     - [GNSS node](platforms/mr-mcxn-t1/application-notes/zenoh/applications/gnss/index.md)

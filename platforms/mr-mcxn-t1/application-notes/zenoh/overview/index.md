@@ -7,7 +7,7 @@ Each application in the `mcxn-t1-ros2-nodes` stack turns an MR-MCXN-T1 board int
 sensor driver -> ZROS topic (inside the MCU) -> zenoh_px4 bridge -> CDR px4_msgs -> zenoh-pico (Ethernet) -> PX4 uORB / ROS 2
 ```
 
-- **ZROS** is the publish/subscribe layer inside the MCU.
+- **ZROS** is the publish/subscribe layer inside the MCU. See the [ZROS application note](../../zros/index.md).
 - The **`zenoh_px4`** bridge reads the ZROS topics, encodes them as CDR `px4_msgs` and publishes them over **zenoh** on `<domain>/fmu/in/<topic>/...`.
 
 The MR-MCXN-T1 node supports two link

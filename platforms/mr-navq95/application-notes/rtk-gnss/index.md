@@ -30,14 +30,9 @@ required: no code change and no image rebuild.**
 | Baud rate | **38400** (UBX in/out) |
 | RTCM source | Any NTRIP client that forwards RTCM3 corrections to PX4 as MAVLink `GPS_RTCM_DATA` |
 
-```mermaid
-flowchart LR
-  N[NTRIP caster] -->|RTCM3| C[NTRIP client]
-  C -->|"MAVLink GPS_RTCM_DATA"| M[PX4 M7<br/>gps_inject_data]
-  M --> G[PX4 gps driver]
-  G -->|"/dev/ttyS4 @38400"| F[ZED-F9P UART1]
-  F -->|UBX position| G --> S[sensor_gps]
-```
+<img alt="RTK GNSS data flow: NTRIP caster, NTRIP client, PX4 on the M7, gps driver, ZED-F9P and sensor_gps" src="resources/img/flowChartRTCM.png" width="900">
+
+*Figure 1. RTK GNSS data flow on the MR-NavQ95.*
 
 #### Prerequisites
 
@@ -52,7 +47,7 @@ flowchart LR
 
 <img alt="Holybro H-RTK F9P GNSS module" src="resources/img/holybro-h-rtk-f9p.jpg" width="480">
 
-*Figure 1. Holybro H-RTK F9P GNSS module.*
+*Figure 2. Holybro H-RTK F9P GNSS module.*
 
 1. Connect the module's GPS cable to the **J8 GPS** connector on the MR-NavQ95 IO expansion
    board (UART5, PX4 GPS1 port). The connector position is shown in the
@@ -114,6 +109,11 @@ listener sensor_gps
 To reach an RTK fix, the receiver needs RTCM3 corrections from a base station near the
 vehicle. In this setup they travel as follows:
 
+<img alt="RTK correction path: NTRIP caster, NTRIP client, PX4 mavlink, PX4 gps driver and ZED-F9P UART1, with steps 1 to 4" src="resources/img/RTK_correction_path.png" width="900">
+
+*Figure 3. RTK correction path from the NTRIP caster to the receiver. The step numbers
+match the list below.*
+
 1. An **NTRIP client** connects to an NTRIP caster, selects a mountpoint and receives the
    RTCM3 stream.
 2. The client sends each RTCM3 frame to PX4 as MAVLink **`GPS_RTCM_DATA`** messages. Frames
@@ -128,26 +128,11 @@ client's own documentation for the caster, mountpoint and credential settings.
 > Keep NTRIP credentials out of shell history and shared scripts, for example by passing
 > them through environment variables or a protected configuration file.
 
-#### 4.2 M7: provide a MAVLink link for the client (after every boot)
+#### 4.2 Connect the NTRIP client to PX4
 
-PX4 needs a MAVLink instance that the NTRIP client can reach. On the M7, set an IP address
-on `eth0` and start a UDP MAVLink instance that points to the host running the client:
-
-```
-ifconfig eth0 <M7_IP> netmask <NETMASK> dr <GATEWAY_IP>
-mavlink start -u <LOCAL_PORT> -o <REMOTE_PORT> -t <CLIENT_IP> -r 200000
-```
-
-| Option | Meaning |
-|---|---|
-| `-u <LOCAL_PORT>` | local UDP port on the M7 |
-| `-o <REMOTE_PORT>` | UDP port the NTRIP client listens on (**must match** the client's MAVLink connection setting) |
-| `-t <CLIENT_IP>` | IP address of the host running the NTRIP client |
-| `-r 200000` | max MAVLink data rate (B/s); leaves enough bandwidth for the correction stream |
-
-> If the client runs on the A55, M7 to A55 traffic goes through the SJA1110 CPU-port hairpin
-> and needs at least one `trx` port to be linked. See
-> [Ethernet, Section 3](../ethernet/index.md#3-interface-partitioning-a55m7).
+Any MAVLink link to PX4 can carry the corrections, for example QGroundControl with its
+RTK/NTRIP settings, or an NTRIP client running on the MR-NavQ95 A55. The link only has to
+deliver `GPS_RTCM_DATA` to PX4 with enough bandwidth for the correction stream.
 
 #### 4.3 Check the correction source
 
@@ -179,21 +164,25 @@ listener sensor_gps
 
 #### 5.1 Rule
 
-> **Every RTCM3 message (frame) sent to the module must be <= 255 bytes.**
+> With the MR-NavQ95 M7 PX4 image (robotics-0.8.0), **every RTCM3 frame forwarded on GPS1
+> (`/dev/ttyS4`) must be <= 255 bytes.**
 >
-> A single larger frame blocks the RTCM injection **permanently** until the GPS driver is
-> restarted (`gps stop` / `gps start -d /dev/ttyS4 -b 38400`).
+> This is a limit of the firmware's serial transmit path, not of RTCM3 or of the ZED-F9P.
+> A larger frame stops further RTCM injection (`rate RTCM injection` 0.00 Hz,
+> `rtcm buf full` increasing). Restarting the GPS driver (`gps stop` /
+> `gps start -d /dev/ttyS4 -b 38400`) clears the queued data and restores operation.
 
 #### 5.2 Reason
 
-The PX4 GPS driver writes only **complete** RTCM frames to the UART, and only when the whole
-frame fits into the free space of the UART transmit buffer. On `/dev/ttyS4` this buffer is
-**256 B** (max. 255 B free). A frame larger than 255 B never fits: it stays at the head of the
-queue and all following corrections are blocked behind it.
+The PX4 GPS driver writes each RTCM frame to the UART in one piece, and only when the whole
+frame fits into the free space of the UART transmit buffer. On `/dev/ttyS4` this buffer holds
+**256 B** (at most 255 B free). A larger frame never fits and stays queued, and all following
+corrections wait behind it.
 
-This limit is fixed in the firmware image and **cannot be changed by parameters or nsh
-commands**. The only setup-level action is to choose a correction source whose frames are
-small enough.
+The buffer size is set when the firmware image is built and **cannot be changed by
+parameters or nsh commands**. The only setup-level action is to choose a correction source
+whose frames are small enough. Other images or other GPS ports can have a different limit.
+
 
 | Stage | Max size |
 |---|---|
@@ -218,8 +207,6 @@ param save
 ```
 gps stop
 gps start -d /dev/ttyS4 -b 38400
-ifconfig eth0 <M7_IP> netmask <NETMASK> dr <GATEWAY_IP>
-mavlink start -u <LOCAL_PORT> -o <REMOTE_PORT> -t <CLIENT_IP> -r 200000
 gps status
 ```
 

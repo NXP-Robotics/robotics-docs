@@ -150,7 +150,10 @@ Cross-platform view of what the SDK enables, with links to the per-platform guid
 
 ## System (cross-platform)
 
-- [System Level Integration Guide](system/system-solution-an/index.md)
+- Drone
+  - [Drone Integration Guide](system/drone/drone-integration-guide/index.md)
+- AMR
+  - [AMR Integration Guide](system/amr/amr-integration-guide/index.md)
 
 ## Reference
 
@@ -162,7 +165,7 @@ Cross-platform view of what the SDK enables, with links to the per-platform guid
 | --- | --- |
 | [`platforms/`](platforms/) | Per-board documentation, grouped by document type (overview, user manual, application notes, middleware, flight stack, quick start). |
 | [`capabilities/`](capabilities/) | Cross-platform capability pages (perception, autonomy, flight stacks). |
-| [`system/`](system/) | Cross-platform System Level Integration Guide and other multi-board topics. |
+| [`system/`](system/) | Cross-platform integration guides per robot type (`drone/`, `amr/`). |
 | [`reference/`](reference/) | Release notes and other reference material. |
 | [`cheatsheets/`](cheatsheets/) | Printable board cheat sheets referenced from the hardware overviews. |
 | [`release-notes/`](release-notes/) | Bundled component release notes (for example, the ARA software release notes). |

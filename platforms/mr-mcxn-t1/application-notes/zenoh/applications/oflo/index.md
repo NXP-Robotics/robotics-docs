@@ -76,5 +76,5 @@ listener sensor_combined
 
 ## References
 - App source: [robotics-apps `mcxn-t1-ros2-nodes/app/optical_flow`](https://github.com/NXP-Robotics/robotics-apps/tree/robotics-0.8.0/mcxn-t1-ros2-nodes/app/optical_flow)
-- Shield: [MR-MCXN-T1-OFLO](../../../../user-manual/shields/ofl.md)
+- Shield: [MR-MCXN-T1-OFLO](../../../hardware-overview/index.md#6-mr-mcxn-t1-ofl-hardware)
 - Messages: [PX4 `SensorOpticalFlow.msg`](https://github.com/nxp-robotics/robotics-PX4-Autopilot/blob/robotics-0.8.0/msg/SensorOpticalFlow.msg), [PX4 `DistanceSensor.msg`](https://github.com/nxp-robotics/robotics-PX4-Autopilot/blob/robotics-0.8.0/msg/DistanceSensor.msg), [PX4 `SensorCombined.msg`](https://github.com/nxp-robotics/robotics-PX4-Autopilot/blob/robotics-0.8.0/msg/SensorCombined.msg)

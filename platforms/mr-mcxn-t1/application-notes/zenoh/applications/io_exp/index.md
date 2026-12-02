@@ -61,5 +61,5 @@ The node reads the receiver through its UART port, which sends nothing out of th
 
 ## References
 - App source and details: [robotics-apps](https://github.com/NXP-Robotics/robotics-apps/tree/robotics-0.8.0/mcxn-t1-ros2-nodes/app/io-exp)
-- Shield: [MR-MCXN-T1-IO](../../../../user-manual/shields/io.md)
+- Shield: [MR-MCXN-T1-IO](../../../hardware-overview/index.md#4-mr-mcxn-t1-io-hardware)
 - Messages: [PX4 `SensorGnss.msg`](https://github.com/nxp-robotics/robotics-PX4-Autopilot/blob/robotics-0.8.0/msg/SensorGnss.msg), [PX4 `RtcmData.msg`](https://github.com/nxp-robotics/robotics-PX4-Autopilot/blob/robotics-0.8.0/msg/RtcmData.msg)

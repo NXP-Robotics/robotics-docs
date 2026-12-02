@@ -86,5 +86,5 @@ listener rtcm_corrections
 
 ## References
 - App source and details: [robotics-apps](https://github.com/NXP-Robotics/robotics-apps/tree/robotics-0.8.0/mcxn-t1-ros2-nodes/app/gnss)
-- Shield: [MR-MCXN-T1-GNSS](../../../../user-manual/shields/f9p.md)
+- Shield: [MR-MCXN-T1-GNSS](../../../hardware-overview/index.md#5-mr-mcxn-t1-f9p-hardware)
 - Messages: [PX4 `SensorGnss.msg`](https://github.com/nxp-robotics/robotics-PX4-Autopilot/blob/robotics-0.8.0/msg/SensorGnss.msg), [PX4 `RtcmData.msg`](https://github.com/nxp-robotics/robotics-PX4-Autopilot/blob/robotics-0.8.0/msg/RtcmData.msg)

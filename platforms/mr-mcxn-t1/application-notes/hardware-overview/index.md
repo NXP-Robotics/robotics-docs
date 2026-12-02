@@ -8,6 +8,7 @@ This document covers the MR-MCXN-T1 Hub and the following add-on boards:
 - MR-MCXN-T1-IO: input/output shield with Dronecode standard connectors
 - MR-MCXN-T1-F9P: GPS/GNSS shield with RTK capability
 - MR-MCXN-T1-OFL: optical-flow shield with distance sensor and optical-flow measurement
+- MR-MCXN-T1-UWB: ultra-wideband (UWB) shield with single-sided and double-sided two-way ranging (SS-TWR, DS-TWR), time difference of arrival (TDoA) ranging, angle-of-arrival (azimuth and elevation), and UWB radar capability
 
 This document is hardware focused. Software is referenced only where needed to explain the intended use of a hardware function. Detailed software installation, configuration, APIs, middleware, and application development are covered in the [MR-MCXN-T1 User Manual](../../user-manual/index.md) and the NXP Robotics SDK documentation.
 
@@ -44,6 +45,7 @@ The MR-MCXN-T1 family consists of the Hub board and application-specific add-on 
 - IO board: an example actuator and general-purpose I/O shield that transforms the T1 node into an I/O interface using common robotics connectors; a production implementation would typically integrate the shield and Hub into an optimized single-board node.
 - F9P board: an example GNSS sensor shield with RTK capability that transforms the T1 node into a precision-positioning node; a production implementation would typically integrate the shield and Hub into an optimized single-board node.
 - OFL board: an example optical-flow and distance-sensor shield that transforms the T1 node into a local motion-sensing node; a production implementation would typically integrate the shield and Hub into an optimized single-board node.
+- UWB board: an example ultra-wideband shield that transforms the T1 node into a UWB ranging and sensing node, supporting two-way ranging, TDoA, angle of arrival (azimuth and elevation), and UWB radar; a production implementation would typically integrate the shield and Hub into an optimized single-board node.
 
 ### 2.3 Single-connector node concept
 
@@ -315,7 +317,59 @@ Surface reflectivity, texture, ambient light, contamination, vibration, and moun
 
 The shield includes ICM-42688-P and ICM-45686 inertial sensors, provisions for IMU synchronization, and configured FlexComm/SPI communication paths for the optical-flow, distance, and inertial devices. Verify shield orientation, power rails, chip-select routing, synchronization signals, reset or interrupt lines, and the active Zephyr overlay against the released schematic before operation.
 
-## 7. Software context
+## 7. MR-MCXN-T1-UWB hardware
+
+### 7.1 Overview
+
+The MR-MCXN-T1-UWB is an ultra-wideband (UWB) add-on board based on the Amosense ASMOP1DO0A30 module with an integrated NXP SR250. The module supports single-sided and double-sided two-way ranging, time difference of arrival (TDoA), angle-of-arrival measurement (azimuth and elevation), and UWB radar. Measurement results are delivered to the robotic system through the Hub Ethernet connection.
+
+<img src="resources/uwb-shield-block-diagram.svg" alt="MR-MCXN-T1-UWB shield block diagram" width="640">
+
+Figure 14. MR-MCXN-T1-UWB shield block diagram
+
+### 7.2 UWB subsystem
+
+The shield carries an NXP SR250 UWB subsystem in an AMO SR250 3D module. The SR250 communicates with the MCXN947 over SPI. Supporting hardware includes two P3A1604 4-bit level translators, one for the SPI signals and one for the control signals, which adapt the signal levels between the MCXN947 and the SR250, and an LDO that supplies the SR250 I/O domain.
+
+The SR250 firmware is downloaded by the host at startup; it is not stored permanently on the shield.
+
+### 7.3 Antenna interface
+
+The AMO SR250 3D module provides four UWB antennas, each with a band-pass filter:
+
+| Antenna | Type |
+|---------|------|
+| TX Radar | Receptacle |
+| TRX Vertical | Receptacle and LTCC antenna |
+| RX H Center | LTCC antenna |
+| RX H Left | LTCC antenna |
+
+The horizontal and vertical antenna arrangement allows angle-of-arrival measurement in azimuth and elevation. Angle-of-arrival accuracy depends on the antenna geometry and on device calibration data that must match the module that is used.
+
+### 7.4 Interface connections
+
+The following table lists the shield interface connections. These connections reflect the shield documentation; the active Zephyr shield overlay determines software configuration.
+
+| Function | Connection |
+|----------|------------|
+| SR250 SPI | FLEXCOMM7 SPI |
+| SPI clock | UWB_SPI_SCK — P3_3 |
+| SPI data from SR250 | UWB_SPI_MISO — P3_2 |
+| SPI data to SR250 | UWB_SPI_MOSI — P3_4 |
+| SPI chip select | UWB_SPI_CS — P3_5 |
+| Wake-up control | UWB_WAKEUP — P3_1 |
+| Reset | UWB_RSTN — P3_6 |
+| Host interrupt | UWB_HOST_IRQ — P3_10 |
+
+
+### 7.5 Installation considerations
+
+- Mount the shield so that the antenna side faces the expected peer or target direction, with a clear line of sight.
+- Keep metal parts, cables, and carbon structures away from the antenna area.
+- Record the mounting position and orientation of the node relative to the robot frame; angle-of-arrival results are reported in the shield frame.
+- Validate distance and angle accuracy in the installed configuration before use.
+
+## 8. Software context
 
 This section provides only the software context needed to understand the intended hardware role. Software installation, build procedures, configuration, APIs, middleware, examples, and troubleshooting are outside the scope of this hardware application note; see the [MR-MCXN-T1 User Manual](../../user-manual/index.md).
 
@@ -327,9 +381,9 @@ ZROS uses FlatBuffers internally for efficient MCU-side data handling. For ROS 2
 
 The NXP Robotics SDK provides a curated and validated set of software components, tools, and documentation tested together on this hardware platform. NXP contributes improvements and fixes to upstream projects on a scheduled basis, so the latest upstream code may differ from the version included in an SDK release.
 
-## 8. Hardware installation and bring-up
+## 9. Hardware installation and bring-up
 
-### 8.1 Before applying power
+### 9.1 Before applying power
 
 - Confirm the Hub and add-on board part numbers and revisions.
 - Inspect both boards for damage, contamination, or misplaced components.
@@ -338,33 +392,34 @@ The NXP Robotics SDK provides a curated and validated set of software components
 - Confirm the expected current demand of the Hub and attached peripherals.
 - Connect antennas or optical assemblies required by the selected add-on board.
 
-### 8.2 Initial power-on checks
+### 9.2 Initial power-on checks
 
 Use a current-limited supply where appropriate. Check for abnormal current, unexpected heating, and the expected local power rails before connecting the node to the wider robotic system.
 
-### 8.3 Ethernet connection
+### 9.3 Ethernet connection
 
 Connect the 100BASE-T1 interface using the intended cable and mating hardware. Verify the physical link before proceeding to software-level communication checks. Although 100BASE-T1 connections are polarity-sensitive, many PHYs can correct reversed polarity automatically or under software control.
 
-### 8.4 Peripheral verification
+### 9.4 Peripheral verification
 
 Verify the attached add-on board one functional block at a time. Hardware verification should establish correct power, connectivity, signal levels, and basic device presence before application-level testing.
 
-### 8.5 Handling and integration
+### 9.5 Handling and integration
 
 Use appropriate electrostatic-discharge precautions. Do not hot-plug interfaces unless the applicable board documentation explicitly permits it. Provide mechanical support and strain relief appropriate to the installation.
 
-## 9. Conclusion
+## 10. Conclusion
 
-The MR-MCXN-T1 family provides a compact hardware approach for distributed sensing, connectivity, and edge processing in mobile robotics, and specifically acts as an efficient physical embodiment of a ROS 2 node. The MCXN947-based Hub combines local processing with two-wire 100BASE-T1 Ethernet, while the IO, F9P, and OFL add-on boards demonstrate common robotics input/output, positioning, and motion-sensing functions.
+The MR-MCXN-T1 family provides a compact hardware approach for distributed sensing, connectivity, and edge processing in mobile robotics, and specifically acts as an efficient physical embodiment of a ROS 2 node. The MCXN947-based Hub combines local processing with two-wire 100BASE-T1 Ethernet, while the IO, F9P, OFL and UWB add-on boards demonstrate common robotics input/output, positioning, motion-sensing, and UWB ranging and sensing functions.
 
 Hardware integration should always be checked against the released schematic, bill of materials, and board-revision documentation. Detailed software enablement is intentionally covered in a separate document.
 
-## 10. Abbreviations
+## 11. Abbreviations
 
 | Acronym | Description |
 |---------|-------------|
 | ADC | Analog-to-digital converter |
+| AoA | Angle of arrival |
 | CAN | Controller Area Network |
 | CAN FD | Controller Area Network Flexible Data-rate |
 | CAN SIC | Controller Area Network Signal Improvement Capability |
@@ -398,11 +453,14 @@ Hardware integration should always be checked against the released schematic, bi
 | SDIO | Secure Digital Input Output |
 | SDK | Software development kit |
 | SPI | Serial Peripheral Interface |
+| TDoA | Time difference of arrival |
 | UART | Universal asynchronous receiver-transmitter |
+| UCI | UWB Command Interface |
 | USB | Universal Serial Bus |
 | USB CDC | USB Communications Device Class |
+| UWB | Ultra-wideband |
 | VBUS | USB bus-supply voltage |
 
-## 11. References
+## 12. References
 
 - [MR-MCXN-T1 Hub repository](https://github.com/NXP-Robotics/mr_mcxn_t1_hub)

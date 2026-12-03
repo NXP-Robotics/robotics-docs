@@ -260,6 +260,7 @@ Software
   driver, and signals being alternatively allocated to LPUART. Optical-flow and GNSS data
   are available to a ROS2 system via the Cerebri ZROS → ROS2 bridge over the T1 link.
   (TARS-391, TARS-392, TARS-397)
+- MR-MCXN-T1-UWB: the shield is not yet calibrated so the distance, AoA and FoM values are not accurate.(TARS-1385, TARS-1396).
 
 MR-ESC-AM32
 

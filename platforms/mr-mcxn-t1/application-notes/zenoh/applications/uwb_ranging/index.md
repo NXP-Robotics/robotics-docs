@@ -78,6 +78,7 @@ Check the topic data on PX4:
   ```
 
 ## Known issues and limitations
+- The UWB shield is not yet calibrated so the distance, AoA and FoM values are not accurate. Ticket: [TARS-1385](https://jira.sw.nxp.com/browse/TARS-1385).
 
 ## References
 - App source: [robotics-apps](https://github.com/NXP-Robotics/robotics-apps/tree/robotics-0.8.0/mcxn-t1-ros2-nodes/app/uwb_ranging_controller)

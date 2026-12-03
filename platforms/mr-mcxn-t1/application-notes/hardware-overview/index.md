@@ -321,7 +321,9 @@ The shield includes ICM-42688-P and ICM-45686 inertial sensors, provisions for I
 
 ### 7.1 Overview
 
-The MR-MCXN-T1-UWB is an ultra-wideband (UWB) add-on board based on the Amosense ASMOP1DO0A30 module with an integrated NXP SR250. The module supports single-sided and double-sided two-way ranging, time difference of arrival (TDoA), angle-of-arrival measurement (azimuth and elevation), and UWB radar. Measurement results are delivered to the robotic system through the Hub Ethernet connection.
+The MR-MCXN-T1-UWB is an ultra-wideband (UWB) add-on board based on the Amosense ASMOP1DO0A30 module with an integrated NXP SR250. Depending on the module configuration and software support, the SR250 platform provides UWB capabilities including SS-TWR, DS-TWR, TDoA, AoA and UWB radar. 
+
+The features supported by the MR-MCXN-T1-UWB reference implementation are described in the corresponding Robotics SDK application documentation. Measurement results are delivered to the robotic system through the Hub Ethernet connection.
 
 <img src="resources/uwb-shield-block-diagram.svg" alt="MR-MCXN-T1-UWB shield block diagram" width="640">
 
@@ -344,7 +346,7 @@ The AMO SR250 3D module provides four UWB antennas, each with a band-pass filter
 | RX H Center | LTCC antenna |
 | RX H Left | LTCC antenna |
 
-The horizontal and vertical antenna arrangement allows angle-of-arrival measurement in azimuth and elevation. Angle-of-arrival accuracy depends on the antenna geometry and on device calibration data that must match the module that is used.
+The horizontal and vertical antenna arrangement allows angle-of-arrival measurement in azimuth and elevation. Accurate angle-of-arrival results require device calibration data that matches the module that is used.
 
 ### 7.4 Interface connections
 

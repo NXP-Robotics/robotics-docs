@@ -134,7 +134,7 @@ not found, confirm the `limesuiteng` package is installed (`which limeConfig`).*
 
 `limeConfig --initialize` also accepts options to set up both the RX and TX
 chains in one call. The following configures a 2.402&nbsp;GHz setup (RX and TX both
-at 2.402&nbsp;GHz, 20&nbsp;Msps, 5&nbsp;MHz LPF):
+at 2.402&nbsp;GHz, 10&nbsp;Msps, 5&nbsp;MHz LPF):
 
 ```sh
 limeConfig --initialize --rxen=1 --txen=1 \
@@ -142,8 +142,9 @@ limeConfig --initialize --rxen=1 --txen=1 \
     --txpath=Band2 --rxpath=LNAH \
     --txlpf=5e6 --rxlpf=5e6 \
     --rxgain=40 --txgain=10 \
-    --samplerate=20e6
+    --samplerate=10e6
 ```
+
 
 What the options do:
 
@@ -154,8 +155,9 @@ What the options do:
   band path.
 - `--rxlpf=5e6 --txlpf=5e6` - RX / TX analog low-pass filter bandwidth.
 - `--rxgain=40 --txgain=10` - RX / TX gain in dB.
-- `--samplerate=20e6` - 20&nbsp;Msps (above the ~3.84&nbsp;Msps LA9310 floor; see
-  Troubleshooting).
+- `--samplerate=10e6` - 10&nbsp;Msps (known-good rate; above the ~3.84&nbsp;Msps
+  LA9310 floor; see Troubleshooting).
+
 
 Below command is for putting RF into loopback mode, by poking few LMS7002M registers
 (address,value pairs in hex, e.g. `010C88C5` = write `0x88C5` to register `0x010C`).
@@ -181,10 +183,11 @@ limeConfig --initialize --rxen=1 --txen=1 \
     --txpath=Band2 --rxpath=LNAH \
     --txlpf=5e6 --rxlpf=5e6 \
     --rxgain=40 --txgain=10 \
-    --samplerate=20e6
+    --samplerate=10e6
 
 # run test
 frontendDelayTest
+
 ```
 
 Check the available options for your build:
@@ -252,7 +255,7 @@ CMake config package from `soapysdr-dev`; no pkg-config needed.)
 
 Bring the radio up first, then capture.
 
-Default capture - 2,000,000 complex samples at 2.4&nbsp;GHz, 20&nbsp;Msps,
+Default capture - 2,000,000 complex samples at 2.4&nbsp;GHz, 10&nbsp;Msps,
 40&nbsp;MHz bandwidth, into `/tmp/iq.cf32`:
 
 ```sh
@@ -261,10 +264,11 @@ limeConfig --initialize --rxen=1 --txen=1 \
     --txpath=Band2 --rxpath=LNAH \
     --txlpf=5e6 --rxlpf=5e6 \
     --rxgain=40 --txgain=10 \
-    --samplerate=20e6
+    --samplerate=10e6
 
 iq_capture
 ```
+
 
 FM broadcast band, 4&nbsp;Msps, 40&nbsp;dB gain, 10M samples:
 
@@ -275,7 +279,8 @@ iq_capture --freq 98e6 --rate 4e6 --gain 40 --nsamples 10000000 --out /tmp/fm.cf
 2400&nbsp;MHz ISM example on the high-band LNA:
 
 ```sh
-iq_capture --freq 2400e6 --rate 20e6 --bw 40e6 --gain 40 --antenna LNAH --channel 0
+iq_capture --freq 2400e6 --rate 10e6 --bw 40e6 --gain 40 --antenna LNAH --channel 0
+
 ```
 
 Options:
@@ -284,7 +289,7 @@ Options:
 |---------------|-------------------------------------------------|----------------------|
 | `--args`      | SoapySDR device args                            | `driver=limesuiteng` |
 | `--freq`      | RX center frequency (Hz)                        | `2.4e9`              |
-| `--rate`      | Sample rate (Hz)                                | `20e6`               |
+| `--rate`      | Sample rate (Hz)                                | `10e6`               |
 | `--bw`        | Analog LPF bandwidth (Hz)                       | `40e6`               |
 | `--gain`      | Overall RX gain (dB)                            | `30`                 |
 | `--antenna`   | Antenna port name                               | device default       |
@@ -293,6 +298,7 @@ Options:
 | `--format`    | Sample/file format: `cf32` or `cs16`            | `cf32`               |
 | `--nsamples`  | Complex samples to capture (`0` = until Ctrl-C) | `2000000`            |
 | `--out`       | Output file path                                | `/tmp/iq.<format>`   |
+
 
 #### Antenna / channel selection
 
@@ -338,13 +344,14 @@ sample rate used at capture. Requires `python3-numpy` and `matplotlib`.
 cd /usr/share/sdr-examples/soapysdr-iq-capture
 
 # cf32 capture, baseband spectrum
-python3 plot_iq.py /tmp/iq.cf32 --rate 20e6
+python3 plot_iq.py /tmp/iq.cf32 --rate 10e6
 
 # cs16 capture
-python3 plot_iq.py /tmp/iq.cs16 --rate 20e6 --format cs16
+python3 plot_iq.py /tmp/iq.cs16 --rate 10e6 --format cs16
 
 # label the spectrum with absolute RF (center freq used at capture)
-python3 plot_iq.py /tmp/iq.cf32 --rate 20e6 --freq 2400e6
+python3 plot_iq.py /tmp/iq.cf32 --rate 10e6 --freq 2400e6
+
 ```
 
 Plots are executed on host PC due to missing dependencies on NavQ95 (e.g. Xserver)
@@ -375,7 +382,7 @@ usable by any SoapySDR-based software:
 | Symptom | Likely cause | Action |
 |---|---|---|
 | `limeDevice` / `SoapySDRUtil --find` lists nothing | PCIe link or driver not up | Check `lspci`, `lsmod \| grep lime`, `dmesg \| grep -i -e lime -e la9310` |
-| `setSampleRate ... Failed` at low rates | LA9310 system-clock floor (~30&nbsp;MHz, derived from the sample rate at ~8x) refuses rates below ~**3.84&nbsp;Msps** | Use a higher rate (the 20&nbsp;Msps default is fine); avoid e.g. `--rate 2e6` on this radio |
+| `setSampleRate ... Failed` at low rates | LA9310 system-clock floor (~30&nbsp;MHz, derived from the sample rate at ~8x) refuses rates below ~**3.84&nbsp;Msps** | Use a higher rate (the 10&nbsp;Msps default is fine); avoid e.g. `--rate 2e6` on this radio |
 | Aliased / out-of-band energy in the capture | Analog LPF (`--bw`) wider than the digitized Nyquist span (+/- rate/2) | Set `--bw` close to `--rate` for an alias-free baseband |
 | Many `O` / `SOAPY_SDR_OVERFLOW` overruns | Host cannot keep up; samples dropped | Lower `--rate` or write to faster storage; the overflow count is reported at exit |
 | `limeConfig: command not found` | `limesuiteng` package / `PATH` issue | `which limeConfig`; confirm the package is installed |

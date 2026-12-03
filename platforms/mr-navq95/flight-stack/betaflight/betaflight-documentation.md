@@ -111,7 +111,7 @@ Host software:
   See the
   [MR-NavQ95 Quick Start](../../getting-started/mr-navq95-quick-start.md#flash-the-cortex-m-rtos-firmware-using-pyocd-and-jtag-probe)
   for the installation steps.
-- The [Betaflight App](https://downloads.betaflight.com/).
+- The [Betaflight App](https://downloads.betaflight.com/), the latest available version (v2026.12.1)
 
 ### Step 1: Get the Betaflight boot image
 

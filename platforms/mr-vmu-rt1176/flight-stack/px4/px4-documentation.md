@@ -9,9 +9,9 @@ The MR-VMU-RT1176 is supported upstream by the PX4 maintenance and test teams un
 Pixhawk FMUv6X-RT target. The board-specific page covers the connectors, serial port mapping,
 voltage ratings, debug port, and firmware build target:
 
-- [NXP MR-VMU-RT1176 flight controller](https://docs.px4.io/main/en/flight_controller/nxp_mr_vmu_rt1176.html)
-- [Bootloader Update Pixhawk V6X-RT via USB](https://docs.px4.io/main/en/advanced_config/bootloader_update_v6xrt.html)
-- [Pixhawk 6X Wiring Quick Start](https://docs.px4.io/main/en/assembly/quick_start_pixhawk6x.html)
+- [NXP MR-VMU-RT1176 flight controller](https://docs.px4.io/v1.17/en/flight_controller/nxp_mr_vmu_rt1176.html)
+- [Bootloader Update Pixhawk V6X-RT via USB](https://docs.px4.io/v1.17/en/advanced_config/bootloader_update_v6xrt.html)
+- [Pixhawk 6X Wiring Quick Start](https://docs.px4.io/v1.17/en/assembly/quick_start_pixhawk6x.html)
 
 The PX4 build targets for this board are:
 

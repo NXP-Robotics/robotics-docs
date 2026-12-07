@@ -108,7 +108,7 @@ There are two ways to obtain the M7 RTOS firmware for the MR-NavQ95:
 Follow the [NXP Robotics SDK README](https://github.com/nxp-robotics/robotics-sdk/blob/robotics-0.7.0/README.md) to set up the SDK and download the images. The Cortex-M firmware will be located at:
 
 ```
-<west_topdir>/bin/navq95/realtime/
+<west_topdir>/bin/mr-navq95/realtime/
 ├── nxp_imx95_default.mcuboot.bin   # TCM image, signed (use this for default deployment)
 └── nxp_imx95_ddr.bin               # DDR image, unsigned
 ```
@@ -123,7 +123,7 @@ Use the NXP Robotics SDK to build the RTOS firmware from source:
 west sdk build --platform navq95 --stack px4
 ```
 
-The output firmware will be located in the `build/` directory and also copied to `bin/navq95/realtime/`.
+The output firmware will be located in the `build/` directory and also copied to `bin/mr-navq95/realtime/`.
 
 ---
 

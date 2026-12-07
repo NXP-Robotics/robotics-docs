@@ -147,6 +147,6 @@ This application note provides a system-level hardware overview and should be us
 - [MR-VMU-RT1176 flight stack documentation](../../flight-stack/px4/px4-documentation.md) — flight-stack bring-up and configuration
 - [MR-VMU-RT1176 product page](https://www.nxp.com/design/design-center/development-boards-and-designs/VEHICLE-MANAGEMENT-UNIT) — schematics, board layout, and bill of materials
 - [Pixhawk Autopilot v6X-RT Standard (DS-020)](https://github.com/pixhawk/Pixhawk-Standards/blob/master/DS-020%20Pixhawk%20Autopilot%20v6X-RT%20Standard.pdf)
-- [NXP MR-VMU-RT1176 flight controller (PX4 User Guide)](https://docs.px4.io/main/en/flight_controller/nxp_mr_vmu_rt1176.html)
+- [NXP MR-VMU-RT1176 flight controller (PX4 User Guide)](https://docs.px4.io/v1.17/en/flight_controller/nxp_mr_vmu_rt1176.html)
 - [NXP TJA1103 data sheet](https://www.nxp.com/docs/en/data-sheet/TJA1103.pdf) — 100BASE-T1 automotive Ethernet PHY
 - [X-MR-VMU-RT1176-Mech repository](https://github.com/NXP-Robotics/X-MR-VMU-RT1176-Mech) — enclosure mechanical design files

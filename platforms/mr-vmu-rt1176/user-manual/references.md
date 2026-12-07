@@ -6,7 +6,7 @@
 - [MR-VMU-RT1176 Hardware Architecture and Reference Design](../application-notes/hardware-overview/index.md)
 - [MR-VMU-RT1176 Deploy and Run Quick Start](../getting-started/mr-vmu-rt1176-quick-start.md)
 - [PX4 documentation reference](../flight-stack/px4/px4-documentation.md)
-- [NXP MR-VMU-RT1176 flight controller (PX4 User Guide)](https://docs.px4.io/main/en/flight_controller/nxp_mr_vmu_rt1176.html)
+- [NXP MR-VMU-RT1176 flight controller (PX4 User Guide)](https://docs.px4.io/v1.17/en/flight_controller/nxp_mr_vmu_rt1176.html)
 - [Pixhawk Autopilot v6X-RT Standard (DS-020)](https://github.com/pixhawk/Pixhawk-Standards/blob/master/DS-020%20Pixhawk%20Autopilot%20v6X-RT%20Standard.pdf)
 - [Pixhawk Connector Standard (DS-009)](https://github.com/pixhawk/Pixhawk-Standards/blob/master/DS-009%20Pixhawk%20Connector%20Standard.pdf)
 - [Pixhawk Autopilot Bus Standard (DS-010)](https://github.com/pixhawk/Pixhawk-Standards/blob/master/DS-010%20Pixhawk%20Autopilot%20Bus%20Standard.pdf)

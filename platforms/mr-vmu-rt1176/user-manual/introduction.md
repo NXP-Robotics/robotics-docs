@@ -14,4 +14,4 @@ NXP embraces an open-source development model and actively participates in the c
 
 NXP regularly contributes improvements and fixes back to upstream repositories. Because contributions are made on a scheduled basis, the latest upstream code and the version included in the NXP Robotics SDK may not always be identical. The SDK release is recommended for users seeking a tested and supported configuration, while advanced users may choose to work directly with the upstream project and its latest features.
 
-The MR-VMU-RT1176 is also supported upstream by the PX4 maintenance and test teams as the [NXP MR-VMU-RT1176 flight controller](https://docs.px4.io/main/en/flight_controller/nxp_mr_vmu_rt1176.html), and by Zephyr RTOS as the `vmu_rt1170` board.
+The MR-VMU-RT1176 is also supported upstream by the PX4 maintenance and test teams as the [NXP MR-VMU-RT1176 flight controller](https://docs.px4.io/v1.17/en/flight_controller/nxp_mr_vmu_rt1176.html), and by Zephyr RTOS as the `vmu_rt1170` board.

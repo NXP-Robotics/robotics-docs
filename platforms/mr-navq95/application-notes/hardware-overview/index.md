@@ -2,7 +2,7 @@
 
 The MR-NavQ95 is the vehicle-computer reference design of the NXP Mobile Robotics family. It combines a high-performance application processor, a real-time control core, on-device AI acceleration, and automotive-grade connectivity on a single compact board, so that a drone or mobile robot can run its perception, autonomy, and real-time control from one validated compute platform. This application note describes the system hardware architecture, the main functional subsystems, and the hardware integration considerations for engineers designing the MR-NavQ95 into a product.
 
-This document is hardware focused. It describes the architecture and the role of each subsystem rather than the pin-level connector detail. For connector pinouts, net names, and i.MX 95 pad assignments, see the [MR-NavQ95 hardware reference](../../user-manual/hardware.md). Software bring-up, image flashing, and configuration are covered in the [MR-NavQ95 User Manual](../../user-manual/index.md) and the NXP Robotics SDK documentation.
+This document is hardware focused. It describes the architecture and the role of each subsystem rather than the pin-level connector detail. For connector pinouts, net names, and i.MX 95 pad assignments, see the [MR-NavQ95 hardware reference](../../user-manual/hardware.md). Software bring-up, image flashing, and configuration are covered in the [MR-NavQ95 User Manual](../../user-manual/introduction.md) and the NXP Robotics SDK documentation.
 
 ## 1. Introduction
 
@@ -85,7 +85,7 @@ The board accepts a wide input range suitable for typical robotics batteries and
 - Bring the board up using a current-limited supply, and verify the expected rails before connecting the node to the wider robotic system.
 - Observe electrostatic-discharge precautions and provide mechanical support and strain relief appropriate to the installation.
 
-Software bring-up, image flashing, and device-tree overlays are covered in the [MR-NavQ95 User Manual](../../user-manual/index.md).
+Software bring-up, image flashing, and device-tree overlays are covered in the [MR-NavQ95 User Manual](../../user-manual/introduction.md).
 
 ## 10. Schematic, board layout, and bill of materials
 
@@ -111,5 +111,5 @@ This application note provides a system-level hardware overview and should be us
 ## 12. References
 
 - [MR-NavQ95 hardware reference](../../user-manual/hardware.md) — connectors, pinouts, and i.MX 95 pad assignments
-- [MR-NavQ95 User Manual](../../user-manual/index.md) — software bring-up, flashing, and configuration
+- [MR-NavQ95 User Manual](../../user-manual/introduction.md) — software bring-up, flashing, and configuration
 - [MR-NAVQ95 repository](https://github.com/NXP-Robotics/MR-NAVQ95) — schematics, board layout, and bill of materials

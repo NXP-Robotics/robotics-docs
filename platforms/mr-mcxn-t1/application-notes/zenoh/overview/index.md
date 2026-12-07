@@ -44,8 +44,8 @@ This page covers the steps that are **the same for every application**: node def
 | Application | Node IP | Power-on mode / locator | ZROS topic(s) → PX4 topic(s) (`/fmu/in/...`) |
 |---|---|---|---|
 | `optical_flow` | `10.58.0.12/16` | client, `tcp/10.58.0.1:7447` | `optical_flow_raw` → `sensor_optical_flow`, `argus` → `distance_sensor`, `imu0` → `sensor_combined` |
-| `gnss` | `10.58.0.13/16` | client, `tcp/10.58.0.1:7447` | `nav_sat_fix` → `sensor_gnss` |
-| `io_exp` | `10.58.0.14/16` | client, `tcp/10.58.0.1:7447` | `nav_sat_fix` → `sensor_gnss` |
+| `gnss` | `10.58.0.13/16` | client, `tcp/10.58.0.1:7447` | `nav_sat_fix` → `sensor_gps` |
+| `io_exp` | `10.58.0.14/16` | client, `tcp/10.58.0.1:7447` | `nav_sat_fix` → `sensor_gps` |
 | `uwb_ranging_controller` | `10.58.0.15/16` | client, `tcp/10.58.0.1:7447` | `uwb` → `sensor_uwb` |
 
 Mode and locator are runtime settings that you can change from the shell.
@@ -148,8 +148,8 @@ Run on the PX4 NSH shell. The application page tells you which `<px4_topic>` to 
    zenoh config add subscriber /fmu/in/sensor_combined sensor_combined
    
    (for gnss and io_exp)
-   zenoh config add subscriber /fmu/in/sensor_gnss sensor_gnss
-   zenoh config add publisher /fmu/out/rtcm_corrections rtcm_corrections
+   zenoh config add subscriber /fmu/in/sensor_gps sensor_gps
+   zenoh config add publisher /fmu/out/gps_inject_data gps_inject_data
    
    (for uwb)
    zenoh config add subscriber /fmu/in/sensor_uwb sensor_uwb

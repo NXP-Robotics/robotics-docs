@@ -3,10 +3,10 @@
 ## Overview
 One MR-MCXN-T1 board with the **MR-MCXN-T1-IO** shield runs the `io_exp` app. An external u-blox F9P receiver (e.g. Holybro DroneCAN H-RTK F9P Helical) is cabled to the IO shield **UART1** connector.
 
-The app is the same as the [GNSS node](../gnss/index.md). The only difference is the UART the receiver is wired to (FlexComm2 instead of the F9P shield's FlexComm7). Each fix is published on the ZROS topic `nav_sat_fix` inside the MCU. The `zenoh_px4` bridge converts it to `px4_msgs/SensorGnss` and sends it over zenoh to PX4 uORB `sensor_gnss` (`/fmu/in/sensor_gnss`) or to ROS 2. RTK corrections from PX4 (`/fmu/out/rtcm_corrections`, `px4_msgs/RtcmData`) are supported.
+The app is the same as the [GNSS node](../gnss/index.md). The only difference is the UART the receiver is wired to (FlexComm2 instead of the F9P shield's FlexComm7). Each fix is published on the ZROS topic `nav_sat_fix` inside the MCU. The `zenoh_px4` bridge converts it to `px4_msgs/SensorGps` and sends it over zenoh to PX4 uORB `sensor_gps` (`/fmu/in/sensor_gps`) or to ROS 2. RTK corrections from PX4 (`/fmu/out/gps_inject_data`, `px4_msgs/GpsInjectData`) are supported.
 
 ```
-F9P --UART1 (FlexComm2, 38400)--> ZROS "nav_sat_fix" -> zenoh_px4 -> zenoh -> PX4 sensor_gnss / ROS 2
+F9P --UART1 (FlexComm2, 38400)--> ZROS "nav_sat_fix" -> zenoh_px4 -> zenoh -> PX4 sensor_gps / ROS 2
 ```
 
 ## Prerequisites
@@ -31,7 +31,7 @@ zros topic echo nav_sat_fix     # lat / lon / alt, fix type, satellites
 ```
 
 ## Step 4 — Send the data to PX4 / ROS 2
-Same as the [GNSS node, Step 4](../gnss/index.md#step-4--send-the-data-to-px4--ros-2) (subscriber `sensor_gnss` under `subscriptions_multi:`), with one change:
+Same as the [GNSS node, Step 4](../gnss/index.md#step-4--send-the-data-to-px4--ros-2) (subscriber `sensor_gps` under `subscriptions_multi:`), with one change:
 
 Configure PX4 in peer mode: 
 ```bash
@@ -62,4 +62,4 @@ The node reads the receiver through its UART port, which sends nothing out of th
 ## References
 - App source and details: [robotics-apps](https://github.com/NXP-Robotics/robotics-apps/tree/robotics-0.8.0/mcxn-t1-ros2-nodes/app/io-exp)
 - Shield: [MR-MCXN-T1-IO](../../../hardware-overview/index.md#4-mr-mcxn-t1-io-hardware)
-- Messages: [PX4 `SensorGnss.msg`](https://github.com/nxp-robotics/robotics-PX4-Autopilot/blob/robotics-0.8.0/msg/SensorGnss.msg), [PX4 `RtcmData.msg`](https://github.com/nxp-robotics/robotics-PX4-Autopilot/blob/robotics-0.8.0/msg/RtcmData.msg)
+- Messages: [PX4 `SensorGps.msg`](https://github.com/nxp-robotics/robotics-PX4-Autopilot/blob/robotics-0.8.0/msg/SensorGps.msg), [PX4 `GpsInjectData.msg`](https://github.com/nxp-robotics/robotics-PX4-Autopilot/blob/robotics-0.8.0/msg/GpsInjectData.msg)

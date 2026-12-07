@@ -53,9 +53,9 @@ MR-NavQ95 has two images that are flashed separately, in this order:
 | Domain | Image | Artifact (in `bin/mr-navq95/`) | Tool | Target |
 |--------|-------|--------------------------------|------|--------|
 | 1. Cortex-A (Linux) | Ubuntu root filesystem | `linux/imx-image-robotics-imx95-navq.rootfs.wic.zst` | UUU | eMMC or SD card |
-| 2. Cortex-M (RTOS) | Signed M7 firmware | `realtime/nxp_imx95_default.signed.bin` | mcumgr-client | NOR flash |
+| 2. Cortex-M (RTOS) | Signed M7 firmware | `realtime/nxp_imx95_default.mcuboot.bin` | mcumgr-client | NOR flash |
 
-> ℹ️ Use the signed `nxp_imx95_default.signed.bin` image for the default TCM-based deployment. MCUboot verifies this image during startup. The `nxp_imx95_ddr.bin` variant is an alternative M7 firmware configuration that runs primarily from external DDR memory instead of TCM and is not packaged as an MCUboot-signed image.
+> ℹ️ Use the signed `nxp_imx95_default.mcuboot.bin` image for the default TCM-based deployment. MCUboot verifies this image during startup. The `nxp_imx95_ddr.bin` variant is an alternative M7 firmware configuration that runs primarily from external DDR memory instead of TCM and is not packaged as an MCUboot-signed image.
 >
 > ⚠️ The Cortex-A Linux image must be flashed first; flash the Cortex-M firmware only after the board reaches the Linux login prompt.
 
@@ -116,7 +116,7 @@ Current deployment has been tested with [mcumgr-client](https://github.com/vouch
 2. Run the client from the command line:
 
 	```sh
-	sudo <your-path-to>/mcumgr-client -d <your-serial-port> -b 921600 upload --slot 0 /<your-path-to-M7-image>/nxp_imx95_default.signed.bin
+	sudo <your-path-to>/mcumgr-client -d <your-serial-port> -b 921600 upload --slot 0 /<your-path-to-M7-image>/nxp_imx95_default.mcuboot.bin
 	```
 
 3. Wait for approximately 90 seconds for the upload to complete
@@ -135,7 +135,7 @@ Current deployment has been tested with [mcumgr-client](https://github.com/vouch
 2. Run the client from the command line:
 
 	```sh
-	smpmgr --port <your-serial-port> --baudrate 921600 image upload /<your-path-to-M7-image>/nxp_imx95_default.signed.bin
+	smpmgr --port <your-serial-port> --baudrate 921600 image upload /<your-path-to-M7-image>/nxp_imx95_default.mcuboot.bin
    
    ℹ️ \<your-serial-port\> would be COM\<n\> on Windows, or /dev/ttyUSB\<n\> on Linux. On Linux you might need to run the command with sudo -E env PATH="$PATH" 
 	```
@@ -176,7 +176,7 @@ Current deployment has been tested with [mcumgr-client](https://github.com/vouch
 
    ```sh
    pyocd flash -t mimx95_cm7_mx25um --base-address 0x28020000 \
-       nxp_imx95_default.signed.bin -f 10m
+       nxp_imx95_default.mcuboot.bin -f 10m
    ```
 
    > NOR writes are not fully stable in the current release — retry until pyOCD reports 0 pages programmed (confirms flash matches the binary). The clock can be dropped to `4m` after repeated failures.
@@ -210,7 +210,7 @@ This also requires configuring a compatible IP for your MR-Navq95 ethernet conne
    ```sh
    user@imx95-navq:~$ sudo ifconfig br0.20 up <your-board-IP> netmask 255.255.255.0          #in this particular case we are using br0.20 interface routed through the trx6 physical port
    user@imx95-navq:~$ scp <your-userid>@<IP-of-your-connected-PC>/<path-on-your-PC>/mcumgr-client .
-   user@imx95-navq:~$ scp <your-userid>@<IP-of-your-connected-PC>/<path-on-your-PC>/nxp_mr-navq95_default.signed.bin .
+   user@imx95-navq:~$ scp <your-userid>@<IP-of-your-connected-PC>/<path-on-your-PC>/nxp_imx95_default.mcuboot.bin .
    user@imx95-navq:~$ chmod u+x mcumgr-client 
-   user@imx95-navq:~$ ./mcumgr-client -d /dev/ttyUSB0 -b 921600 -t 120 upload --slot 0 nxp_mr-navq95_default.signed.bin
+   user@imx95-navq:~$ ./mcumgr-client -d /dev/ttyUSB0 -b 921600 -t 120 upload --slot 0 nxp_imx95_default.mcuboot.bin
    ```

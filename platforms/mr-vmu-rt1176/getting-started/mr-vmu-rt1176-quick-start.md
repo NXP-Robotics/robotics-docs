@@ -17,7 +17,7 @@ Three kinds of firmware run on the MR-VMU-RT1176. Each one comes from a differen
 
 | Artifact | What | Where to find |
 |----------|------|---------------|
-| [PX4 and PX4 bootloader](#px4-and-px4-bootloader) | Open-source Flight stack | px4.io: [NXP MR-VMU-RT1176 Flight Controller](https://docs.px4.io/main/en/flight_controller/nxp_mr_vmu_rt1176), or [Booting with PX4](#booting-with-px4) |
+| [PX4 and PX4 bootloader](#px4-and-px4-bootloader) | Open-source Flight stack | px4.io: [NXP MR-VMU-RT1176 Flight Controller](https://docs.px4.io/v1.17/en/flight_controller/nxp_mr_vmu_rt1176), or [Booting with PX4](#booting-with-px4) |
 | [Zephyr](#zephyr-sample-images) | RTOS | NXP Robotics SDK, see [Booting with Zephyr](#booting-with-zephyr) |
 | [ESC Passthrough image (Zephyr based)](#esc-passthrough-image) | For programming AM32 ESCs | NXP Robotics SDK, see [ESC passthrough](#esc-passthrough) |
 
@@ -49,7 +49,7 @@ The build produces:
 | `build/px4_fmu-v6xrt_default/px4_fmu-v6xrt_default.bin` | PX4 application, raw binary | Debug probe, at `0x30020000` |
 | `build/px4_fmu-v6xrt_bootloader/px4_fmu-v6xrt_bootloader.bin` | PX4 bootloader | Debug probe or USB ISP, at `0x30000000` |
 
-Board details are on the [NXP MR-VMU-RT1176 Flight Controller](https://docs.px4.io/main/en/flight_controller/nxp_mr_vmu_rt1176) page of the PX4 Guide.
+Board details are on the [NXP MR-VMU-RT1176 Flight Controller](https://docs.px4.io/v1.17/en/flight_controller/nxp_mr_vmu_rt1176) page of the PX4 Guide.
 
 ### Zephyr sample images
 
@@ -156,7 +156,7 @@ Over USB, without a debug probe, using the i.MX RT1176 boot ROM serial download 
 3. Select Erase All, load `px4_fmu-v6xrt_bootloader.bin`, and select Write.
 4. Power-cycle the board.
 
-The step-by-step screenshots are in the [PX4 Bootloader Update Pixhawk V6X-RT via USB](https://docs.px4.io/main/en/advanced_config/bootloader_update_v6xrt.html) guide.
+The step-by-step screenshots are in the [PX4 Bootloader Update Pixhawk V6X-RT via USB](https://docs.px4.io/v1.17/en/advanced_config/bootloader_update_v6xrt.html) guide.
 
 ### Step 2: Install the PX4 application
 

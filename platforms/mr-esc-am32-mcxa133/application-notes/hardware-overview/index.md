@@ -4,7 +4,7 @@ The MR-ESC-AM32 is a brushless DC (BLDC) electronic speed controller (ESC) based
 
 The hardware consists of an NXP MCXA133 microcontroller, a DRV8300N three-phase gate driver, a MOSFET-based power stage, and the associated analog circuitry required for BEMF sensing and power regulation. In addition to the motor-control functions, the design includes support for an addressable RGB status LED and provisions for quadrature encoder feedback. The quadrature encoder interface is intended for future applications requiring rotor position or wheel-odometry feedback but is not currently implemented in the AM32 firmware.
 
-This application note describes the hardware architecture and major functional blocks of the MR-ESC-AM32 reference design for hardware engineers and ESC designers. The AM32 firmware algorithms and configuration are described in the [MR-ESC-AM32 User Manual](../../user-manual/index.md) and in the upstream AM32 project.
+This application note describes the hardware architecture and major functional blocks of the MR-ESC-AM32 reference design for hardware engineers and ESC designers. The AM32 firmware algorithms and configuration are described in the [MR-ESC-AM32 User Manual](../../user-manual/introduction.md) and in the upstream AM32 project.
 
 ## About the AM32 community
 
@@ -245,6 +245,6 @@ The MR-ESC-AM32 combines a compact NXP MCXA133-based hardware platform with AM32
 
 ## References
 
-- [MR-ESC-AM32 User Manual](../../user-manual/index.md) — AM32 firmware setup, flashing, and operation
+- [MR-ESC-AM32 User Manual](../../user-manual/introduction.md) — AM32 firmware setup, flashing, and operation
 - [AM32 firmware project (GitHub)](https://github.com/am32-firmware/AM32)
 - [AM32 wiki](https://wiki.am32.ca/)

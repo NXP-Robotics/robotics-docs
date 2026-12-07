@@ -10,7 +10,7 @@ This document covers the MR-MCXN-T1 Hub and the following add-on boards:
 - MR-MCXN-T1-OFL: optical-flow shield with distance sensor and optical-flow measurement
 - MR-MCXN-T1-UWB: ultra-wideband (UWB) shield with single-sided and double-sided two-way ranging (SS-TWR, DS-TWR), time difference of arrival (TDoA) ranging, angle-of-arrival (azimuth and elevation), and UWB radar capability
 
-This document is hardware focused. Software is referenced only where needed to explain the intended use of a hardware function. Detailed software installation, configuration, APIs, middleware, and application development are covered in the [MR-MCXN-T1 User Manual](../../user-manual/index.md) and the NXP Robotics SDK documentation.
+This document is hardware focused. Software is referenced only where needed to explain the intended use of a hardware function. Detailed software installation, configuration, APIs, middleware, and application development are covered in the [MR-MCXN-T1 User Manual](../../user-manual/introduction.md) and the NXP Robotics SDK documentation.
 
 ## 1. Introduction
 
@@ -373,7 +373,7 @@ The following table lists the shield interface connections. These connections re
 
 ## 8. Software context
 
-This section provides only the software context needed to understand the intended hardware role. Software installation, build procedures, configuration, APIs, middleware, examples, and troubleshooting are outside the scope of this hardware application note; see the [MR-MCXN-T1 User Manual](../../user-manual/index.md).
+This section provides only the software context needed to understand the intended hardware role. Software installation, build procedures, configuration, APIs, middleware, examples, and troubleshooting are outside the scope of this hardware application note; see the [MR-MCXN-T1 User Manual](../../user-manual/introduction.md).
 
 The software enablement framework uses Zephyr on the MCU and separates local driver work from ROS-oriented data exchange. It provides a path for sensor and actuator data to move between the MR-MCXN-T1 node and a ROS 2-based host system over 100BASE-T1 Ethernet.
 

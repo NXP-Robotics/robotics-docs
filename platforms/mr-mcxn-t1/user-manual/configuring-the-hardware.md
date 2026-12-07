@@ -13,4 +13,4 @@ For connector locations and pinouts, see the [MR-MCXN-T1 Hub hardware reference]
 
 Software for the MR-MCXN-T1 Hub and supported shields is provided through the NXP Robotics SDK, which uses the Zephyr development environment on the MCU. Follow the SDK instructions to install the toolchain, build the firmware for the chosen shield, and flash the Hub.
 
-For the end-to-end build and flash workflow, see the [MR-MCXN-T1 Deploy and Run Quick Start](../../getting-started/mr-mcxn-t1-quick-start.md).
+For the end-to-end build and flash workflow, see the [MR-MCXN-T1 Deploy and Run Quick Start](../getting-started/mr-mcxn-t1-quick-start.md).

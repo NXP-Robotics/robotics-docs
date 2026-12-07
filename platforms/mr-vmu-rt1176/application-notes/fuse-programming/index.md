@@ -18,7 +18,7 @@ A blank i.MX RT1176 has no fuses programmed and therefore boots only into the in
 
 ### 1.2 Software download
 
-Install the NXP MCUXpresso Secure Provisioning Tool from the [MCUXpresso Secure Provisioning Tool product page](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-secure-provisioning-tool:MCUXPRESSO-SECURE-PROVISIONING#downloads). The full tool user guide is available on the same page.
+Install the NXP MCUXpresso Secure Provisioning Tool from the [MCUXpresso Secure Provisioning Tool product page](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-secure-provisioning-tool:MCUXPRESSO-SECURE-PROVISIONING#downloads). The full tool user guide is available on the same page.
 
 ## 2. Create an i.MX RT1176 workspace
 
@@ -126,4 +126,4 @@ Run this script to program the fuses of a new board with a blank device.
 
 - [MR-VMU-RT1176 user manual](../../user-manual/configuring-the-hardware.md) — flashing the bootloader and application
 - [MR-VMU-RT1176 hardware architecture and reference design](../hardware-overview/index.md) — board hardware architecture
-- [MCUXpresso Secure Provisioning Tool product page](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-secure-provisioning-tool:MCUXPRESSO-SECURE-PROVISIONING#downloads) — tool download and documentation
+- [MCUXpresso Secure Provisioning Tool product page](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-secure-provisioning-tool:MCUXPRESSO-SECURE-PROVISIONING#downloads) — tool download and documentation

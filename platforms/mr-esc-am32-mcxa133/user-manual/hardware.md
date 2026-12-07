@@ -3,7 +3,7 @@
 Connectors, solder pads and pinouts of the NXP MR-ESC-MCXA-AM32, a proof-of-concept drone motor
 ESC (Electronic Speed Controller) built on the NXP MCXA153/MCXA133 MCU and running the open-source
 AM32 firmware. All pin data below comes from the public KiCad design files in the
-[MR-ESC-MCXA-AM32 repository](https://github.com/NXP-Robotics/MR-ESC-MCXA-AM32).
+[MR-ESC-MCXA-AM32 repository](https://github.com/NXP-Robotics/MR-ESC-AM32).
 
 Each card shows three things per pin: the function, the net name in the schematic and the
 MCU pad the signal ends up on. Most connections are solder pads; the only connector is the
@@ -204,4 +204,4 @@ All connector cards on one A4 landscape sheet: <a href="../../../cheatsheets/MR-
 
 ## References
 
-- [MR-ESC-MCXA-AM32 board design and documentation](https://github.com/NXP-Robotics/MR-ESC-MCXA-AM32)
+- [MR-ESC-MCXA-AM32 board design and documentation](https://github.com/NXP-Robotics/MR-ESC-AM32)

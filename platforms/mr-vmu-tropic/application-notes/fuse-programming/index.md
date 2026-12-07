@@ -20,7 +20,7 @@ Use this procedure during initial bring-up of a newly manufactured MR-VMU-Tropic
 
 ### 1.2 Software download
 
-Install the NXP MCUXpresso Secure Provisioning Tool from the [MCUXpresso Secure Provisioning Tool product page](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-secure-provisioning-tool:MCUXPRESSO-SECURE-PROVISIONING#downloads).
+Install the NXP MCUXpresso Secure Provisioning Tool from the [MCUXpresso Secure Provisioning Tool product page](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-secure-provisioning-tool:MCUXPRESSO-SECURE-PROVISIONING#downloads).
 
 ## 2. Create an i.MX RT1064 workspace
 
@@ -133,4 +133,4 @@ Figure 7. Example generated burn_user_OTP_cfg_win.bat file in the workspace
 
 - [MR-VMU-Tropic user manual](../../user-manual/configuring-the-hardware.md) — flashing the bootloader and application
 - [MR-VMU-Tropic hardware architecture and reference design](../hardware-overview/index.md) — board hardware architecture
-- [MCUXpresso Secure Provisioning Tool product page](https://www.nxp.com/design/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-secure-provisioning-tool:MCUXPRESSO-SECURE-PROVISIONING#downloads) — tool download and documentation
+- [MCUXpresso Secure Provisioning Tool product page](https://www.nxp.com/design/design-center/software/development-software/mcuxpresso-software-and-tools-/mcuxpresso-secure-provisioning-tool:MCUXPRESSO-SECURE-PROVISIONING#downloads) — tool download and documentation

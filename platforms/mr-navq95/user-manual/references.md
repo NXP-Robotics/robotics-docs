@@ -1,6 +1,6 @@
 # References
 
-- [MR-NavQ95 product page](https://www.nxp.com/design/design-center/development-boards-and-designs/ai-powered-autonomy-compute-flight-controller:MR-NAVQ95) — overview, documentation, software, tools, and ordering information
+- [MR-NavQ95 product page](https://www.nxp.com/design/design-center/development-boards-and-designs/MR-NAVQ95) — overview, documentation, software, tools, and ordering information
 - [i.MX 95 product page](https://www.nxp.com/products/i.MX95) — SoC overview, documentation, and tools
 
 - [MR-NavQ95 hardware reference](hardware.md) — connectors, pinouts, and i.MX 95 pad assignments

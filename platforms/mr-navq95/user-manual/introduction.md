@@ -24,7 +24,7 @@ Table 1. MR-NAVQ95-KIT specifications
 
 EUROPEAN DECLARATION OF CONFORMITY
 
-(Simplified DoC per Article 10.9 of the Radio Equipment Directive 2014/53/EU). This apparatus, namely the MR-NAVQ95-KIT, conforms to the Radio Equipment Directive 2014/53/EU. The full EU Declaration of Conformity for this apparatus is available at [European Union Declaration of Conformity for MR-NAVQ95-KIT](https://www.nxp.com/design/design-center/development-boards-and-designs/ai-powered-autonomy-compute-flight-controller:MR-NAVQ95).
+(Simplified DoC per Article 10.9 of the Radio Equipment Directive 2014/53/EU). This apparatus, namely the MR-NAVQ95-KIT, conforms to the Radio Equipment Directive 2014/53/EU. The full EU Declaration of Conformity for this apparatus is available at [European Union Declaration of Conformity for MR-NAVQ95-KIT](https://www.nxp.com/design/design-center/development-boards-and-designs/MR-NAVQ95).
 
 ## NXP Robotics SDK and upstream open-source software
 

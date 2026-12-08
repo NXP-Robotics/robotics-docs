@@ -16,6 +16,10 @@ across several boards live under [`system/`](system/).
 - Bringing up a board? Pick a platform below.
 - Curious what changed? See the [Release Notes](release-notes/nxp-robotics-sdk-release-notes.md).
 
+## Overview
+
+- [Resources](overview/resources.md): the GitHub repositories that make up the SDK
+
 ## Platforms
 
 ### MR-NavQ95
@@ -162,6 +166,7 @@ Cross-platform view of what the SDK enables, with links to the per-platform guid
 
 | Folder | Contents |
 | --- | --- |
+| [`overview/`](overview/) | SDK-wide overview pages, such as the list of SDK repositories. |
 | [`platforms/`](platforms/) | Per-board documentation, grouped by document type (overview, user manual, application notes, middleware, flight stack, quick start). |
 | [`capabilities/`](capabilities/) | Cross-platform capability pages (perception, navigation, flight stacks). |
 | [`system/`](system/) | Cross-platform integration guides per robot type (`drone/`, `amr/`). |

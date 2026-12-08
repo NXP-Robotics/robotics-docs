@@ -102,7 +102,7 @@ After the very first image upload and boot (using uuu), there are 2 ways to upda
 
 This method assumes the "System Monitor" binary (for the M33 core) and the MCUboot binary (for the M7 core) have already been loaded in eMMC or SD card (as part of the initial boot image, loaded using uuu).
 In this setup the M7 starts executing MCUboot immediately upon power-on or reset. MCUboot is configured to enter serial recovery mode (DFU) over the serial port: it waits up to 5 seconds 
-(BOOT_SERIAL_WAIT_FOR_DFU_TIMEOUT) for a client connection before booting the existing flash image (if that exists). The output on the serial console should look like this:
+(compile-time option:BOOT_SERIAL_WAIT_FOR_DFU_TIMEOUT) for a client connection before booting the existing flash image (if that exists). The output on the serial console should look like this:
 <p align="left">
   <img src="../../common/resources/mcuboot_dfu_console.png" alt="MCUboot DFU console" width="600">
 </p>
@@ -136,14 +136,15 @@ Current deployment has been tested with [mcumgr-client](https://github.com/vouch
 
 	```sh
 	smpmgr --port <your-serial-port> --baudrate 921600 image upload /<your-path-to-M7-image>/nxp_imx95_default.signed.bin
+   
+   ℹ️ \<your-serial-port\> would be COM\<n\> on Windows, or /dev/ttyUSB\<n\> on Linux. On Linux you might need to run the command with sudo -E env PATH="$PATH" 
 	```
-
-> ℹ️ <your-serial-port> would be COM<n> on Windows, or /dev/ttyUSB<n> on Linux
-> ℹ️ On Linux you might need to run the command with sudo -E env PATH="$PATH" 
 
 3. Wait for approximately 100 seconds for the upload to complete
 4. Reboot. Now the M7 RTOS shell is reachable from the board's Linux console on `/dev/ttynsh`:
-   
+
+> ℹ️ NOTE: Regardless of the used client, it is not necessary to erase the flash prior to uploading the image. The erasing is done automatically as part of the upload procedure, it is not supported as a stand-alone command from the client.
+
 ### Flash the Cortex-M RTOS firmware using pyOCD and JTAG probe
 
 1. Clone the NXP-Robotics pyOCD fork (the i.MX95 target is not in mainline pyOCD):
@@ -188,17 +189,20 @@ Current deployment has been tested with [mcumgr-client](https://github.com/vouch
 
 See [Flashing the Cortex-M RTOS Firmware](../user-manual/configuring-the-hardware.md#flashing-the-cortex-m-rtos-firmware) for full details, including the CM33-AP fallback.
 
-## Cortex-M serial recovery from Cortex-A Linux
+## Cortex-M serial recovery
 
-This procedure can be used in case of a failed boot of the Coretx-M7 core caused by flash image corruption.
-In this situation the MCUboot will print a notification on the M7 serial console and wait for a client to supply a valid image:
+This procedure can only be used in case of a failed boot of the Coretx-M7 core caused by flash image corruption. 
+
+> ℹ️ NOTE: It cannot be used for M7 firmware update when there is another valid image available in flash memory, because the MCUboot DFU timer expires before the A55 Linux console becomes available.
+
+If there is no valid image available in flash memory the MCUboot will enter serial recovery mode, print a notification on the M7 serial console and wait for a client to supply a valid image:
 <p align="left">
   <img src="../../common/resources/mcuboot_serial_recovery_console.png" alt="MCUboot DFU console" width="600">
 </p>
 
 The new image can be supplied in two ways: 
-1. directly from the host PC using the same procedure described in section [Flash the Cortex-M RTOS firmware using an MCUmgr client](#flash-the-cortex-m-rtos-firmware-using-an-mcumgr-client)
-2. from a backup location in the Cortex-A55 Linux file system, using the [prebuilt mcumgr-client executable for ARM](https://github.com/vouch-opensource/mcumgr-client/releases/download/v0.1.0/mcumgr-client-linux-aarch64.zip), connected on a physical loopback serial connection from the USB port (J12) routed through a USB-to-serial adapter, to the M7 UART7 port.
+1. **from the host PC** using the same procedure described in section [Flash the Cortex-M RTOS firmware using an MCUmgr client](#flash-the-cortex-m-rtos-firmware-using-an-mcumgr-client)
+2. **from a backup location in the Cortex-A55 Linux file system**, using the [prebuilt mcumgr-client executable for ARM](https://github.com/vouch-opensource/mcumgr-client/releases/download/v0.1.0/mcumgr-client-linux-aarch64.zip), connected on a physical loopback serial connection from the USB2 port (J12) routed through a USB-to-serial adapter, to the M7 UART7 port.
 
 In the second case the mcumgr-client and M7 image can be downloaded to your PC and then loaded to the MR-Navq95 A55-Linux file system through a regular ethernet connection with scp.
 This also requires configuring a compatible IP for your MR-Navq95 ethernet connection to your PC 

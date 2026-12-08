@@ -34,26 +34,166 @@ new features introduced, and the known limitations for that specific version.
 
 #### Overview
 
-TODO
+NXP Robotics SDK v0.8.0 delivers validated software support across five robotics hardware
+platforms (MR-NavQ95, MR-VMU-Tropic, MR-VMU-RT1176, MR-MCXN-T1 + shield variants, and
+MR-ESC-AM32), spanning both the Real-time and Compute domains.
 
-#### Software components & versions
+- MR-VMU-RT1176 is a new supported platform in this release.
+- Quick Start Guides are provided for each supported platform.
+- Platform binaries are available for all five supported platforms.
+- Test Plan and Test Report are available for this release.
 
-TODO
+#### Software components and versions
 
-#### Supported platforms & capabilities
+The following table lists the versions of the main software components integrated in this release.
+
+| Domain | Component | Version | Notes |
+| --- | --- | --- | --- |
+| — | NXP Robotics SDK | v0.8.0 | Overall release version |
+| Compute | Linux kernel / BSP | 6.18.37-2.1.0 | MR-NavQ95 |
+| Compute | U-Boot | 66dbb48d2ab20a83bf04c97998cf40a07e8fe76c | MR-NavQ95 bootloader |
+| Real-time | System Manager | da88afe53ac3f0b8a4bdc25d92389792c71448a2 | MR-NavQ95 |
+| Real-time | PX4 Autopilot | 1.17.0 (917800cd5e6cfe7e8699dfa015b2db75d0ee74f0) | Flight-control stack (MR-NavQ95, MR-VMU-Tropic, MR-VMU-RT1176) |
+| Real-time | Zephyr RTOS | 320ee57b0fe7e9d0829b311b0986e2f2fd8cd810 | MR-NavQ95, MR-VMU-Tropic, MR-VMU-RT1176, MR-MCXN-T1 (+ shields) |
+| Real-time | Betaflight | c2bcdd8099950c37d18d8c5025a711c6519ad28f | MR-NavQ95 |
+| Real-time | Robotics apps | d5e4399caab71335c930a8c923605cf08cdb87f2 | MR-MCXN-T1 (+ shields) |
+| Real-time | ESC firmware (AM32) | 2.20 (85626b55341816661cb6d5c9402fcf39bcbeb2f6) | MR-ESC-AM32 |
+
+#### Supported platforms and capabilities
+
+MR-NavQ95 (i.MX 95 vehicle computer, A55 + M7) — Compute and Real-time
+- Compute (Linux): Linux BSP 6.18.37-2.1.0.
+- Vision Pipeline as ROS2 nodes and eIQ GenAI Flow validated.
+- AMR autonomy validated.
+- Real-time: PX4 on NuttX and Betaflight on the real-time control core.
+
+MR-VMU-Tropic (Vehicle Management Unit) — Real-time
+- PX4 NuttX flight stack fully validated.
+- All Zephyr peripheral tests fully validated.
+
+MR-VMU-RT1176 (Vehicle Management Unit on i.MX RT1176) — Real-time
+- PX4 NuttX flight stack fully validated.
+- All Zephyr peripheral tests fully validated.
+- ESC pass-through and virtualization paths exercised.
+
+MR-MCXN-T1 (+ shield variants) (sensor / IO node) — Real-time (Zephyr) with ROS2 sensor bridging
+- Three shield variants validated (GNSS, IO, and OFLO).
+- Zephyr applications and ROS2 virtualization paths validated across all three shields.
+- SR250 UWB ranging (T1 Node) validated with ROS2 and Zenoh bridging to MR-NavQ95.
+
+MR-ESC-AM32 (electronic speed controller, MCXA) — Real-time (ESC firmware AM32 2.20)
+- Boot, RC-PWM, DShot300, and DShot600 validated.
+- Driven via MR-VMU-RT1176 pass-through.
+
+Capability matrix
+
+| Capability | MR-NavQ95 | MR-VMU-Tropic | MR-VMU-RT1176 | MR-MCXN-T1 | MR-ESC-AM32 |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| Linux BSP (Compute) | Yes | — | — | — | — |
+| Vision Pipeline (ROS2 nodes) | Yes | — | — | — | — |
+| eIQ GenAI Flow | Yes | — | — | — | — |
+| AMR autonomy | Yes | — | — | — | — |
+| PX4 (NuttX) | Yes | Yes | Yes | — | — |
+| Betaflight | Yes | — | — | — | — |
+| Zephyr RTOS | — | Yes | Yes | Yes (3 shields) | — |
+| ROS2 sensor bridging / virtualization | — | — | Yes | Yes | — |
+| UWB ranging (SR250) | — | — | — | Yes | — |
+| ESC firmware (DShot / PWM) | — | — | — | — | Yes (DShot300/600) |
+
+Legend: Yes = enabled and validated · — = not applicable.
 
 #### New features
 
-**Robotics SDK**
-
+Robotics SDK
 - Removed "--no-venv" build option. This has been a no-op for a while now.
 - Removed "--skip-preflight" build option. It is assumed that all packages
 are already present on the build machine (handled via Docker builds).
 
-**Compute domain (Linux / Application Processor)**
-
-- Added support for the WM8962 codec found on the **X-NAVQ95-IO** expansion
+Compute domain (Linux / Application Processor)
+- Added support for the WM8962 codec found on the X-NAVQ95-IO expansion
 board.
+- TSN gPTP / PTP synchronization on the SJA1110 switch. (TARS-1029)
+- Automatic network configuration script added to the MR-NavQ95 rootfs — bridge, VLANs, and TRX
+  interfaces. (TARS-1037)
+- AMR autonomy bring-up — `robotics_autonomy_ws` workspace and `ugv_rover` robot support added.
+- Platform image additions: MAVLink router and Remote-ID transmitter.
+- U-Boot board configuration for MR-NavQ95.
+- Vision Pipeline as ROS2 nodes — the `robotics-visionai-example` application provides a
+  camera → inference vision pipeline exposed as ROS2 nodes, running object detection (for example,
+  YOLOv8n INT8).
+- eIQ GenAI Flow — generative-AI / LLM inference flow validated on MR-NavQ95.
+
+Core ownership and resource partitioning (i.MX 95 A55 ↔ M7)
+- SCMI MISC control for M7 reset with an A55-request / M7-acknowledge handshake. (TARS-1023)
+- Arming-aware safe reset of the M7 on MR-NavQ95. (TARS-996)
+- M7 Ethernet driver crash prevention on A55/Linux reset. (TARS-814)
+- GPIO and peripheral ownership moved to the M7: GPIO5 transferred from A55 to M7 (TARS-977),
+  GPIO2 access removed from A55 (TARS-976), and LPTPM6 moved to M7, re-enabling the MR-NavQ95
+  buzzer (TARS-1015).
+- Board control IDs corrected via the MR-NavQ95 DTS. (TARS-1031)
+
+Real-time domain (PX4, Zephyr, ESC)
+- PX4 1.17.0 (NuttX) validated on MR-NavQ95, MR-VMU-Tropic, and MR-VMU-RT1176.
+- MR-VMU-RT1176 support added — the i.MX RT1176 VMU variant is brought up and validated in this
+  release: PX4 standard functionalities (TARS-821), Zephyr demos, and ESC pass-through (15 PX4 and
+  28 Zephyr test cases executed).
+- Zephyr applications validated on MR-VMU-Tropic, MR-VMU-RT1176, and all three MR-MCXN-T1 shields
+  (GNSS, IO, OFLO) with ROS2 sensor bridging.
+- Zephyr Ethernet/TSN changes integrated for MR-MCXN-T1 (TARS-827); GNSS-disciplined gPTP
+  Grandmaster on MR-MCXN-T1 using the u-blox F9P (TARS-824).
+- UWB (Ultra-Wideband) ranging on the MR-MCXN-T1 (T1 Node) — SR250 UWB shield mounted on the T1
+  node (connected to MR-NavQ95) brought up and validated.
+- `dhcpv4_client` Zephyr sample enabled on MR-NavQ95 over the T1 link. (TARS-1004)
+- ESC firmware (AM32 2.20) — DShot300 / DShot600 and PWM on MR-ESC-AM32 (also exercised via
+  MR-VMU-RT1176 pass-through).
+
+Cross-platform / validation
+- End-to-end validation across all five supported platforms (MR-NavQ95, MR-VMU-Tropic,
+  MR-VMU-RT1176, MR-ESC-AM32, MR-MCXN-T1 + GNSS/IO/OFLO shields) and both software domains,
+  covering BSP, ROS2, camera, connectivity, NPU, VPU, PX4, Zephyr, ESC, and virtualization.
+
+#### Known limitations
+
+Limitations are grouped per platform, then split into Hardware and Software gaps.
+
+MR-NavQ95
+
+Hardware
+- The ENETC Ethernet ports are split between the M7 and A55 cores, which is a functional-safety
+  risk. (TARS-400)
+- ARA240 needs active cooling, otherwise the i.MX 95 throttles at about 85 °C. A fan cable is
+  available as MR-NAVQ95-FANCB.
+
+Software
+- pyOCD flashing of the M7 is unstable (TARS-326), and it fails if a T1 node is connected to the
+  switch (TARS-815).
+- The M7 waits for Linux to provide its filesystem, so it boots late. (TARS-342)
+- The M7 core does not survive an A55 reboot or failure. (TARS-498)
+- PX4 on MR-NavQ95 is built from a different commit than on the other boards. (TARS-343)
+- The PX4 `reboot` command does not work; a full power-cycle is needed. (TARS-407)
+- ROS2 topics are not published and appear only with `--no-daemon` (TARS-1214); TC3 ROS2 test
+  failures under investigation (TARS-1202).
+- ZED-F9P GNSS not detected at boot on GPS1 (TARS-1189); MR-MCXN-T1 does not receive RTCM
+  corrections published by PX4 over Zenoh (TARS-1197).
+- The device trees do not follow Linux community conventions.
+- The System Manager does not separate resources properly between cores (for example, LPI2C4 is
+  shared).
+
+MR-VMU-Tropic (Board Rev C)
+
+Software
+- NuttX has no Ethernet driver for this board revision.
+
+MR-VMU-RT1176
+
+Software
+- CAN does not work properly on PX4. (TARS-1195)
+- Zenoh runs low on stack under virtualization. (TARS-1209)
+
+MR-ESC-AM32
+
+Hardware
+- ESC reconfiguration requires an additional Pixhawk 6X-RT as pass-through controller. (TARS-398)
 
 ### v0.7.0
 

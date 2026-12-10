@@ -51,6 +51,7 @@ This page covers the steps that are **the same for every application**: node def
 Mode and locator are runtime settings that you can change from the shell.
 
 ## General MR-MCXN-T1 shell command reference
+
 | Command | What to check |
 |---|---|
 | `net iface` | `oper=UP, carrier=ON`, `100 Mbits full-duplex`, expected IP |

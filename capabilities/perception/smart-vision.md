@@ -13,10 +13,10 @@ Runs the `imx_smart_vision` ROS 2 (Jazzy) pipeline on the board. It uses libcame
 
 ## 1. Enable the camera (U-Boot)
 
-Stop autoboot at the U-Boot prompt and load the device tree overlays (DTBOs) for the OS08A20:
+Stop autoboot at the U-Boot prompt and load the device tree overlays (DTBOs) for a camera:
 
 ```
-=> setenv robotics_overlays "imx95-navq-csi-imx708.dtbo"
+=> setenv robotics_overlays "imx95-navq-csi-os08a20.dtbo"
 => saveenv
 => boot
 ```

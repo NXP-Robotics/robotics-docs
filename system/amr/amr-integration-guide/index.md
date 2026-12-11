@@ -21,13 +21,10 @@ NXP Robotics SDK v0.8.0 is the first release that adds an autonomy
 running on the MR-NavQ95, delivered with reference robot
 implementations.
 
-The autonomy baseline is provided by the Autonomy Framework in the
-robotics-autonomy repository: a collection of ready-to-install modules
-for autonomous ROS 2 robots, with an installer that builds the modules
-of a chosen robot into a working workspace. A module is a robot, a
-reusable component (for example a planner or a sensor driver), or a set
-of shared parameters. In v0.8.0 the framework covers navigation, with
-the reference robots listed in Section 2.1.
+The [Autonomy Framework](https://github.com/nxp-robotics/robotics-autonomy) is a
+collection of ready-to-install modules for autonomous ROS 2 robots, with a manager to
+install and launch them. In v0.8.0 the framework covers navigation, with the
+reference robots listed in Section 2.1.
 
 The AMR architecture in this guide is a reference
 integration baseline rather than a mandatory product architecture.

@@ -440,7 +440,6 @@ v0.8.0 validated scope:
 
 ## References
 
-- [Drone Integration Guide](../../drone/drone-integration-guide/index.md)
 - [MR-NavQ95 Hardware Architecture and Reference Design](../../../platforms/mr-navq95/application-notes/hardware-overview/index.md)
 - [MR-MCXN-T1 Hardware Architecture and Reference Design](../../../platforms/mr-mcxn-t1/application-notes/hardware-overview/index.md)
 - [ROS 2 Setup](../../../platforms/mr-navq95/middleware/ros2/ros2-setup.md)
@@ -449,4 +448,5 @@ v0.8.0 validated scope:
 - [Automotive Ethernet Application Note](../../../platforms/mr-navq95/application-notes/ethernet/index.md)
 - [eIQ Neutron NPU Application Note](../../../platforms/mr-navq95/application-notes/eiq-neutron-npu/index.md)
 - [ARA-240 DNPU Application Note](../../../platforms/mr-navq95/application-notes/ara-240-dnpu/index.md)
+- [MR-MCXN-T1 Zenoh communication overview](../../../platforms/mr-mcxn-t1/application-notes/zenoh/overview/index.md)
 - [Nav2 documentation](https://docs.nav2.org/)

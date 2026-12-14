@@ -60,6 +60,6 @@ The node reads the receiver through its UART port, which sends nothing out of th
    | `CFG-UART2OUTPROT-NMEA` | `0` | Optional; keeps the port free of NMEA the node does not parse |
 
 ## References
-- App source and details: [robotics-apps](https://github.com/NXP-Robotics/robotics-apps/tree/robotics-0.8.0/mcxn-t1-ros2-nodes/app/io-exp)
+- App source and details: [robotics-apps](https://github.com/NXP-Robotics/robotics-apps/tree/robotics-0.8.0/mcxn-t1-ros2-nodes/app/io_exp)
 - Shield: [MR-MCXN-T1-IO](../../../hardware-overview/index.md#4-mr-mcxn-t1-io-hardware)
 - Messages: [PX4 `SensorGps.msg`](https://github.com/nxp-robotics/robotics-PX4-Autopilot/blob/robotics-0.8.0/msg/SensorGps.msg), [PX4 `GpsInjectData.msg`](https://github.com/nxp-robotics/robotics-PX4-Autopilot/blob/robotics-0.8.0/msg/GpsInjectData.msg)

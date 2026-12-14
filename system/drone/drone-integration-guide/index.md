@@ -357,6 +357,7 @@ model name is generic.
 - [Modular Drone Platform product page](https://www.nxp.com/design/design-center/development-boards-and-designs/MODULAR-DRONE-PLATFORM) — overview, documentation, software, tools, and ordering information
 - [MR-NavQ95 Hardware Architecture and Reference Design](../../../platforms/mr-navq95/application-notes/hardware-overview/index.md)
 - [MR-VMU-Tropic Hardware Architecture and Reference Design](../../../platforms/mr-vmu-tropic/application-notes/hardware-overview/index.md)
+- [MR-VMU-RT1176 Hardware Architecture and Reference Design](../../../platforms/mr-vmu-rt1176/application-notes/hardware-overview/index.md)
 - [MR-MCXN-T1 Hardware Architecture and Reference Design](../../../platforms/mr-mcxn-t1/application-notes/hardware-overview/index.md)
 - [MR-ESC-AM32 Hardware Architecture and Reference Design](../../../platforms/mr-esc-am32-mcxa133/application-notes/hardware-overview/index.md)
 - [Camera Application Note](../../../platforms/mr-navq95/application-notes/camera/index.md)

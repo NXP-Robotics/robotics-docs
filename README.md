@@ -144,7 +144,7 @@ Cross-platform view of what the SDK enables, with links to the per-platform guid
 - Autonomy
   - Navigation: rendered from the [robotics-autonomy](https://github.com/nxp-robotics/robotics-autonomy) repository README
   - [VSLAM](capabilities/autonomy/vslam.md)
-- Flight Stacks
+- Drone Flight Stacks
   - PX4: [MR-NavQ95](https://nxp-robotics.github.io/robotics-docs/platforms/mr-navq95/flight-stack/px4/px4-documentation.html), [MR-VMU-RT1176](platforms/mr-vmu-rt1176/flight-stack/px4/px4-documentation.md)
   - Betaflight: [MR-NavQ95](platforms/mr-navq95/flight-stack/betaflight/betaflight-documentation.md)
 

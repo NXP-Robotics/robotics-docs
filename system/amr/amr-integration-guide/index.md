@@ -14,17 +14,16 @@ communication mechanisms used between them, and describes the
 end-to-end data paths validated for this release. Platform-specific
 hardware setup, software installation, flashing, and configuration
 procedures remain in the corresponding user manuals and application
-notes, and in the robotics-autonomy repository.
+notes, and in the robotics-navigation repository.
 
-NXP Robotics SDK v0.8.0 is the first release that adds an autonomy
-(navigation) baseline for AMRs: ROS 2 Jazzy and a Nav2 navigation stack
+NXP Robotics SDK v0.8.0 is the first release that adds a navigation
+baseline for AMRs: ROS 2 Jazzy and a Nav2 navigation stack
 running on the MR-NavQ95, delivered with reference robot
 implementations.
 
-The [Autonomy Framework](https://github.com/nxp-robotics/robotics-autonomy) is a
+The [Navigation Stack](https://github.com/nxp-robotics/robotics-navigation) is a
 collection of ready-to-install modules for autonomous ROS 2 robots, with a manager to
-install and launch them. In v0.8.0 the framework covers navigation, with the
-reference robots listed in Section 2.1.
+install and launch them. The reference robots of v0.8.0 are listed in Section 2.1.
 
 The AMR architecture in this guide is a reference
 integration baseline rather than a mandatory product architecture.
@@ -108,7 +107,7 @@ documentation in the SDK repository (robotics-docs).
 
 ### 2.1 Robots supported in v0.8.0
 
-The Autonomy Framework is the same for every robot, plus a
+The Navigation Stack is the same for every robot, plus a
 small per-robot recipe (components, parameters, robot model, and launch
 files). Three robot implementations are provided in v0.8.0:
 
@@ -118,10 +117,10 @@ files). Three robot implementations are provided in v0.8.0:
 | CogniPilot B3RB           | Ackermann-steered rover                       | —             | Yes (Gazebo)               | Simulated Ackermann reference                                  |
 | Nav2 loopback             | Minimal Nav2 loopback simulator               | —             | Yes                        | Quick start and framework check without sensors or a robot         |
 
-> Note: The Autonomy Framework (the robot catalog, the robot and component
-> recipes, and the installer scripts) is delivered through the robotics-autonomy
+> Note: The Navigation Stack (the robot catalog, the robot and component
+> recipes, and the installer scripts) is delivered through the robotics-navigation
 > repository, tagged and pinned to the SDK release baseline. Deployment from Git,
-> APT packages, or local sources is supported. See the robotics-autonomy
+> APT packages, or local sources is supported. See the robotics-navigation
 > documentation for installation and per-robot instructions; this guide does not
 > repeat those steps.
 
@@ -194,19 +193,19 @@ The layers, top to bottom:
   wheel encoders, GNSS, optical flow / UWB, wheel motors, 100BASE-T1 (SJA1110
   / TJA1103) and CAN-FD.
 
-### 4.1 Autonomy Framework
+### 4.1 Navigation Stack
 
-Figure 4 shows the Autonomy Framework inside a running robot. The framework is
+Figure 4 shows the Navigation Stack inside a running robot. It is
 the same for every robot; only the per-robot recipe (components,
 parameters, robot model, and launch files) changes. In simulation,
-Gazebo replaces the hardware drivers and devices, so the same framework runs
+Gazebo replaces the hardware drivers and devices, so the same Navigation Stack runs
 unchanged against a simulated robot.
 
 <figure>
-  <img src="resources/fig9-amr-autonomy-stack.svg" alt="AMR Autonomy Framework on the MR-NavQ95" width="820">
+  <img src="resources/fig9-amr-autonomy-stack.svg" alt="AMR Navigation Stack on the MR-NavQ95" width="820">
 </figure>
 
-Figure 4 — AMR Autonomy Framework on the MR-NavQ95: applications, Nav2, world model,
+Figure 4 — AMR Navigation Stack on the MR-NavQ95: applications, Nav2, world model,
 and hardware drivers, with the main ROS 2 topics and the per-robot recipe.
 
 | Level         | Components (v0.8.0)                                                     | Main ROS 2 interfaces                         |
@@ -327,14 +326,14 @@ current release.
 | Setup variant                         | Data path                                                                                  | Status      |
 |---------------------------------------|--------------------------------------------------------------------------------------------|-------------|
 | Waveshare UGV Rover — real robot                | LiDAR + odometry → SLAM / localization → Nav2 on MR-NavQ95 → `/cmd_vel` → Waveshare UGV Rover base; goals from RViz2 | Yes     |
-| Waveshare UGV Rover — Gazebo simulation         | Simulated world in Gazebo → same Autonomy Framework → simulated base                         | Yes     |
-| CogniPilot B3RB — Gazebo simulation   | Simulated Ackermann rover → same Autonomy Framework                                           | Yes     |
+| Waveshare UGV Rover — Gazebo simulation         | Simulated world in Gazebo → same Navigation Stack → simulated base                           | Yes     |
+| CogniPilot B3RB — Gazebo simulation   | Simulated Ackermann rover → same Navigation Stack                                             | Yes     |
 | Nav2 loopback                         | Nav2 loopback simulator → Nav2 on MR-NavQ95 (no sensors, no robot)                          | Yes     |
 
 > Note: AMR bring-up and RViz2 navigation are part of the v0.8.0 system
-> validation. Step-by-step instructions for installing the Autonomy Framework,
+> validation. Step-by-step instructions for installing the Navigation Stack,
 > selecting a robot, and running the navigation sample are in the
-> robotics-autonomy repository.
+> robotics-navigation repository.
 
 ### 7.2 Distributed sensor data (MR-MCXN-T1)
 

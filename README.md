@@ -141,9 +141,8 @@ Cross-platform view of what the SDK enables, with links to the per-platform guid
 
 - Perception
   - [Smart Vision](capabilities/perception/smart-vision.md)
-- Autonomy
-  - Navigation: rendered from the [robotics-autonomy](https://github.com/nxp-robotics/robotics-autonomy) repository README
-  - [VSLAM](capabilities/autonomy/vslam.md)
+- Navigation
+  - [VSLAM](capabilities/navigation/vslam.md)
 - Drone Flight Stacks
   - PX4: [MR-NavQ95](https://nxp-robotics.github.io/robotics-docs/platforms/mr-navq95/flight-stack/px4/px4-documentation.html), [MR-VMU-RT1176](platforms/mr-vmu-rt1176/flight-stack/px4/px4-documentation.md)
   - Betaflight: [MR-NavQ95](platforms/mr-navq95/flight-stack/betaflight/betaflight-documentation.md)
@@ -164,7 +163,7 @@ Cross-platform view of what the SDK enables, with links to the per-platform guid
 | Folder | Contents |
 | --- | --- |
 | [`platforms/`](platforms/) | Per-board documentation, grouped by document type (overview, user manual, application notes, middleware, flight stack, quick start). |
-| [`capabilities/`](capabilities/) | Cross-platform capability pages (perception, autonomy, flight stacks). |
+| [`capabilities/`](capabilities/) | Cross-platform capability pages (perception, navigation, flight stacks). |
 | [`system/`](system/) | Cross-platform integration guides per robot type (`drone/`, `amr/`). |
 | [`reference/`](reference/) | Release notes and other reference material. |
 | [`cheatsheets/`](cheatsheets/) | Printable board cheat sheets referenced from the hardware overviews. |

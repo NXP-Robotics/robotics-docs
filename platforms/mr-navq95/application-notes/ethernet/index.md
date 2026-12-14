@@ -338,7 +338,7 @@ The ptp4l boundary clock is configured by
 The host system clock is disciplined by `phc2sys` in **one-way** mode:
 
 ```
-/usr/sbin/phc2sys -s trx1 -c CLOCK_REALTIME -O 0 -w -m
+/usr/sbin/phc2sys -s trx1 -c CLOCK_REALTIME -O 0 -S 0.001 -w -m -f /etc/linuxptp/gptp-bridge.conf
 ```
 
 This copies the SJA1110 PHC (resolved from the `trx1` port) into
@@ -443,6 +443,25 @@ offset jitter:
   lowers the per-transfer latency of the PHC reads.
 - `phc2sys` is capped at `-N 25` (see Section&nbsp;4.5) so every update uses the
   kernel extended cross-timestamp instead of falling back to `clock_gettime`.
+
+### 4.7 System clock: NTP and gPTP
+
+`phc2sys-gptp.service` writes the gPTP time into `CLOCK_REALTIME`. 
+The image also runs an NTP client (`systemd-timesyncd`), which writes the same clock. 
+This is causing a conflict: while NTP is active it keeps resetting `CLOCK_REALTIME` to 
+the NTP time, and the system clock does not follow the gPTP time server.
+
+To make the Linux system clock follow the gPTP time server, disable NTP:
+
+```bash
+timedatectl set-ntp false
+```
+
+Check it with:
+
+```bash
+timedatectl | grep -i ntp          # NTP service: inactive
+```
 
 ## 5. Advanced / power-user manual configuration
 

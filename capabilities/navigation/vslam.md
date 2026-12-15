@@ -48,7 +48,7 @@ Both options give you the same ROS 2 nodes. Running and checking the demo is des
 
 ## Option A: install the prebuilt Debian package
 
-The package `imx-vslam-navq95_2.0.0+ds-2_arm64.deb` can be downloaded from nxp.com (https://www.nxp.com/lgfiles/robotics/0.8.0/packages/imx-vslam-navq95_2.0.0+ds-2_arm64.deb). It contains DBoW3, imx-mv, imx-hc-slam and the ROS 2 nodes, installed under `/opt/imx-vslam`, plus a launcher, a GPU self-test and two systemd units.
+The package [`imx-vslam-navq95_2.0.0+ds-2_arm64.deb`](https://www.nxp.com/lgfiles/robotics/0.8.0/packages/imx-vslam-navq95_2.0.0+ds-2_arm64.deb) can be downloaded from nxp.com. It contains DBoW3, imx-mv, imx-hc-slam and the ROS 2 nodes, installed under `/opt/imx-vslam`, plus a launcher, a GPU self-test and two systemd units.
 
 ### A.1 Install
 

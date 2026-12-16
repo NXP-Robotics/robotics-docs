@@ -35,13 +35,11 @@ sudo apt-get install -f
 
 ## 3. Get the models (one time)
 
-Download `models.zip` and extract it into `~/models`:
-
 The AI models required for inference are not included in the repository and must be downloaded with the [download_models.py](https://github.com/NXP-Robotics/robotics-smart-vision) python script.
 To generate the models, execute the following commands:
 >Note: Compatible python versions are 3.10 to 3.12
 
->Note: The script is to be run on x86 machine (it was not tested on the board)
+>Note: The script is to be run on x86 machine
 
 ```bash
 python3 -m venv download_env

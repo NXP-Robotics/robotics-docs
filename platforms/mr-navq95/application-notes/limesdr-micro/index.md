@@ -400,4 +400,3 @@ version.*
 - LimeSuiteNG (driver/library/CLI + SoapySDR + GNU Radio support):
   <https://github.com/myriadrf/LimeSuiteNG>
 - SoapySDR: <https://github.com/pothosware/SoapySDR>
-- On-target example sources: `/usr/share/sdr-examples/soapysdr-iq-capture/`

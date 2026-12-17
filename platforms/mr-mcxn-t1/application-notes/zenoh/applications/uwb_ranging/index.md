@@ -110,5 +110,5 @@ Check the topic data on PX4:
 ## References
 - App source: [robotics-apps](https://github.com/NXP-Robotics/robotics-apps/tree/robotics-0.8.0/mcxn-t1-ros2-nodes/app/uwb_ranging_controller)
 - Shield: [MR-MCXN-T1-UWB](../../../hardware-overview/index.md#7-mr-mcxn-t1-uwb-hardware)
-- Controlee sample: Zephyr `samples/uwb/ranging_controlee`
+- Controlee sample: [Zephyr `samples/uwb/ranging_controlee`](https://github.com/NXP-Robotics/robotics-zephyr-rtos/tree/robotics-0.8.0/samples/uwb/ranging_controlee)
 - Message: [PX4 `SensorUwb.msg`](https://github.com/nxp-robotics/robotics-PX4-Autopilot/blob/robotics-0.8.0/msg/SensorUwb.msg)

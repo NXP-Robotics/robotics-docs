@@ -11,7 +11,7 @@ There are two ways to obtain the Linux image for the MR-NavQ95:
 
 ### Option 1: Download the Pre-built Image
 
-Follow the [NXP Robotics SDK README](https://github.com/nxp-robotics/robotics-sdk/blob/robotics-0.7.0/README.md) to set up the SDK and download the images. The Cortex-A Linux image will be located at:
+Follow the [NXP Robotics SDK README](https://github.com/nxp-robotics/robotics-sdk/blob/robotics-0.8.0/README.md) to set up the SDK and download the images. The Cortex-A Linux image will be located at:
 
 ```
 <west_topdir>/bin/mr-navq95/linux/imx-image-robotics-imx95-navq.rootfs.wic.zst
@@ -82,7 +82,7 @@ Create a working directory, initialize the manifest repository, and sync all req
 ```sh
 mkdir imx-yocto-bsp
 cd imx-yocto-bsp
-repo init -u https://github.com/nxp-robotics/robotics-linux-manifest.git -b robotics-0.7.0 -m imx-6.18.20-2.0.0_wrynose.xml
+repo init -u https://github.com/nxp-robotics/robotics-linux-manifest.git -b robotics-0.8.0 -m imx-6.18.37-2.1.0_wrynose.xml
 repo sync
 ```
 
@@ -105,7 +105,7 @@ There are two ways to obtain the M7 RTOS firmware for the MR-NavQ95:
 
 ### Option 1: Download the Pre-built Image
 
-Follow the [NXP Robotics SDK README](https://github.com/nxp-robotics/robotics-sdk/blob/robotics-0.7.0/README.md) to set up the SDK and download the images. The Cortex-M firmware will be located at:
+Follow the [NXP Robotics SDK README](https://github.com/nxp-robotics/robotics-sdk/blob/robotics-0.8.0/README.md) to set up the SDK and download the images. The Cortex-M firmware will be located at:
 
 ```
 <west_topdir>/bin/mr-navq95/realtime/

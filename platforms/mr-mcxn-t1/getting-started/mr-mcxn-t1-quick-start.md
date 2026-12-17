@@ -19,7 +19,7 @@ application — which must be flashed to different addresses.
 
 Every platform assumes the images are already available — either downloaded or built with the SDK.
 
-- Docker required. Downloading and building are done inside a Docker container built from the SDK's `Dockerfile` — see the [robotics-sdk README](https://github.com/nxp-robotics/robotics-sdk/blob/robotics-0.7.0/README.md) for how to set it up. All `west` commands are assumed to run inside that container.
+- Docker required. Downloading and building are done inside a Docker container built from the SDK's `Dockerfile` — see the [robotics-sdk README](https://github.com/nxp-robotics/robotics-sdk/blob/robotics-0.8.0/README.md) for how to set it up. All `west` commands are assumed to run inside that container.
 - The SDK builds/downloads images but does not flash them — deployment is done with each platform's native tool.
 - Where do the artifacts land? `<west topdir>` is the west workspace root — the directory containing `.west/`, created by `west init`. The `bin/` directory is created next to the `robotics-sdk/` clone, not inside it:
    ```
@@ -61,7 +61,7 @@ west sdk build --platform mr-mcxn-t1 --stack mcxn-t1-ros2-nodes  # all MCXN-T1-R
 
 For MR-MCXN-T1 the platform is `mr-mcxn-t1`. Run `west sdk list` for the authoritative list.
 
-More details on how to build the examples can be found in the [robotics-sdk README](https://github.com/nxp-robotics/robotics-sdk/blob/robotics-0.7.0/README.md).
+More details on how to build the examples can be found in the [robotics-sdk README](https://github.com/nxp-robotics/robotics-sdk/blob/robotics-0.8.0/README.md).
 ## What to flash
 
 Every MR-MCXN-T1 example is a sysbuild build producing two images. The bootloader is typically programmed once, and during normal development, only the application image needs to be updated.

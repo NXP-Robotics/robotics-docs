@@ -12,7 +12,7 @@ across several boards live under [`system/`](system/).
 
 - Setting up and building? Host setup, the Docker image, and the `west sdk build` /
   `west sdk download` flow live in the robotics-sdk repository:
-  [robotics-sdk README](https://github.com/nxp-robotics/robotics-sdk/blob/robotics-0.7.0/README.md).
+  [robotics-sdk README](https://github.com/nxp-robotics/robotics-sdk/blob/robotics-0.8.0/README.md).
 - Bringing up a board? Pick a platform below.
 - Curious what changed? See the [Release Notes](release-notes/nxp-robotics-sdk-release-notes.md).
 

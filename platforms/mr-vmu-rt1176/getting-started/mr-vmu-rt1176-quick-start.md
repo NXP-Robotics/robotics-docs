@@ -97,7 +97,7 @@ west sdk download --platform mr-vmu-rt1176
 west sdk build    --platform mr-vmu-rt1176
 ```
 
-- Docker is required. Downloading and building are done inside a Docker container built from the SDK's `Dockerfile`; see the [robotics-sdk README](https://github.com/nxp-robotics/robotics-sdk/blob/robotics-0.7.0/README.md) for how to set it up. All `west` commands run inside that container.
+- Docker is required. Downloading and building are done inside a Docker container built from the SDK's `Dockerfile`; see the [robotics-sdk README](https://github.com/nxp-robotics/robotics-sdk/blob/robotics-0.8.0/README.md) for how to set it up. All `west` commands run inside that container.
 - The SDK downloads and builds images but does not flash them. Flashing is covered in the next sections.
 - `<west topdir>` is the west workspace root, the directory containing `.west/` that `west init` created. The `bin/` directory is next to the `robotics-sdk/` clone, not inside it:
 

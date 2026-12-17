@@ -14,7 +14,7 @@ west sdk download --platform mr-vmu-tropic      # lands in <west topdir>/bin/mr-
 west sdk build    --platform mr-vmu-tropic  # lands in <west topdir>/{build,bin}/...
 ```
 
-- Docker required. Downloading and building are done inside a Docker container built from the SDK's `Dockerfile` — see the [robotics-sdk README](https://github.com/nxp-robotics/robotics-sdk/blob/robotics-0.7.0/README.md) for how to set it up. All `west` commands are assumed to run inside that container.
+- Docker required. Downloading and building are done inside a Docker container built from the SDK's `Dockerfile` — see the [robotics-sdk README](https://github.com/nxp-robotics/robotics-sdk/blob/robotics-0.8.0/README.md) for how to set it up. All `west` commands are assumed to run inside that container.
 - The SDK builds/downloads images but does not flash them — deployment is done with each platform's native tool.
 - Where do the artifacts land? `<west topdir>` is the west workspace root — the directory containing `.west/`, created by `west init`. The `bin/` directory is created next to the `robotics-sdk/` clone, not inside it:
 

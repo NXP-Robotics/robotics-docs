@@ -14,7 +14,7 @@ west sdk download --platform mr-esc-am32-mcxa133      # lands in <west topdir>/b
 west sdk build    --platform mr-esc-am32-mcxa133  # lands in <west topdir>/{build,bin}/...
 ```
 
-- Docker required. Downloading and building are done inside a Docker container built from the SDK's `Dockerfile` — see the [NXP Robotics SDK README](https://github.com/NXP-Robotics/robotics-sdk/blob/robotics-0.7.0/README.md) for how to set it up. All `west` commands are assumed to run inside that container.
+- Docker required. Downloading and building are done inside a Docker container built from the SDK's `Dockerfile` — see the [NXP Robotics SDK README](https://github.com/NXP-Robotics/robotics-sdk/blob/robotics-0.8.0/README.md) for how to set it up. All `west` commands are assumed to run inside that container.
 - The SDK builds/downloads images but does not flash them — deployment is done with the board's native tool.
 - Where do the artifacts land? `<west topdir>` is the west workspace root — the directory containing `.west/`, created by `west init`. The `bin/` directory is created next to the `robotics-sdk/` clone, not inside it:
 

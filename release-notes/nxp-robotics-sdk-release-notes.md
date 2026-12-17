@@ -156,8 +156,7 @@ Core ownership and resource partitioning (i.MX 95 A55 ↔ M7)
 Real-time domain (PX4, Zephyr, ESC)
 - PX4 1.17 (NuttX) validated on MR-NavQ95, MR-VMU-Tropic, and MR-VMU-RT1176.
 - MR-VMU-RT1176 support added — the i.MX RT1176 VMU variant is brought up and validated in this
-  release: PX4 standard functionalities (TARS-821), Zephyr demos, and ESC pass-through (15 PX4 and
-  28 Zephyr test cases executed).
+  release: PX4 standard functionalities (TARS-821), Zephyr demos, and ESC pass-through.
 - Zephyr applications validated on MR-VMU-Tropic, MR-VMU-RT1176, and all three MR-MCXN-T1 shields
   (GNSS, IO, OFLO) with ROS2 sensor bridging.
 - Zephyr Ethernet/TSN changes integrated for MR-MCXN-T1 (TARS-827); GNSS-disciplined gPTP
@@ -172,7 +171,8 @@ Real-time domain (PX4, Zephyr, ESC)
 Cross-platform / validation
 - End-to-end validation across all five supported platforms (MR-NavQ95, MR-VMU-Tropic,
   MR-VMU-RT1176, MR-ESC-AM32, MR-MCXN-T1 + GNSS/IO/OFLO shields) and both software domains,
-  covering BSP, ROS2, camera, connectivity, NPU, VPU, PX4, Zephyr, ESC, and virtualization.
+  covering BSP, ROS2, camera, connectivity, NPU, VPU, PX4, Betaflight, Zephyr, ESC, and
+  virtualization.
 
 #### Fixed issues
 

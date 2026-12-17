@@ -46,7 +46,7 @@ install_ros2_pkgs
 
 **Installed packages:**
 
-The quick install guide makes sure that the scripts will deploy the NavQ95-validated fixed versions of the packages listed below. To check which fixed versions are deployed with a particular release, please refer to the specific [release notes](../../../../reference/nxp-robotics-sdk-release-notes.md).
+The quick install guide makes sure that the scripts will deploy the NavQ95-validated fixed versions of the packages listed below. To check which fixed versions are deployed with a particular release, please refer to the specific [release notes](../../../../release-notes/nxp-robotics-sdk-release-notes.md).
 
 - **ROS2 base**: `ros-jazzy-ros-base`
 - **ROS2 environment**: `ros-jazzy-rmw-zenoh-cpp`

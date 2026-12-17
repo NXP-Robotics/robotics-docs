@@ -105,7 +105,7 @@ Check the topic data on PX4:
   ```
 
 ## Known issues and limitations
-- Please check the [Known limitations](../../../../../../reference/nxp-robotics-sdk-release-notes.md#known-limitations).
+- Please check the [Known limitations](../../../../../../release-notes/nxp-robotics-sdk-release-notes.md#known-limitations).
 
 ## References
 - App source: [robotics-apps](https://github.com/NXP-Robotics/robotics-apps/tree/robotics-0.8.0/mcxn-t1-ros2-nodes/app/uwb_ranging_controller)

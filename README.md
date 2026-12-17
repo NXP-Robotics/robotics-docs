@@ -14,7 +14,7 @@ across several boards live under [`system/`](system/).
   `west sdk download` flow live in the robotics-sdk repository:
   [robotics-sdk README](https://github.com/nxp-robotics/robotics-sdk/blob/robotics-0.7.0/README.md).
 - Bringing up a board? Pick a platform below.
-- Curious what changed? See the [Release Notes](reference/nxp-robotics-sdk-release-notes.md).
+- Curious what changed? See the [Release Notes](release-notes/nxp-robotics-sdk-release-notes.md).
 
 ## Platforms
 
@@ -154,9 +154,9 @@ Cross-platform view of what the SDK enables, with links to the per-platform guid
 - AMR
   - [AMR Integration Guide](system/amr/amr-integration-guide/index.md)
 
-## Reference
+## Release Notes
 
-- [Release Notes](reference/nxp-robotics-sdk-release-notes.md)
+- [Release Notes](release-notes/nxp-robotics-sdk-release-notes.md)
 
 ## Repository layout
 
@@ -165,6 +165,5 @@ Cross-platform view of what the SDK enables, with links to the per-platform guid
 | [`platforms/`](platforms/) | Per-board documentation, grouped by document type (overview, user manual, application notes, middleware, flight stack, quick start). |
 | [`capabilities/`](capabilities/) | Cross-platform capability pages (perception, navigation, flight stacks). |
 | [`system/`](system/) | Cross-platform integration guides per robot type (`drone/`, `amr/`). |
-| [`reference/`](reference/) | Release notes and other reference material. |
 | [`cheatsheets/`](cheatsheets/) | Printable board cheat sheets referenced from the hardware overviews. |
-| [`release-notes/`](release-notes/) | Bundled component release notes (for example, the ARA software release notes). |
+| [`release-notes/`](release-notes/) | NXP Robotics SDK release notes and bundled component release notes (for example, the ARA software release notes). |

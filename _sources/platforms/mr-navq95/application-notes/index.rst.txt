@@ -1,0 +1,25 @@
+Application Notes
+=================
+
+Hardware- and peripheral-level application notes for the MR-NavQ95: the
+hardware architecture and reference design, the MIPI-CSI camera pipeline, the
+MIPI-DSI display, the VPU hardware video codec, the automotive Ethernet stack, the cellular modem on the M.2
+Key-B slot, the WM8962 audio codec, on-device AI on the eIQ Neutron NPU and the Kinara ARA-240 DNPU,
+the Remote ID transmitter, the LimeSDR-Micro SDR module, and RTK GNSS
+positioning with PX4 on the Cortex-M7.
+
+.. toctree::
+   :maxdepth: 1
+
+   Hardware Architecture and Reference Design <hardware-overview/index>
+   Camera <camera/index>
+   MIPI-DSI Display <display/index>
+   VPU (Hardware Video Codec) <vpu/index>
+   Ethernet <ethernet/index>
+   Cellular Modem <modem/index>
+   Audio <audio/index>
+   eIQ Neutron NPU <eiq-neutron-npu/index>
+   ARA-240 DNPU <ara-240-dnpu/index>
+   Remote ID Transmitter <remote-id-transmitter/bluetooth-remote-id-transmitter>
+   LimeSDR-Micro <limesdr-micro/index>
+   RTK GNSS <rtk-gnss/index>

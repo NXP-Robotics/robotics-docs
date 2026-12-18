@@ -1,0 +1,7 @@
+AMR
+===
+
+.. toctree::
+    :maxdepth: 1
+
+    AMR Integration Guide <amr-integration-guide/index>

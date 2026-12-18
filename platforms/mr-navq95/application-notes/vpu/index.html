@@ -1,0 +1,1944 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="MR-NavQ95 VPU Performance with GStreamer" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://nxp-robotics.github.io/robotics-docs/platforms/mr-navq95/application-notes/vpu/index.html" />
+<meta property="og:site_name" content="NXP Robotics SDK Documentation" />
+<meta property="og:description" content="Overview: This application note measures the performance of the video processing unit (VPU) on MR-NavQ95. It covers H.264 and High Efficiency Video Coding (HEVC, also known as H.265) encoding and d..." />
+<meta property="og:image" content="https://nxp-robotics.github.io/robotics-docs/_static/images/NXP_Logo_RGB_Colour.png" />
+<meta property="og:image:alt" content="NXP" />
+<meta name="description" content="Overview: This application note measures the performance of the video processing unit (VPU) on MR-NavQ95. It covers H.264 and High Efficiency Video Coding (HEVC, also known as H.265) encoding and d..." />
+<link rel="index" title="Index" href="../../../../genindex.html"><link rel="search" title="Search" href="../../../../search.html"><link rel="next" title="MR-NavQ95 Ethernet Guide" href="../ethernet/index.html"><link rel="prev" title="MIPI-DSI Display Application Note" href="../display/index.html">
+        <link rel="canonical" href="https://nxp-robotics.github.io/robotics-docs/platforms/mr-navq95/application-notes/vpu/index.html">
+        <link rel="prefetch" href="../../../../_static/nxp_logo_small.png" as="image">
+
+    <link rel="shortcut icon" href="../../../../_static/nxp_logo_small.png"><!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
+        <title>MR-NavQ95 VPU Performance with GStreamer - NXP Robotics SDK</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=4fc7706e" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/fontawesome.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/solid.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/brands.min.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --font-stack: Poppins, sans-serif;
+  --font-stack--headings: Poppins SemiBold, Poppins, sans-serif;
+  --color-foreground-primary: #262626;
+  --color-foreground-secondary: #262626;
+  --color-sidebar-link-text--top-level: #262626;
+  --color-brand-primary: #0EAFE0;
+  --color-brand-content: #0EAFE0;
+  --color-brand-visited: #0EAFE0;
+  --sidebar-item-spacing-horizontal: 0.6rem;
+  --sidebar-item-spacing-vertical: 0.3rem;
+  --sidebar-caption-font-size: 0.7rem;
+  --admonition-font-size: 0.7rem;
+  --color-sidebar-background: #ffffff;
+  --color-background-primary: #fafafb;
+  --color-background-secondary: #ffffff;
+  --color-sidebar-item-background--hover: #dff4fa;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #BFBFBF;
+  --color-brand-content: #0EAFE0;
+  --color-brand-visited: #0EAFE0;
+  --color-foreground-primary: #e2e2e2;
+  --color-foreground-secondary: #e2e2e2;
+  --color-sidebar-link-text--top-level: #e2e2e2;
+  --color-sidebar-background: #121212;
+  --color-background-primary: #1e1e1e;
+  --color-background-secondary: #121212;
+  --color-sidebar-item-background--hover: #292929;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #BFBFBF;
+  --color-brand-content: #0EAFE0;
+  --color-brand-visited: #0EAFE0;
+  --color-foreground-primary: #e2e2e2;
+  --color-foreground-secondary: #e2e2e2;
+  --color-sidebar-link-text--top-level: #e2e2e2;
+  --color-sidebar-background: #121212;
+  --color-background-primary: #1e1e1e;
+  --color-background-secondary: #121212;
+  --color-sidebar-item-background--hover: #292929;
+  
+      }
+    }
+  }
+</style>
+
+<script>
+  try {
+    if (localStorage.getItem("robotics-docs-wide") === "1") {
+      document.documentElement.classList.add("wide-content");
+    }
+  } catch (e) {}
+</script>
+</head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../../index.html"><div class="brand">NXP Robotics SDK</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../../index.html">
+  <div class="sidebar-logo-container">
+    <img loading="lazy" decoding="async" class="sidebar-logo" src="../../../../_static/nxp_logo_small.png" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">NXP Robotics SDK</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../overview/index.html">Robotics SDK Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../overview/resources.html">Resources</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">System</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../system/drone/index.html">Drone</a><input aria-label="Toggle navigation of Drone" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../system/drone/drone-integration-guide/index.html">Drone Integration Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../system/amr/index.html">AMR</a><input aria-label="Toggle navigation of AMR" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../system/amr/amr-integration-guide/index.html">AMR Integration Guide</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release Notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../release-notes/nxp-robotics-sdk-release-notes.html">Release Notes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../sdk/index.html">SDK Setup and Build</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Capabilities</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../capabilities/perception/index.html">Perception</a><input aria-label="Toggle navigation of Perception" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../capabilities/perception/smart-vision.html">Smart Vision</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../capabilities/navigation/index.html">Navigation</a><input aria-label="Toggle navigation of Navigation" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../capabilities/navigation/vslam.html">VSLAM</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../capabilities/flight-stacks/index.html">Drone Flight Stacks</a><input aria-label="Toggle navigation of Drone Flight Stacks" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../capabilities/flight-stacks/px4/index.html">PX4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../capabilities/flight-stacks/betaflight/index.html">Betaflight</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../../index.html">MR-NavQ95</a><input aria-label="Toggle navigation of MR-NavQ95" checked="" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview.html">Overview</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a><input aria-label="Toggle navigation of Getting Started" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../getting-started/mr-navq95-quick-start.html">Deploy and Run Quick Start</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../user-manual/index.html">User Manual</a><input aria-label="Toggle navigation of User Manual" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user-manual/introduction.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user-manual/finding-resources.html">Finding platform resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user-manual/getting-ready.html">Getting ready</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user-manual/hardware.html">Getting to know the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user-manual/installing-software-tools.html">Installing and configuring software tools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user-manual/configuring-the-hardware.html">Configuring the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user-manual/abbreviations.html">Abbreviations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user-manual/references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../index.html">Application Notes</a><input aria-label="Toggle navigation of Application Notes" checked="" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../hardware-overview/index.html">Hardware Architecture and Reference Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera/index.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../display/index.html">MIPI-DSI Display</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">VPU (Hardware Video Codec)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ethernet/index.html">Ethernet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modem/index.html">Cellular Modem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../audio/index.html">Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../eiq-neutron-npu/index.html">eIQ Neutron NPU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ara-240-dnpu/index.html">ARA-240 DNPU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../remote-id-transmitter/bluetooth-remote-id-transmitter.html">Remote ID Transmitter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../limesdr-micro/index.html">LimeSDR-Micro</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtk-gnss/index.html">RTK GNSS</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../middleware/index.html">Middleware</a><input aria-label="Toggle navigation of Middleware" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../middleware/ros2/index.html">ROS2</a><input aria-label="Toggle navigation of ROS2" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../middleware/ros2/ros2-setup.html">ROS2 Setup on NavQ95</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../middleware/ros2/ros2-multinode.html">ROS2 Multinode on NavQ95</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../flight-stack/index.html">Flight Stack</a><input aria-label="Toggle navigation of Flight Stack" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../flight-stack/px4/px4-documentation.html">PX4 Documentation Reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../flight-stack/betaflight/betaflight-documentation.html">Betaflight</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../product-notices/index.html">Product Notices</a><input aria-label="Toggle navigation of Product Notices" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../product-notices/cable-issues/index.html">Cable issues in initial kits</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../mr-vmu-tropic/index.html">MR-VMU-Tropic</a><input aria-label="Toggle navigation of MR-VMU-Tropic" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../mr-vmu-tropic/overview.html">Overview</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-vmu-tropic/getting-started/index.html">Getting Started</a><input aria-label="Toggle navigation of Getting Started" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/getting-started/mr-vmu-tropic-quick-start.html">Deploy and Run Quick Start</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-vmu-tropic/user-manual/index.html">User Manual</a><input aria-label="Toggle navigation of User Manual" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/user-manual/introduction.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/user-manual/finding-resources.html">Finding platform resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/user-manual/getting-ready.html">Getting ready</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/user-manual/hardware.html">Getting to know the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/user-manual/configuring-the-hardware.html">Configuring the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/user-manual/abbreviations.html">Abbreviations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/user-manual/references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-vmu-tropic/application-notes/index.html">Application Notes</a><input aria-label="Toggle navigation of Application Notes" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/application-notes/hardware-overview/index.html">Hardware Architecture and Reference Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/application-notes/fuse-programming/index.html">Programming Boot Configuration Fuses</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-vmu-tropic/flight-stack/index.html">Flight Stack</a><input aria-label="Toggle navigation of Flight Stack" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/flight-stack/px4/px4-documentation.html">PX4 Documentation Reference</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../mr-vmu-rt1176/index.html">MR-VMU-RT1176</a><input aria-label="Toggle navigation of MR-VMU-RT1176" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../mr-vmu-rt1176/overview.html">Overview</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-vmu-rt1176/getting-started/index.html">Getting Started</a><input aria-label="Toggle navigation of Getting Started" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/getting-started/mr-vmu-rt1176-quick-start.html">Deploy and Run Quick Start</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-vmu-rt1176/user-manual/index.html">User Manual</a><input aria-label="Toggle navigation of User Manual" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/user-manual/introduction.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/user-manual/finding-resources.html">Finding platform resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/user-manual/getting-ready.html">Getting ready</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/user-manual/hardware.html">Getting to know the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/user-manual/configuring-the-hardware.html">Configuring the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/user-manual/abbreviations.html">Abbreviations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/user-manual/references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-vmu-rt1176/application-notes/index.html">Application Notes</a><input aria-label="Toggle navigation of Application Notes" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/application-notes/hardware-overview/index.html">Hardware Architecture and Reference Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/application-notes/fuse-programming/index.html">Programming Boot Configuration Fuses</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-vmu-rt1176/flight-stack/index.html">Flight Stack</a><input aria-label="Toggle navigation of Flight Stack" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/flight-stack/px4/px4-documentation.html">PX4 Documentation Reference</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../mr-mcxn-t1/index.html">MR-MCXN-T1</a><input aria-label="Toggle navigation of MR-MCXN-T1" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../mr-mcxn-t1/overview.html">Overview</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-mcxn-t1/getting-started/index.html">Getting Started</a><input aria-label="Toggle navigation of Getting Started" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/getting-started/mr-mcxn-t1-quick-start.html">Deploy and Run Quick Start</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-mcxn-t1/user-manual/index.html">User Manual</a><input aria-label="Toggle navigation of User Manual" class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" role="switch" type="checkbox"/><label for="toctree-checkbox-26"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/user-manual/introduction.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/user-manual/finding-resources.html">Finding platform resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/user-manual/getting-ready.html">Getting ready</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/user-manual/hardware.html">Getting to know the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/user-manual/configuring-the-hardware.html">Configuring the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/user-manual/abbreviations.html">Abbreviations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/user-manual/references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/index.html">Application Notes</a><input aria-label="Toggle navigation of Application Notes" class="toctree-checkbox" id="toctree-checkbox-27" name="toctree-checkbox-27" role="switch" type="checkbox"/><label for="toctree-checkbox-27"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/hardware-overview/index.html">Hardware Architecture and Reference Design</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/zenoh/index.html">Zenoh Communication using ZROS</a><input aria-label="Toggle navigation of Zenoh Communication using ZROS" class="toctree-checkbox" id="toctree-checkbox-28" name="toctree-checkbox-28" role="switch" type="checkbox"/><label for="toctree-checkbox-28"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/zenoh/overview/index.html">Overview</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/zenoh/applications/index.html">Applications</a><input aria-label="Toggle navigation of Applications" class="toctree-checkbox" id="toctree-checkbox-29" name="toctree-checkbox-29" role="switch" type="checkbox"/><label for="toctree-checkbox-29"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/zenoh/applications/gnss/index.html">GNSS Node</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/zenoh/applications/io_exp/index.html">IO GNSS Node</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/zenoh/applications/oflo/index.html">Optical Flow Node</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/zenoh/applications/uwb_ranging/index.html">UWB Ranging Node</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/index.html">MR-ESC-AM32</a><input aria-label="Toggle navigation of MR-ESC-AM32" class="toctree-checkbox" id="toctree-checkbox-30" name="toctree-checkbox-30" role="switch" type="checkbox"/><label for="toctree-checkbox-30"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/overview.html">Overview</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/getting-started/index.html">Getting Started</a><input aria-label="Toggle navigation of Getting Started" class="toctree-checkbox" id="toctree-checkbox-31" name="toctree-checkbox-31" role="switch" type="checkbox"/><label for="toctree-checkbox-31"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/getting-started/mr-esc-am32-mcxa133-quick-start.html">Deploy and Run Quick Start</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/index.html">User Manual</a><input aria-label="Toggle navigation of User Manual" class="toctree-checkbox" id="toctree-checkbox-32" name="toctree-checkbox-32" role="switch" type="checkbox"/><label for="toctree-checkbox-32"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/introduction.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/finding-resources.html">Finding platform resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/getting-ready.html">Getting ready</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/hardware.html">Getting to know the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/board-components.html">Board components and connectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/firmware-features.html">Firmware features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/installing-software-tools.html">Installing and configuring software tools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/configuring-the-hardware.html">Configuring the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/abbreviations.html">Abbreviations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/application-notes/index.html">Application Notes</a><input aria-label="Toggle navigation of Application Notes" class="toctree-checkbox" id="toctree-checkbox-33" name="toctree-checkbox-33" role="switch" type="checkbox"/><label for="toctree-checkbox-33"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/application-notes/hardware-overview/index.html">Hardware Architecture and Reference Design</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div><div class="sidebar-download">
+  <a class="sidebar-download-link"
+     href="../../../../nxp-robotics-sdk.pdf"
+     download>
+    <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+    <span>Download full documentation (PDF)</span>
+  </a>
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../../../_sources/platforms/mr-navq95/application-notes/vpu/index.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="mr-navq95-vpu-performance-with-gstreamer">
+<h1>MR-NavQ95 VPU Performance with GStreamer<a class="headerlink" href="#mr-navq95-vpu-performance-with-gstreamer" title="Link to this heading">¶</a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>This application note measures the performance of the video processing unit (VPU) on MR-NavQ95.
+It covers H.264 and High Efficiency Video Coding (HEVC, also known as H.265) encoding and
+decoding. It also covers JPEG, which runs on a separate JPEG block. All examples use GStreamer and
+Video4Linux2 (V4L2).</p>
+<p>The note gives throughput, real-time playback, concurrent streams, latency, CPU load, transcoding
+and memory use. It also gives the GStreamer pipeline used for each measurement.</p>
+<blockquote>
+<div><p><strong>Scope:</strong> All measurements were made on MR-NavQ95. The VPU is part of the NXP i.MX 95
+applications processor. The capabilities and most figures may also apply to other i.MX 95 boards
+with a similar software stack. Results can vary with the board, Linux kernel, VPU firmware,
+GStreamer version, memory and system load.</p>
+</div></blockquote>
+</section>
+<hr class="docutils" />
+<section id="what-performance-does-the-vpu-deliver">
+<h2>What Performance Does the VPU Deliver?<a class="headerlink" href="#what-performance-does-the-vpu-deliver" title="Link to this heading">¶</a></h2>
+<p>On MR-NavQ95, one H.264 decoder ran at about 360 fps at 1080p and 116 fps at 2160p. Eight 1080p30
+H.264 or HEVC streams played in real time with no late frames. Encoder latency was about 6 ms per
+frame at 1080p.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Question</p></th>
+<th class="head"><p>Result on MR-NavQ95</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>How fast is H.264 decoding?</p></td>
+<td><p>~360 fps at 1080p, ~116 fps at 2160p</p></td>
+</tr>
+<tr class="row-odd"><td><p>How fast is HEVC decoding?</p></td>
+<td><p>~320 fps at 1080p, ~103 fps at 2160p</p></td>
+</tr>
+<tr class="row-even"><td><p>How fast is H.264 encoding?</p></td>
+<td><p>~300 fps at 1080p, ~86 fps at 2160p</p></td>
+</tr>
+<tr class="row-odd"><td><p>How fast is HEVC encoding?</p></td>
+<td><p>~293 fps at 1080p, ~83 fps at 2160p</p></td>
+</tr>
+<tr class="row-even"><td><p>How many streams play in real time with no late frames?</p></td>
+<td><p>8 × 1080p30 (H.264 or HEVC), 3 × 2160p30 (H.264), 1 × 2160p60 (HEVC)</p></td>
+</tr>
+<tr class="row-odd"><td><p>What is the encoder latency?</p></td>
+<td><p>~6 ms at 1080p, ~20 ms at 2160p30</p></td>
+</tr>
+<tr class="row-even"><td><p>What is the decoder latency without B-frames?</p></td>
+<td><p>~3.2 ms (H.264) / ~3.5 ms (HEVC) at 1080p30, ~9-10 ms at 2160p30</p></td>
+</tr>
+<tr class="row-odd"><td><p>What is the decoder latency with B-frames?</p></td>
+<td><p>~69 ms average at 1080p30, due to frame reordering</p></td>
+</tr>
+<tr class="row-even"><td><p>How much CPU does one real-time 1080p30 decode use?</p></td>
+<td><p>~3% of one CPU core</p></td>
+</tr>
+<tr class="row-odd"><td><p>How fast is JPEG?</p></td>
+<td><p>Encode: ~162 Mpix/s (78 fps at 1080p). Decode: ~330 Mpix/s (159 fps at 1080p)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Encode and decode speeds are for one stream at maximum throughput.</p>
+<p>In this note, 1080p is 1920 × 1080. 2160p is 3840 × 2160, also called 4K UHD.</p>
+</section>
+<hr class="docutils" />
+<section id="which-codecs-and-formats-does-the-vpu-support">
+<h2>Which Codecs and Formats Does the VPU Support?<a class="headerlink" href="#which-codecs-and-formats-does-the-vpu-support" title="Link to this heading">¶</a></h2>
+<p>The VPU is a Chips&amp;Media Wave6 core. It decodes and encodes H.264 up to Level 5.2 and HEVC Main up
+to Level 5.1. All decoders and encoders share a total capacity of 4K UHD at 60 fps. JPEG and Motion
+JPEG run on a separate mxc-jpeg block.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Feature</p></th>
+<th class="head"><p>VPU (Chips&amp;Media Wave6)</p></th>
+<th class="head"><p>Tested in this note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Codecs (decode and encode)</p></td>
+<td><p>H.264 Baseline, Constrained Baseline, Main, High up to Level 5.2; HEVC Main up to Level 5.1</p></td>
+<td><p>Decode: H.264 High and HEVC Main. Encode: H.264 Constrained Baseline, Main and High; HEVC Main. Levels: Not tested</p></td>
+</tr>
+<tr class="row-odd"><td><p>Not supported</p></td>
+<td><p>VP8, VP9, MPEG-2, MPEG-4, VC-1; 10-bit decoding (HEVC Main10, H.264 High10)</p></td>
+<td><p>Not applicable</p></td>
+</tr>
+<tr class="row-even"><td><p>Total capacity</p></td>
+<td><p>4K UHD at 60 fps, shared by all decoders and encoders; up to 32 instances</p></td>
+<td><p>Up to 16 concurrent decoders and up to 8 concurrent encoders</p></td>
+</tr>
+<tr class="row-odd"><td><p>Resolution</p></td>
+<td><p>Decoder: 64 × 64 to 4096 × 4096. Encoder: 256 × 128 to 4096 × 4096</p></td>
+<td><p>Decoder: 1080p and 2160p. Encoder: 720p, 1080p and 2160p</p></td>
+</tr>
+<tr class="row-even"><td><p>Decoder output</p></td>
+<td><p>NV12, I420, NV21; downscaling during decode, down to 1/8</p></td>
+<td><p>All three formats; downscaling to 1/2, 1/4 and 1/8</p></td>
+</tr>
+<tr class="row-odd"><td><p>Encoder input</p></td>
+<td><p>NV12 (native), I420, NV21, P010 (10-bit), YUV 4:2:2 (Y42B, NV16, YUY2), YUV 4:4:4 (NV24), RGB (RGBA, BGRx)</p></td>
+<td><p>All listed formats, at 1080p30</p></td>
+</tr>
+<tr class="row-even"><td><p>Encoder features</p></td>
+<td><p>Constant bitrate (CBR), variable bitrate (VBR), fixed quantization parameter (QP), group of pictures (GOP) size, profile/level, slices, intra refresh, crop, flip, rotate</p></td>
+<td><p>All except level and crop (Not tested)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Encoder limits</p></td>
+<td><p>No B-frame encoding, interlaced video or long-term reference frames</p></td>
+<td><p>Not applicable</p></td>
+</tr>
+<tr class="row-even"><td><p>JPEG (separate mxc-jpeg block)</p></td>
+<td><p>JPEG and Motion JPEG, YUV / RGB / grayscale, encoder up to 8192 × 8192, up to 4 streams</p></td>
+<td><p>Motion JPEG, one stream, up to 2160p, NV12 and YUY2 input. Not tested: RGB, grayscale, concurrent streams</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>B-frames:</strong> The encoder never produces B-frames. Each input frame gives one output frame, in
+order. The decoder does support B-frames, but it must reorder them. This raises decode latency from
+about 3 ms to about 69 ms at 1080p30. Streams from the VPU encoder have no B-frames, so they avoid
+this reordering latency.</p>
+</section>
+<hr class="docutils" />
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h2>
+<p>The pipelines were validated with:</p>
+<ul class="simple">
+<li><p>Ubuntu 24.04.5</p></li>
+<li><p>Linux kernel 6.18.37-2.1.0</p></li>
+<li><p>GStreamer 1.28.1</p></li>
+<li><p>VPU firmware 4.0.1</p></li>
+<li><p>FFmpeg and ffprobe, for muxing and stream inspection</p></li>
+</ul>
+<p>To check that the codec elements are available, run:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gst-inspect-1.0<span class="w"> </span>v4l2&lt;h264/h265/jpeg&gt;&lt;enc/dec&gt;
+</pre></div>
+</div>
+<p>Each command prints the element details if the element is available.</p>
+</section>
+<hr class="docutils" />
+<section id="how-do-you-use-the-vpu-with-gstreamer">
+<h2>How Do You Use the VPU with GStreamer?<a class="headerlink" href="#how-do-you-use-the-vpu-with-gstreamer" title="Link to this heading">¶</a></h2>
+<p>Use the V4L2 GStreamer elements below.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>GStreamer element</p></th>
+<th class="head"><p>V4L2 device name</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">v4l2h264dec</span></code>, <code class="docutils literal notranslate"><span class="pre">v4l2h265dec</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">C&amp;M</span> <span class="pre">Wave6</span> <span class="pre">VPU</span> <span class="pre">decoder</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">v4l2h264enc</span></code>, <code class="docutils literal notranslate"><span class="pre">v4l2h265enc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">C&amp;M</span> <span class="pre">Wave6</span> <span class="pre">VPU</span> <span class="pre">encoder</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">v4l2jpegdec</span></code>, <code class="docutils literal notranslate"><span class="pre">v4l2jpegenc</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mxc-jpeg-dec</span></code>, <code class="docutils literal notranslate"><span class="pre">mxc-jpeg-enc</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each element finds its device automatically. The <code class="docutils literal notranslate"><span class="pre">/dev/videoN</span></code> numbers change between boots, so
+the pipelines do not use them.</p>
+<p>All pipelines below were run on MR-NavQ95 for this note. Only the file names were changed.</p>
+<section id="which-gstreamer-elements-are-used-for-measurement">
+<h3>Which GStreamer Elements Are Used for Measurement?<a class="headerlink" href="#which-gstreamer-elements-are-used-for-measurement" title="Link to this heading">¶</a></h3>
+<p>Three elements are only there for the measurement. You can remove them in production pipelines:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">identity</span> <span class="pre">eos-after=300</span></code> stops the pipeline after 300 frames (10 s at 30 fps).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">identity</span> <span class="pre">name=lat_in</span> <span class="pre">sync=true</span></code> releases each frame at the real frame rate, like a live camera.
+The latency measurement starts here.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fakesink</span> <span class="pre">name=sink</span></code> discards the output. With <code class="docutils literal notranslate"><span class="pre">sync=false</span></code>, it runs as fast as possible
+(maximum throughput). With <code class="docutils literal notranslate"><span class="pre">sync=true</span></code>, it plays at the real frame rate (real-time playback).</p></li>
+</ul>
+</section>
+<section id="how-do-you-decode-h-264-and-hevc-with-gstreamer">
+<h3>How Do You Decode H.264 and HEVC with GStreamer?<a class="headerlink" href="#how-do-you-decode-h-264-and-hevc-with-gstreamer" title="Link to this heading">¶</a></h3>
+<p>Demux the MP4 file with <code class="docutils literal notranslate"><span class="pre">qtdemux</span></code>. Parse the stream with <code class="docutils literal notranslate"><span class="pre">h264parse</span></code> or <code class="docutils literal notranslate"><span class="pre">h265parse</span></code>. Decode it with
+<code class="docutils literal notranslate"><span class="pre">v4l2h264dec</span></code> or <code class="docutils literal notranslate"><span class="pre">v4l2h265dec</span></code>.</p>
+<p>The decoder can output Direct Memory Access Buffer (DMA-BUF) frames. It can also output NV12, I420
+or NV21 frames in system memory. It can downscale while decoding.</p>
+<p>In the commands, <code class="docutils literal notranslate"><span class="pre">video_h264.mp4</span></code> and <code class="docutils literal notranslate"><span class="pre">video_h265.mp4</span></code> are MP4 files with an H.264 or HEVC stream.</p>
+<section id="h-264-decoding-at-maximum-throughput">
+<h4>H.264 Decoding at Maximum Throughput<a class="headerlink" href="#h-264-decoding-at-maximum-throughput" title="Link to this heading">¶</a></h4>
+<p>For real-time playback, use <code class="docutils literal notranslate"><span class="pre">sync=true</span></code> instead of <code class="docutils literal notranslate"><span class="pre">sync=false</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gst-launch-1.0<span class="w"> </span>filesrc<span class="w"> </span><span class="nv">location</span><span class="o">=</span>video_h264.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>qtdemux<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>h264parse<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>identity<span class="w"> </span>eos-after<span class="o">=</span><span class="m">300</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>v4l2h264dec<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">name</span><span class="o">=</span>sink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+</section>
+<section id="hevc-decoding-at-maximum-throughput">
+<h4>HEVC Decoding at Maximum Throughput<a class="headerlink" href="#hevc-decoding-at-maximum-throughput" title="Link to this heading">¶</a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gst-launch-1.0<span class="w"> </span>filesrc<span class="w"> </span><span class="nv">location</span><span class="o">=</span>video_h265.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>qtdemux<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>h265parse<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>identity<span class="w"> </span>eos-after<span class="o">=</span><span class="m">300</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>v4l2h265dec<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">name</span><span class="o">=</span>sink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+</section>
+<section id="decoding-to-system-memory">
+<h4>Decoding to System Memory<a class="headerlink" href="#decoding-to-system-memory" title="Link to this heading">¶</a></h4>
+<p>Set <code class="docutils literal notranslate"><span class="pre">format</span></code> to <code class="docutils literal notranslate"><span class="pre">NV12</span></code>, <code class="docutils literal notranslate"><span class="pre">I420</span></code> or <code class="docutils literal notranslate"><span class="pre">NV21</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gst-launch-1.0<span class="w"> </span>filesrc<span class="w"> </span><span class="nv">location</span><span class="o">=</span>video_h265.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>qtdemux<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>h265parse<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>identity<span class="w"> </span>eos-after<span class="o">=</span><span class="m">300</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>v4l2h265dec<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>video/x-raw,format<span class="o">=</span>NV12<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">name</span><span class="o">=</span>sink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+</section>
+<section id="downscaling-in-the-vpu-while-decoding">
+<h4>Downscaling in the VPU While Decoding<a class="headerlink" href="#downscaling-in-the-vpu-while-decoding" title="Link to this heading">¶</a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gst-launch-1.0<span class="w"> </span>filesrc<span class="w"> </span><span class="nv">location</span><span class="o">=</span>video_h264.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>qtdemux<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>h264parse<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>identity<span class="w"> </span>eos-after<span class="o">=</span><span class="m">300</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>v4l2h264dec<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span><span class="s2">"video/x-raw(memory:DMABuf),width=960,height=540"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">name</span><span class="o">=</span>sink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+</section>
+<section id="decoding-with-frame-reordering-disabled">
+<h4>Decoding with Frame Reordering Disabled<a class="headerlink" href="#decoding-with-frame-reordering-disabled" title="Link to this heading">¶</a></h4>
+<p>This pipeline measures latency with frame reordering disabled. Use it only for streams without
+B-frames.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gst-launch-1.0<span class="w"> </span>filesrc<span class="w"> </span><span class="nv">location</span><span class="o">=</span>video_h264.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>qtdemux<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>h264parse<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>identity<span class="w"> </span>eos-after<span class="o">=</span><span class="m">300</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>identity<span class="w"> </span><span class="nv">name</span><span class="o">=</span>lat_in<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>v4l2h264dec<span class="w"> </span>extra-controls<span class="o">=</span><span class="s2">"decode,display_delay_enable=1,display_delay=0"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">name</span><span class="o">=</span>sink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="how-do-you-encode-h-264-and-hevc-with-gstreamer">
+<h3>How Do You Encode H.264 and HEVC with GStreamer?<a class="headerlink" href="#how-do-you-encode-h-264-and-hevc-with-gstreamer" title="Link to this heading">¶</a></h3>
+<p>Feed raw video to <code class="docutils literal notranslate"><span class="pre">v4l2h264enc</span></code> or <code class="docutils literal notranslate"><span class="pre">v4l2h265enc</span></code>, preferably in NV12. Set the encoder options in
+<code class="docutils literal notranslate"><span class="pre">extra-controls</span></code>. Set the profile in the caps after the encoder.</p>
+<p>The test application fed raw frames from memory through <code class="docutils literal notranslate"><span class="pre">appsrc</span></code>. The caps were
+<code class="docutils literal notranslate"><span class="pre">video/x-raw,format=NV12,width=1920,height=1080,framerate=30/1</span></code>.</p>
+<p>The examples below are pipeline fragments, not complete commands. They begin at <code class="docutils literal notranslate"><span class="pre">appsrc</span></code>. In
+production, replace <code class="docutils literal notranslate"><span class="pre">appsrc</span></code> with your raw video source, for example a camera.</p>
+<section id="h-264-encoder-pipeline-fragment">
+<h4>H.264 Encoder Pipeline Fragment<a class="headerlink" href="#h-264-encoder-pipeline-fragment" title="Link to this heading">¶</a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>appsrc<span class="w"> </span><span class="nv">name</span><span class="o">=</span>src<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>v4l2h264enc<span class="w"> </span>extra-controls<span class="o">=</span><span class="s2">"encode,video_bitrate_mode=1,video_bitrate=8000000,video_gop_size=30"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>video/x-h264,profile<span class="o">=</span>high<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>h264parse<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">name</span><span class="o">=</span>sink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+</section>
+<section id="hevc-encoder-pipeline-fragment">
+<h4>HEVC Encoder Pipeline Fragment<a class="headerlink" href="#hevc-encoder-pipeline-fragment" title="Link to this heading">¶</a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>appsrc<span class="w"> </span><span class="nv">name</span><span class="o">=</span>src<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>v4l2h265enc<span class="w"> </span>extra-controls<span class="o">=</span><span class="s2">"encode,video_bitrate_mode=1,video_bitrate=8000000,video_gop_size=30"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>video/x-h265,profile<span class="o">=</span>main<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>h265parse<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">name</span><span class="o">=</span>sink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+</section>
+<section id="encoder-settings">
+<h4>Encoder Settings<a class="headerlink" href="#encoder-settings" title="Link to this heading">¶</a></h4>
+<p>Encoder settings go in <code class="docutils literal notranslate"><span class="pre">extra-controls=&quot;encode,...&quot;</span></code>. The profile goes in the caps after the
+encoder: <code class="docutils literal notranslate"><span class="pre">video/x-h264,profile=constrained-baseline</span></code>, <code class="docutils literal notranslate"><span class="pre">main</span></code> or <code class="docutils literal notranslate"><span class="pre">high</span></code>. You can add a level, for
+example <code class="docutils literal notranslate"><span class="pre">level=(string)5.1</span></code>.</p>
+<p>The table lists the settings used in the tests. Each was combined with
+<code class="docutils literal notranslate"><span class="pre">video_bitrate=8000000,video_gop_size=30</span></code>.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">extra-controls</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CBR / VBR</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">video_bitrate_mode=1</span></code> (CBR) / <code class="docutils literal notranslate"><span class="pre">video_bitrate_mode=0</span></code> (VBR), <code class="docutils literal notranslate"><span class="pre">video_bitrate=&lt;bits/s&gt;</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Key frame interval</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">video_gop_size=&lt;frames&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">1</span></code> = every frame is a key frame)</p></td>
+</tr>
+<tr class="row-even"><td><p>Fixed QP, H.264</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frame_level_rate_control_enable=0,h264_i_frame_qp_value=27,h264_p_frame_qp_value=27</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Fixed QP, HEVC</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">frame_level_rate_control_enable=0,hevc_i_frame_qp_value=27,hevc_p_frame_qp_value=27</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>CAVLC entropy coding (H.264)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">h264_entropy_mode=0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>8 × 8 transform off (H.264)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">h264_8x8_transform_enable=0</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Multiple slices</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">slice_partitioning_method=1,number_of_mbs_in_a_slice=510</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Cyclic intra refresh, no periodic key frame</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">video_gop_size=0,intra_refresh_period=30</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Macroblock-level rate control off</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">h264_mb_level_rate_control=0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Deblocking filter off</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">h264_loop_filter_mode=1</span></code> (H.264), <code class="docutils literal notranslate"><span class="pre">hevc_loop_filter=0</span></code> (HEVC)</p></td>
+</tr>
+<tr class="row-even"><td><p>Rotate / flip the input</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">rotate=90</span></code> (or <code class="docutils literal notranslate"><span class="pre">180</span></code>, <code class="docutils literal notranslate"><span class="pre">270</span></code>), <code class="docutils literal notranslate"><span class="pre">horizontal_flip=1</span></code>, <code class="docutils literal notranslate"><span class="pre">vertical_flip=1</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="how-do-you-transcode-and-re-encode-video-with-gstreamer">
+<h3>How Do You Transcode and Re-Encode Video with GStreamer?<a class="headerlink" href="#how-do-you-transcode-and-re-encode-video-with-gstreamer" title="Link to this heading">¶</a></h3>
+<p>Link a V4L2 decoder directly to a V4L2 encoder. The decoder then passes its frames to the encoder
+as DMA-BUF, without a copy.</p>
+<section id="transcode-h-264-to-hevc">
+<h4>Transcode H.264 to HEVC<a class="headerlink" href="#transcode-h-264-to-hevc" title="Link to this heading">¶</a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gst-launch-1.0<span class="w"> </span>filesrc<span class="w"> </span><span class="nv">location</span><span class="o">=</span>video_h264.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>qtdemux<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>h264parse<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>identity<span class="w"> </span>eos-after<span class="o">=</span><span class="m">300</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>v4l2h264dec<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>v4l2h265enc<span class="w"> </span>extra-controls<span class="o">=</span><span class="s2">"encode,video_bitrate=8000000,video_gop_size=30"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>h265parse<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">name</span><span class="o">=</span>sink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+</section>
+<section id="re-encode-to-a-file-and-wrap-it-in-mp4">
+<h4>Re-Encode to a File and Wrap It in MP4<a class="headerlink" href="#re-encode-to-a-file-and-wrap-it-in-mp4" title="Link to this heading">¶</a></h4>
+<p>The HEVC test streams were made this way. First, re-encode to a raw HEVC file:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gst-launch-1.0<span class="w"> </span>-q<span class="w"> </span>filesrc<span class="w"> </span><span class="nv">location</span><span class="o">=</span>video_h264.mp4<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>qtdemux<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>h264parse<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>v4l2h264dec<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>v4l2h265enc<span class="w"> </span>extra-controls<span class="o">=</span>encode,video_bitrate<span class="o">=</span><span class="m">8000000</span>,video_gop_size<span class="o">=</span><span class="m">30</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>h265parse<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>out.h265
+</pre></div>
+</div>
+<p>Then wrap the raw stream in MP4, without re-encoding:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ffmpeg<span class="w"> </span>-r<span class="w"> </span><span class="m">30</span><span class="w"> </span>-i<span class="w"> </span>out.h265<span class="w"> </span>-c<span class="w"> </span>copy<span class="w"> </span>-f<span class="w"> </span>mp4<span class="w"> </span>out.mp4
+</pre></div>
+</div>
+<blockquote>
+<div><p><strong>Note:</strong> Wrap raw <code class="docutils literal notranslate"><span class="pre">.h264</span></code> / <code class="docutils literal notranslate"><span class="pre">.h265</span></code> files in MP4 before use. In a raw stream, only the first
+frame has a presentation timestamp. Use ffmpeg for this: <code class="docutils literal notranslate"><span class="pre">qtmux</span></code> fed with a raw stream wrote an
+empty file. Put <code class="docutils literal notranslate"><span class="pre">-r</span> <span class="pre">&lt;fps&gt;</span></code> before <code class="docutils literal notranslate"><span class="pre">-i</span></code>, because VPU-encoded 2160p60 streams signal 59 fps
+internally.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="how-do-you-process-multiple-video-streams-concurrently">
+<h3>How Do You Process Multiple Video Streams Concurrently?<a class="headerlink" href="#how-do-you-process-multiple-video-streams-concurrently" title="Link to this heading">¶</a></h3>
+<p>Use one branch per stream in the same pipeline. Give each branch its own <code class="docutils literal notranslate"><span class="pre">queue</span></code>. All branches
+share the VPU.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gst-launch-1.0<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>filesrc<span class="w"> </span><span class="nv">location</span><span class="o">=</span>video_h264.mp4<span class="w"> </span>!<span class="w"> </span>qtdemux<span class="w"> </span>!<span class="w"> </span>h264parse<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span>eos-after<span class="o">=</span><span class="m">300</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>v4l2h264dec<span class="w"> </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">name</span><span class="o">=</span>sink0<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">true</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>filesrc<span class="w"> </span><span class="nv">location</span><span class="o">=</span>video_h264.mp4<span class="w"> </span>!<span class="w"> </span>qtdemux<span class="w"> </span>!<span class="w"> </span>h264parse<span class="w"> </span>!<span class="w"> </span>identity<span class="w"> </span>eos-after<span class="o">=</span><span class="m">300</span><span class="w"> </span>!<span class="w"> </span>queue<span class="w"> </span>!<span class="w"> </span>v4l2h264dec<span class="w"> </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">name</span><span class="o">=</span>sink1<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">true</span>
+</pre></div>
+</div>
+</section>
+<section id="how-do-you-encode-and-decode-jpeg">
+<h3>How Do You Encode and Decode JPEG?<a class="headerlink" href="#how-do-you-encode-and-decode-jpeg" title="Link to this heading">¶</a></h3>
+<p>Use <code class="docutils literal notranslate"><span class="pre">v4l2jpegenc</span></code> and <code class="docutils literal notranslate"><span class="pre">v4l2jpegdec</span></code>. They run on the separate mxc-jpeg block. The encoder only
+accepts raw caps with <code class="docutils literal notranslate"><span class="pre">colorimetry=1:4:7:1</span></code>.</p>
+<section id="encode-raw-nv12-frames-to-motion-jpeg">
+<h4>Encode Raw NV12 Frames to Motion JPEG<a class="headerlink" href="#encode-raw-nv12-frames-to-motion-jpeg" title="Link to this heading">¶</a></h4>
+<p>The JPEG test stream was made this way.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gst-launch-1.0<span class="w"> </span>-q<span class="w"> </span>filesrc<span class="w"> </span><span class="nv">location</span><span class="o">=</span>frames.nv12<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>rawvideoparse<span class="w"> </span><span class="nv">format</span><span class="o">=</span>nv12<span class="w"> </span><span class="nv">width</span><span class="o">=</span><span class="m">1920</span><span class="w"> </span><span class="nv">height</span><span class="o">=</span><span class="m">1080</span><span class="w"> </span><span class="nv">framerate</span><span class="o">=</span><span class="m">30</span>/1<span class="w"> </span><span class="nv">colorimetry</span><span class="o">=</span><span class="m">1</span>:4:7:1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>v4l2jpegenc<span class="w"> </span>extra-controls<span class="o">=</span>encode,compression_quality<span class="o">=</span><span class="m">75</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>filesink<span class="w"> </span><span class="nv">location</span><span class="o">=</span>video.mjpeg
+</pre></div>
+</div>
+</section>
+<section id="decode-motion-jpeg">
+<h4>Decode Motion JPEG<a class="headerlink" href="#decode-motion-jpeg" title="Link to this heading">¶</a></h4>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gst-launch-1.0<span class="w"> </span>filesrc<span class="w"> </span><span class="nv">location</span><span class="o">=</span>video.mjpeg<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>image/jpeg,framerate<span class="o">=</span><span class="m">30</span>/1<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>jpegparse<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>identity<span class="w"> </span>eos-after<span class="o">=</span><span class="m">300</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>v4l2jpegdec<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>!<span class="w"> </span>fakesink<span class="w"> </span><span class="nv">name</span><span class="o">=</span>sink<span class="w"> </span><span class="nv">sync</span><span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+<hr class="docutils" />
+<section id="measured-vpu-performance">
+<h2>Measured VPU Performance<a class="headerlink" href="#measured-vpu-performance" title="Link to this heading">¶</a></h2>
+<p>This section gives the measured results. It starts with the test setup and the measurement terms.</p>
+<section id="how-was-the-vpu-performance-tested">
+<h3>How Was the VPU Performance Tested?<a class="headerlink" href="#how-was-the-vpu-performance-tested" title="Link to this heading">¶</a></h3>
+<p>All results were measured on MR-NavQ95 with the pipelines above. The content was Big Buck Bunny at
+1080p and 2160p, at 30 and 60 fps. Each case ran for 10 s, and all 201 cases passed.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Board</p></td>
+<td><p>MR-NavQ95 (6 × Arm Cortex-A55, 16 GB RAM)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Software</p></td>
+<td><p>Ubuntu 24.04.5, Linux 6.18.37-2.1.0, GStreamer 1.28.1, VPU firmware 4.0.1</p></td>
+</tr>
+<tr class="row-even"><td><p>Test content</p></td>
+<td><p>Big Buck Bunny, 1080p and 2160p, 30 and 60 fps; 10 s per case, 201 cases, all passed</p></td>
+</tr>
+<tr class="row-odd"><td><p>Decoder input, original clip</p></td>
+<td><p>H.264 High with B-frames (MP4)</p></td>
+</tr>
+<tr class="row-even"><td><p>Decoder input, VPU re-encoded</p></td>
+<td><p>H.264 High and HEVC Main without B-frames (MP4). CBR 8 / 12 / 25 / 40 Mbps for 1080p30 / 1080p60 / 2160p30 / 2160p60</p></td>
+</tr>
+<tr class="row-odd"><td><p>Encoder input</p></td>
+<td><p>Raw NV12 frames from memory</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="measurement-terms">
+<h4>Measurement Terms<a class="headerlink" href="#measurement-terms" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>Maximum throughput:</strong> frames per second with <code class="docutils literal notranslate"><span class="pre">fakesink</span> <span class="pre">sync=false</span></code>, so the pipeline runs as
+fast as it can. It is measured at the sink, from the first to the last output frame. Start-up
+time is excluded.</p></li>
+<li><p><strong>Real-time playback:</strong> the pipeline runs with <code class="docutils literal notranslate"><span class="pre">fakesink</span> <span class="pre">sync=true</span></code>. Frames play at the real
+frame rate of the stream.</p></li>
+<li><p><strong>Late frame:</strong> a real-time frame that reaches the sink more than one frame interval after it was
+due.</p></li>
+<li><p><strong>CPU percentage:</strong> CPU time as a share of one core. 100% is one fully used core of the six. For
+encoders, it includes the application that feeds the frames.</p></li>
+<li><p><strong>Codec latency:</strong> the time from a frame entering the codec element until its output frame
+reaches the sink. Input frames arrive at the real frame rate. This is not end-to-end latency; see
+<a class="reference internal" href="#what-is-the-video-codec-latency">What Is the Video Codec Latency?</a>.</p></li>
+<li><p><strong>VPU time per frame:</strong> 1000 ms divided by the maximum single-stream throughput. For example,
+1000 / 361.5 fps = 2.8 ms. Use it to <a class="reference internal" href="#how-do-you-size-a-vpu-workload">size a VPU workload</a>.</p></li>
+<li><p><strong>Total fps:</strong> the sum of the frame rates of all concurrent streams.</p></li>
+<li><p><strong>Start-up time:</strong> the time to the first output frame. See
+<a class="reference internal" href="#how-much-memory-does-the-vpu-use-and-how-long-does-it-take-to-start">How Much Memory Does the VPU Use and How Long Does It Take to Start?</a>.
+Latency statistics include every frame, including the first.</p></li>
+<li><p><strong>Not measured:</strong> camera capture, display and network transport. Decoders read MP4 files.
+Encoders read raw frames from memory.</p></li>
+</ul>
+</section>
+</section>
+<section id="what-is-the-h-264-and-hevc-decode-performance">
+<h3>What Is the H.264 and HEVC Decode Performance?<a class="headerlink" href="#what-is-the-h-264-and-hevc-decode-performance" title="Link to this heading">¶</a></h3>
+<p>Without B-frames, one decoder reached 361.5 fps (H.264) and 319.7 fps (HEVC) at 1080p30. At
+2160p30, it reached 116.3 fps and 103.0 fps. In real-time playback, one stream had 0 late frames at
+every tested format, from 1080p30 to 2160p60.</p>
+<section id="maximum-single-stream-decode-throughput">
+<h4>Maximum Single-Stream Decode Throughput<a class="headerlink" href="#maximum-single-stream-decode-throughput" title="Link to this heading">¶</a></h4>
+<p>Maximum throughput (fps), DMA-BUF output:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Stream</p></th>
+<th class="head"><p>1080p30</p></th>
+<th class="head"><p>1080p60</p></th>
+<th class="head"><p>2160p30</p></th>
+<th class="head"><p>2160p60</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>H.264, no B-frames (VPU re-encoded)</p></td>
+<td><p>361.5</p></td>
+<td><p>366.1</p></td>
+<td><p>116.3</p></td>
+<td><p>117.9</p></td>
+</tr>
+<tr class="row-odd"><td><p>H.264, with B-frames (original clip)</p></td>
+<td><p>301.1 (1)</p></td>
+<td><p>314.9</p></td>
+<td><p>98.0</p></td>
+<td><p>82.6 (1)</p></td>
+</tr>
+<tr class="row-even"><td><p>HEVC (VPU re-encoded)</p></td>
+<td><p>319.7</p></td>
+<td><p>326.3</p></td>
+<td><p>103.0</p></td>
+<td><p>101.4</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>(1) Repeated runs gave 301-318 fps and 83-97 fps. The VPU hardware rate reported by the driver did
+not change between runs.</p>
+</section>
+<section id="decoder-output-format-and-downscaling">
+<h4>Decoder Output Format and Downscaling<a class="headerlink" href="#decoder-output-format-and-downscaling" title="Link to this heading">¶</a></h4>
+<p>Maximum throughput (fps). H.264 is the original clip with B-frames. HEVC is VPU re-encoded.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Decoder output</p></th>
+<th class="head"><p>H.264 1080p</p></th>
+<th class="head"><p>H.264 2160p</p></th>
+<th class="head"><p>HEVC 1080p</p></th>
+<th class="head"><p>HEVC 2160p</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>System memory, NV12 / I420 / NV21</p></td>
+<td><p>317.5-318.1</p></td>
+<td><p>97.5-98.0</p></td>
+<td><p>322.5-322.8</p></td>
+<td><p>102.8-103.1</p></td>
+</tr>
+<tr class="row-odd"><td><p>Downscaled to 960 × 540 / 480 × 270 (2160p also to 1920 × 1080)</p></td>
+<td><p>317.0</p></td>
+<td><p>97.6-97.9</p></td>
+<td><p>320.8-322.2</p></td>
+<td><p>102.7-103.1</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Key finding:</strong> Neither system-memory output nor downscaling slows the decoder. The test did not
+read the pixels, so CPU processing of the frames is not included.</p>
+</section>
+<section id="real-time-single-stream-playback">
+<h4>Real-Time Single-Stream Playback<a class="headerlink" href="#real-time-single-stream-playback" title="Link to this heading">¶</a></h4>
+<p>One stream played in real time with 0 late frames at 1080p30, 1080p60, 2160p30 and 2160p60. This
+held for both H.264 (with B-frames) and HEVC. CPU load was 2.6-6.1%.</p>
+</section>
+</section>
+<section id="what-is-the-h-264-and-hevc-encode-performance">
+<h3>What Is the H.264 and HEVC Encode Performance?<a class="headerlink" href="#what-is-the-h-264-and-hevc-encode-performance" title="Link to this heading">¶</a></h3>
+<p>With NV12 input and CBR, one encoder reached 299.9 fps (H.264 High) and 293.4 fps (HEVC Main) at
+1080p30. At 2160p30, it reached 85.8 fps and 83.3 fps.</p>
+<section id="maximum-single-stream-encode-throughput">
+<h4>Maximum Single-Stream Encode Throughput<a class="headerlink" href="#maximum-single-stream-encode-throughput" title="Link to this heading">¶</a></h4>
+<p>Maximum throughput, NV12 input, CBR (fps):</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Resolution</p></th>
+<th class="head"><p>Target bitrate</p></th>
+<th class="head"><p>H.264 High</p></th>
+<th class="head"><p>HEVC Main</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>720p30</p></td>
+<td><p>4 Mbps</p></td>
+<td><p>573.6</p></td>
+<td><p>553.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>1080p30</p></td>
+<td><p>8 Mbps</p></td>
+<td><p>299.9</p></td>
+<td><p>293.4</p></td>
+</tr>
+<tr class="row-even"><td><p>1080p60</p></td>
+<td><p>12 Mbps</p></td>
+<td><p>300.2</p></td>
+<td><p>293.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>2160p30</p></td>
+<td><p>25 Mbps</p></td>
+<td><p>85.8</p></td>
+<td><p>83.3</p></td>
+</tr>
+<tr class="row-even"><td><p>2160p60</p></td>
+<td><p>40 Mbps</p></td>
+<td><p>85.5</p></td>
+<td><p>83.2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="delivered-bitrate-with-cbr-and-vbr">
+<h4>Delivered Bitrate with CBR and VBR<a class="headerlink" href="#delivered-bitrate-with-cbr-and-vbr" title="Link to this heading">¶</a></h4>
+<p>Delivered bitrate at 1080p30 (kbps):</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Target</p></th>
+<th class="head"><p>CBR H.264</p></th>
+<th class="head"><p>CBR HEVC</p></th>
+<th class="head"><p>VBR H.264</p></th>
+<th class="head"><p>VBR HEVC</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>2 Mbps</p></td>
+<td><p>1962</p></td>
+<td><p>1989</p></td>
+<td><p>2002</p></td>
+<td><p>2020</p></td>
+</tr>
+<tr class="row-odd"><td><p>4 Mbps</p></td>
+<td><p>3841</p></td>
+<td><p>3803</p></td>
+<td><p>3996</p></td>
+<td><p>3936</p></td>
+</tr>
+<tr class="row-even"><td><p>8 Mbps</p></td>
+<td><p>5938</p></td>
+<td><p>4874</p></td>
+<td><p>6028</p></td>
+<td><p>4857</p></td>
+</tr>
+<tr class="row-odd"><td><p>16 Mbps</p></td>
+<td><p>6382</p></td>
+<td><p>5047</p></td>
+<td><p>6349</p></td>
+<td><p>5021</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>At 2160p30, CBR targets of 10 / 25 / 50 Mbps delivered:</p>
+<ul class="simple">
+<li><p>H.264: 9.5 / 17.0 / 18.0 Mbps</p></li>
+<li><p>HEVC: 9.5 / 13.6 / 13.9 Mbps</p></li>
+</ul>
+<p>With this content, the bitrate stopped rising at about 6 Mbps (H.264) and 5 Mbps (HEVC) at 1080p30.
+At 2160p30, it stopped at about 18 Mbps (H.264) and 14 Mbps (HEVC).</p>
+<blockquote>
+<div><p><strong>Important:</strong> With the test content, the delivered bitrate stopped rising below some higher CBR
+and VBR targets. The cause was not investigated. Validate rate control with representative
+content before choosing production settings.</p>
+</div></blockquote>
+</section>
+<section id="delivered-bitrate-with-fixed-qp">
+<h4>Delivered Bitrate with Fixed QP<a class="headerlink" href="#delivered-bitrate-with-fixed-qp" title="Link to this heading">¶</a></h4>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Fixed QP (1080p30)</p></th>
+<th class="head"><p>22</p></th>
+<th class="head"><p>27</p></th>
+<th class="head"><p>32</p></th>
+<th class="head"><p>37</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>H.264 kbps</p></td>
+<td><p>1756</p></td>
+<td><p>1035</p></td>
+<td><p>643</p></td>
+<td><p>398</p></td>
+</tr>
+<tr class="row-odd"><td><p>HEVC kbps</p></td>
+<td><p>1538</p></td>
+<td><p>885</p></td>
+<td><p>519</p></td>
+<td><p>307</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Key finding:</strong> Rate-control settings barely change the speed: 293-325 fps at 1080p.</p>
+</section>
+<section id="effect-of-gop-size">
+<h4>Effect of GOP Size<a class="headerlink" href="#effect-of-gop-size" title="Link to this heading">¶</a></h4>
+<p>1080p30, 8 Mbps target, H.264 High and HEVC Main:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>GOP size</p></th>
+<th class="head"><p>H.264 kbps</p></th>
+<th class="head"><p>H.264 fps</p></th>
+<th class="head"><p>HEVC kbps</p></th>
+<th class="head"><p>HEVC fps</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1 (every frame is a key frame)</p></td>
+<td><p>8034</p></td>
+<td><p>341</p></td>
+<td><p>8034</p></td>
+<td><p>307</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>7865</p></td>
+<td><p>303</p></td>
+<td><p>7658</p></td>
+<td><p>295</p></td>
+</tr>
+<tr class="row-even"><td><p>30 (reference)</p></td>
+<td><p>5938</p></td>
+<td><p>300</p></td>
+<td><p>4874</p></td>
+<td><p>293</p></td>
+</tr>
+<tr class="row-odd"><td><p>60</p></td>
+<td><p>5177</p></td>
+<td><p>300</p></td>
+<td><p>4026</p></td>
+<td><p>295</p></td>
+</tr>
+<tr class="row-even"><td><p>300</p></td>
+<td><p>4719</p></td>
+<td><p>310</p></td>
+<td><p>3559</p></td>
+<td><p>301</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Key finding:</strong> A longer GOP gave a lower bitrate. It fell from 8034 kbps at GOP 1 to 4719 kbps
+(H.264) and 3559 kbps (HEVC) at GOP 300.</p>
+</section>
+<section id="effect-of-h-264-profile-and-entropy-coding">
+<h4>Effect of H.264 Profile and Entropy Coding<a class="headerlink" href="#effect-of-h-264-profile-and-entropy-coding" title="Link to this heading">¶</a></h4>
+<p>1080p30, 8 Mbps target, GOP 30. These settings exist for H.264 only.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>H.264 kbps</p></th>
+<th class="head"><p>H.264 fps</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Reference: High profile</p></td>
+<td><p>5938</p></td>
+<td><p>300</p></td>
+</tr>
+<tr class="row-odd"><td><p>Constrained Baseline profile</p></td>
+<td><p>6368</p></td>
+<td><p>297</p></td>
+</tr>
+<tr class="row-even"><td><p>Main profile</p></td>
+<td><p>6045</p></td>
+<td><p>298</p></td>
+</tr>
+<tr class="row-odd"><td><p>High profile, CAVLC</p></td>
+<td><p>6421</p></td>
+<td><p>293</p></td>
+</tr>
+<tr class="row-even"><td><p>High profile, 8 × 8 transform off</p></td>
+<td><p>6045</p></td>
+<td><p>298</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Key finding:</strong> All profile and entropy-coding settings ran at 293-300 fps.</p>
+</section>
+<section id="effect-of-slices-intra-refresh-rate-control-and-deblocking">
+<h4>Effect of Slices, Intra Refresh, Rate Control and Deblocking<a class="headerlink" href="#effect-of-slices-intra-refresh-rate-control-and-deblocking" title="Link to this heading">¶</a></h4>
+<p>1080p30, 8 Mbps target:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setting</p></th>
+<th class="head"><p>H.264 kbps</p></th>
+<th class="head"><p>H.264 fps</p></th>
+<th class="head"><p>HEVC kbps</p></th>
+<th class="head"><p>HEVC fps</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Reference: GOP 30, H.264 High / HEVC Main</p></td>
+<td><p>5938</p></td>
+<td><p>300</p></td>
+<td><p>4874</p></td>
+<td><p>293</p></td>
+</tr>
+<tr class="row-odd"><td><p>510 macroblocks per slice</p></td>
+<td><p>6096</p></td>
+<td><p>286</p></td>
+<td><p>4874 (2)</p></td>
+<td><p>294</p></td>
+</tr>
+<tr class="row-even"><td><p>Intra refresh over 30 frames</p></td>
+<td><p>6425</p></td>
+<td><p>308</p></td>
+<td><p>5687</p></td>
+<td><p>302</p></td>
+</tr>
+<tr class="row-odd"><td><p>Macroblock-level rate control off</p></td>
+<td><p>5938</p></td>
+<td><p>299</p></td>
+<td><p>4868</p></td>
+<td><p>294</p></td>
+</tr>
+<tr class="row-even"><td><p>Deblocking filter off</p></td>
+<td><p>5940</p></td>
+<td><p>299</p></td>
+<td><p>4989</p></td>
+<td><p>294</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>(2) Same as the reference. The setting had no measurable effect on HEVC.</p>
+<p><strong>Key finding:</strong> These settings ran at 286-308 fps (H.264) and 294-302 fps (HEVC). The reference ran
+at 300 and 293 fps.</p>
+</section>
+<section id="effect-of-input-pixel-format">
+<h4>Effect of Input Pixel Format<a class="headerlink" href="#effect-of-input-pixel-format" title="Link to this heading">¶</a></h4>
+<p>Input pixel format, 1080p30 (fps):</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input format</p></th>
+<th class="head"><p>H.264</p></th>
+<th class="head"><p>HEVC</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>NV12</p></td>
+<td><p>299.8</p></td>
+<td><p>292.8</p></td>
+</tr>
+<tr class="row-odd"><td><p>I420, NV21, Y42B, NV16, YUY2, NV24</p></td>
+<td><p>249.9-255.8</p></td>
+<td><p>247.9-252.4</p></td>
+</tr>
+<tr class="row-even"><td><p>BGRx, RGBA</p></td>
+<td><p>241.7-242.7</p></td>
+<td><p>239.5-239.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>P010_10LE (10-bit)</p></td>
+<td><p>251.8</p></td>
+<td><p>249.9</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Key finding:</strong> NV12 gave the highest encoder throughput at 1080p30. Use it when the source can
+produce it.</p>
+</section>
+<section id="effect-of-rotation-and-flipping">
+<h4>Effect of Rotation and Flipping<a class="headerlink" href="#effect-of-rotation-and-flipping" title="Link to this heading">¶</a></h4>
+<p>Rotating (90/180/270) or flipping the input reduced throughput by no more than 2%. H.264 ran at
+294-299 fps and HEVC at 293-294 fps.</p>
+</section>
+</section>
+<section id="what-is-the-jpeg-encode-and-decode-performance">
+<h3>What Is the JPEG Encode and Decode Performance?<a class="headerlink" href="#what-is-the-jpeg-encode-and-decode-performance" title="Link to this heading">¶</a></h3>
+<p>The JPEG encoder ran at about 162 Mpix/s and the decoder at about 330 Mpix/s, at every resolution.
+At 1080p, that is 78.3 fps and 158.8 fps.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>JPEG operation</p></th>
+<th class="head"><p>720p</p></th>
+<th class="head"><p>1080p</p></th>
+<th class="head"><p>2160p</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Encode, quality 75, NV12 input</p></td>
+<td><p>176.5 fps</p></td>
+<td><p>78.3 fps</p></td>
+<td><p>19.8 fps</p></td>
+</tr>
+<tr class="row-odd"><td><p>Decode, quality 75 stream</p></td>
+<td><p>Not tested</p></td>
+<td><p>158.8 fps</p></td>
+<td><p>40.1 fps</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p>The quality setting (50-100) does not change encode speed.</p></li>
+<li><p>Average 1080p image size: about 75 / 101 / 174 / 493 kB at quality 50 / 75 / 90 / 100.</p></li>
+<li><p>Decoding to system memory (NV12) is as fast as DMA-BUF output.</p></li>
+<li><p>With YUY2 input, the encoder ran at 91.3 fps at 1080p.</p></li>
+</ul>
+</section>
+<section id="how-many-video-streams-can-the-vpu-process-concurrently">
+<h3>How Many Video Streams Can the VPU Process Concurrently?<a class="headerlink" href="#how-many-video-streams-can-the-vpu-process-concurrently" title="Link to this heading">¶</a></h3>
+<p>On MR-NavQ95, eight concurrent 1080p30 H.264 or HEVC streams decoded with no late frames. Three
+concurrent 2160p30 H.264 streams, or one 2160p60 HEVC stream, also decoded in real time.</p>
+<p>All instances share the VPU. The total throughput stays the same, whatever the number of streams
+(tested up to 16).</p>
+<section id="maximum-multi-stream-decoder-throughput">
+<h4>Maximum Multi-Stream Decoder Throughput<a class="headerlink" href="#maximum-multi-stream-decoder-throughput" title="Link to this heading">¶</a></h4>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Stream</p></th>
+<th class="head"><p>Streams</p></th>
+<th class="head"><p>fps per stream</p></th>
+<th class="head"><p>Total fps</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>H.264 no B-frames, 1080p</p></td>
+<td><p>1 / 2 / 4 / 8 / 16</p></td>
+<td><p>361.7 / 179.1 / 89.7 / 44.7 / 22.3</p></td>
+<td><p>356.7-361.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>HEVC, 1080p</p></td>
+<td><p>4 / 8 / 16</p></td>
+<td><p>80.0 / 40.1 / 20.0</p></td>
+<td><p>319.7-320.6</p></td>
+</tr>
+<tr class="row-even"><td><p>H.264 no B-frames, 2160p</p></td>
+<td><p>1 / 2 / 3</p></td>
+<td><p>116.2 / 58.0 / 38.6</p></td>
+<td><p>115.8-116.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>HEVC, 2160p</p></td>
+<td><p>1 / 2</p></td>
+<td><p>103.9 / 51.8</p></td>
+<td><p>103.7-103.9</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="real-time-multi-stream-decode-results">
+<h4>Real-Time Multi-Stream Decode Results<a class="headerlink" href="#real-time-multi-stream-decode-results" title="Link to this heading">¶</a></h4>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Stream</p></th>
+<th class="head"><p>0 late frames with</p></th>
+<th class="head"><p>Fails with</p></th>
+<th class="head"><p>CPU %</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>H.264 1080p30</p></td>
+<td><p>1, 2, 4, 8 streams</p></td>
+<td><p>16 streams (22 fps each)</p></td>
+<td><p>22% with 8 streams</p></td>
+</tr>
+<tr class="row-odd"><td><p>HEVC 1080p30</p></td>
+<td><p>4, 8 streams</p></td>
+<td><p>16 streams (20 fps each)</p></td>
+<td><p>22% with 8 streams</p></td>
+</tr>
+<tr class="row-even"><td><p>H.264 2160p30</p></td>
+<td><p>1, 2, 3 streams</p></td>
+<td><p>Not tested (more than 3 streams)</p></td>
+<td><p>12% with 3 streams</p></td>
+</tr>
+<tr class="row-odd"><td><p>HEVC 2160p60</p></td>
+<td><p>1 stream</p></td>
+<td><p>2 streams (52 fps each)</p></td>
+<td><p>7% with 1 stream</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Key finding:</strong> Eight 1080p30 H.264 or HEVC streams played in real time with no late frames. With
+16 streams, the shared VPU capacity was exceeded.</p>
+</section>
+<section id="maximum-multi-stream-encoder-throughput">
+<h4>Maximum Multi-Stream Encoder Throughput<a class="headerlink" href="#maximum-multi-stream-encoder-throughput" title="Link to this heading">¶</a></h4>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Stream</p></th>
+<th class="head"><p>Streams</p></th>
+<th class="head"><p>fps per stream</p></th>
+<th class="head"><p>Total fps</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>H.264 1080p30, CBR 8 Mbps</p></td>
+<td><p>1 / 2 / 4 / 8</p></td>
+<td><p>297.6 / 157.1 / 78.1 / 39.2</p></td>
+<td><p>297.6-314.2</p></td>
+</tr>
+<tr class="row-odd"><td><p>HEVC 1080p30, CBR 8 Mbps</p></td>
+<td><p>4 / 8</p></td>
+<td><p>76.5 / 38.2</p></td>
+<td><p>305.2-306.1</p></td>
+</tr>
+<tr class="row-even"><td><p>HEVC 2160p30, CBR 25 Mbps</p></td>
+<td><p>1 / 2</p></td>
+<td><p>83.2 / 42.4</p></td>
+<td><p>83.2-84.8</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="combined-decode-and-encode-performance">
+<h4>Combined Decode and Encode Performance<a class="headerlink" href="#combined-decode-and-encode-performance" title="Link to this heading">¶</a></h4>
+<p>A 2160p30 H.264 decode and a separate 2160p30 HEVC encode ran together at 49 fps each. Both were
+faster than real time.</p>
+</section>
+</section>
+<section id="what-is-the-transcoding-performance">
+<h3>What Is the Transcoding Performance?<a class="headerlink" href="#what-is-the-transcoding-performance" title="Link to this heading">¶</a></h3>
+<p>One H.264-to-HEVC transcode ran at 157.7 fps at 1080p30 and 45.7 fps at 2160p30. Only the 2160p60
+H.264-to-H.264 transcode (46.2 fps) did not reach real time.</p>
+<p>One transcode, maximum throughput. The decoder passes its output to the encoder as DMA-BUF.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Transcode</p></th>
+<th class="head"><p>fps</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>H.264 to HEVC, 1080p30, 8 Mbps</p></td>
+<td><p>157.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>H.264 to HEVC, 1080p60, 12 Mbps</p></td>
+<td><p>156.6</p></td>
+</tr>
+<tr class="row-even"><td><p>H.264 to HEVC, 2160p30, 25 Mbps</p></td>
+<td><p>45.7</p></td>
+</tr>
+<tr class="row-odd"><td><p>HEVC to H.264, 2160p30, 25 Mbps</p></td>
+<td><p>47.5</p></td>
+</tr>
+<tr class="row-even"><td><p>H.264 to H.264, 2160p60, 40 Mbps</p></td>
+<td><p>46.2 (not real time)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="how-much-memory-does-the-vpu-use-and-how-long-does-it-take-to-start">
+<h3>How Much Memory Does the VPU Use and How Long Does It Take to Start?<a class="headerlink" href="#how-much-memory-does-the-vpu-use-and-how-long-does-it-take-to-start" title="Link to this heading">¶</a></h3>
+<p>Each VPU instance used about 40 MB at 1080p and 103-146 MB at 2160p. The first frame came out after
+about 40 ms for a 1080p decoder and 60 ms for a 1080p encoder.</p>
+<ul class="simple">
+<li><p>VPU memory per instance:</p>
+<ul>
+<li><p>1080p: about 40 MB (54 MB for an H.264 stream with B-frames)</p></li>
+<li><p>2160p: 103-146 MB (199 MB with B-frames)</p></li>
+<li><p>720p encoder: 17-18 MB</p></li>
+</ul>
+</li>
+<li><p>Time to the first output frame:</p>
+<ul>
+<li><p>1080p decoder: about 40 ms</p></li>
+<li><p>2160p decoder: 60-65 ms (110-150 ms for a stream with B-frames)</p></li>
+<li><p>1080p encoder: about 60 ms</p></li>
+<li><p>2160p encoder: about 90 ms</p></li>
+</ul>
+</li>
+</ul>
+</section>
+</section>
+<hr class="docutils" />
+<section id="how-do-you-size-a-vpu-workload">
+<h2>How Do You Size a VPU Workload?<a class="headerlink" href="#how-do-you-size-a-vpu-workload" title="Link to this heading">¶</a></h2>
+<p>Decoders and encoders share the VPU’s time. To check whether a set of streams fits:</p>
+<ol class="arabic simple">
+<li><p>Multiply each stream’s frame rate by its VPU time per frame.</p></li>
+<li><p>Add the results.</p></li>
+<li><p>Keep the total below 1000 ms per second, with some margin.</p></li>
+</ol>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>VPU time per frame</p></th>
+<th class="head"><p>720p</p></th>
+<th class="head"><p>1080p</p></th>
+<th class="head"><p>2160p</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>H.264 decoder, stream without B-frames</p></td>
+<td><p>Not tested</p></td>
+<td><p>2.8 ms</p></td>
+<td><p>8.6 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>H.264 decoder, stream with B-frames</p></td>
+<td><p>Not tested</p></td>
+<td><p>3.1-3.3 ms</p></td>
+<td><p>10.2 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>HEVC decoder</p></td>
+<td><p>Not tested</p></td>
+<td><p>3.1 ms</p></td>
+<td><p>9.7 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>H.264 encoder</p></td>
+<td><p>1.7 ms</p></td>
+<td><p>3.3 ms</p></td>
+<td><p>11.7 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>HEVC encoder</p></td>
+<td><p>1.8 ms</p></td>
+<td><p>3.4 ms</p></td>
+<td><p>12.0 ms</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="worked-example">
+<h3>Worked Example<a class="headerlink" href="#worked-example" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>List the streams: 4 cameras encoded as H.264 1080p30, plus one HEVC 2160p30 decode.</p></li>
+<li><p>Add up the VPU time:</p>
+<ul class="simple">
+<li><p>Encoders: 4 × 30 × 3.3 = 396 ms</p></li>
+<li><p>Decoder: 30 × 9.7 = 291 ms</p></li>
+<li><p>Total: 687 ms per second</p></li>
+</ul>
+</li>
+<li><p>Compare with the capacity: 687 ms is below 1000 ms, so the workload fits.</p></li>
+</ol>
+<p>The rule matches every real-time result above. For example, 8 × H.264 1080p30 decode is 672 ms and
+passes. 16 streams is 1344 ms and fails. Decode time depends on the stream, so measure with your
+content when close to the limit.</p>
+</section>
+</section>
+<hr class="docutils" />
+<section id="what-is-the-video-codec-latency">
+<h2>What Is the Video Codec Latency?<a class="headerlink" href="#what-is-the-video-codec-latency" title="Link to this heading">¶</a></h2>
+<p>Without B-frames, average decode latency at 1080p30 was 3.16 ms (H.264) and 3.54 ms (HEVC). With
+B-frames, H.264 decode latency rose to 69.37 ms, because the decoder reorders frames. Encoder
+latency was about 6 ms at 1080p and 20 ms at 2160p30.</p>
+<p>Latency is measured for every frame, inside the pipeline. It runs from the moment a frame enters
+the codec element until its output frame reaches the sink. Input frames arrive at the real frame
+rate. This is codec latency, not end-to-end latency. Camera capture, display and network are not
+included.</p>
+<p>Average, 95th percentile (p95) and maximum latency per frame:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case</p></th>
+<th class="head"><p>1080p30 avg / p95 / max (ms)</p></th>
+<th class="head"><p>2160p30 avg / p95 / max (ms)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>H.264 encoder (CBR 8 / 25 Mbps)</p></td>
+<td><p>5.96 / 6.78 / 45.2</p></td>
+<td><p>19.82 / 33.45 / 120.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>HEVC encoder (CBR 8 / 25 Mbps)</p></td>
+<td><p>5.80 / 6.31 / 44.7</p></td>
+<td><p>19.52 / 35.54 / 123.0</p></td>
+</tr>
+<tr class="row-even"><td><p>H.264 decoder, no B-frames</p></td>
+<td><p>3.16 / 3.29 / 30.7</p></td>
+<td><p>9.20 / 9.41 / 52.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>HEVC decoder</p></td>
+<td><p>3.54 / 3.69 / 26.7</p></td>
+<td><p>10.28 / 10.42 / 51.1</p></td>
+</tr>
+<tr class="row-even"><td><p>H.264 decoder, with B-frames</p></td>
+<td><p>69.37 / 203.76 / 270.4</p></td>
+<td><p>76.63 / 211.29 / 344.2</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Key finding:</strong> B-frame reordering raised the average 1080p30 H.264 decode latency from 3.16 ms to
+69.37 ms.</p>
+<ul class="simple">
+<li><p><strong>Encoders:</strong> about 6 ms at 1080p (5.8-5.9 ms at 1080p60) and about 20 ms at 2160p30. This holds
+for both H.264 and HEVC.</p></li>
+<li><p><strong>Decoders, streams without B-frames:</strong> 3-4 ms at 1080p and 9-10 ms at 2160p. The latency is very
+stable: p95 is within 0.25 ms of the average. It is only 0.4-0.6 ms above the VPU time per frame.</p></li>
+<li><p><strong>Decoder, stream with B-frames:</strong> 69 ms average. The decoder holds frames back to put them in
+display order. For low latency, use streams without B-frames, such as streams from this VPU
+encoder.</p></li>
+<li><p><strong>Reordering control:</strong> <code class="docutils literal notranslate"><span class="pre">display_delay_enable=1,display_delay=0</span></code> made no measurable difference on
+streams without B-frames. These streams already come out frame by frame. Results: 3.16 vs
+3.16 ms, 3.54 vs 3.49 ms, 9.20 vs 9.20 ms, 10.28 vs 10.25 ms.</p></li>
+<li><p><strong>Inferred:</strong> The first frame likely caused the maximum latency, because it includes setup and
+stream headers. This was not measured per frame.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="how-do-you-troubleshoot-vpu-and-gstreamer-issues">
+<h2>How Do You Troubleshoot VPU and GStreamer Issues?<a class="headerlink" href="#how-do-you-troubleshoot-vpu-and-gstreamer-issues" title="Link to this heading">¶</a></h2>
+<p>Each issue below lists the likely cause and the action to take.</p>
+<section id="why-is-the-decode-latency-tens-of-milliseconds">
+<h3>Why Is the Decode Latency Tens of Milliseconds?<a class="headerlink" href="#why-is-the-decode-latency-tens-of-milliseconds" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Likely cause:</strong> The stream uses B-frames.</p></li>
+<li><p><strong>Action:</strong> Check the frame types with ffprobe. Any <code class="docutils literal notranslate"><span class="pre">B</span></code> in the output means the stream uses
+B-frames. <code class="docutils literal notranslate"><span class="pre">display_delay=0</span></code> does not help.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ffprobe<span class="w"> </span>-v<span class="w"> </span>error<span class="w"> </span>-select_streams<span class="w"> </span>v:0<span class="w"> </span>-show_entries<span class="w"> </span><span class="nv">frame</span><span class="o">=</span>pict_type<span class="w"> </span>-of<span class="w"> </span><span class="nv">csv</span><span class="o">=</span><span class="nv">p</span><span class="o">=</span><span class="m">0</span><span class="w"> </span>input.mp4<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort<span class="w"> </span><span class="p">|</span><span class="w"> </span>uniq<span class="w"> </span>-c
+</pre></div>
+</div>
+</section>
+<section id="why-does-v4l2jpegenc-not-negotiate">
+<h3>Why Does v4l2jpegenc Not Negotiate?<a class="headerlink" href="#why-does-v4l2jpegenc-not-negotiate" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Likely cause:</strong> Missing colorimetry in the raw caps.</p></li>
+<li><p><strong>Action:</strong> Add <code class="docutils literal notranslate"><span class="pre">colorimetry=1:4:7:1</span></code> before the encoder.</p></li>
+</ul>
+</section>
+<section id="why-are-timestamps-or-latency-wrong-with-h264-or-h265-files">
+<h3>Why Are Timestamps or Latency Wrong with .h264 or .h265 Files?<a class="headerlink" href="#why-are-timestamps-or-latency-wrong-with-h264-or-h265-files" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Likely cause:</strong> Raw stream: only the first frame has a timestamp.</p></li>
+<li><p><strong>Action:</strong> Wrap it in MP4:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ffmpeg<span class="w"> </span>-r<span class="w"> </span>&lt;fps&gt;<span class="w"> </span>-i<span class="w"> </span><span class="k">in</span>.h264<span class="w"> </span>-c<span class="w"> </span>copy<span class="w"> </span>-f<span class="w"> </span>mp4<span class="w"> </span>out.mp4
+</pre></div>
+</div>
+</section>
+<section id="why-are-frames-late-with-multiple-concurrent-streams">
+<h3>Why Are Frames Late with Multiple Concurrent Streams?<a class="headerlink" href="#why-are-frames-late-with-multiple-concurrent-streams" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Likely cause:</strong> Shared VPU budget exceeded.</p></li>
+<li><p><strong>Action:</strong> See <a class="reference internal" href="#how-do-you-size-a-vpu-workload">How Do You Size a VPU Workload?</a>. Reduce the
+resolution, frame rate or stream count.</p></li>
+</ul>
+</section>
+<section id="why-is-the-delivered-bitrate-lower-than-the-cbr-or-vbr-target">
+<h3>Why Is the Delivered Bitrate Lower Than the CBR or VBR Target?<a class="headerlink" href="#why-is-the-delivered-bitrate-lower-than-the-cbr-or-vbr-target" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Likely cause:</strong> Seen with easy-to-compress content.</p></li>
+<li><p><strong>Action:</strong> Check with your target content. Use fixed QP for constant quality.</p></li>
+</ul>
+</section>
+<section id="why-is-performance-lower-than-in-this-note">
+<h3>Why Is Performance Lower Than in This Note?<a class="headerlink" href="#why-is-performance-lower-than-in-this-note" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Likely cause:</strong> Another process is using the VPU.</p></li>
+<li><p><strong>Action:</strong> List the open VPU instances, with their fps and VPU time per frame:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'cat /sys/kernel/debug/wave6/instance.*'</span>
+</pre></div>
+</div>
+</section>
+</section>
+<hr class="docutils" />
+<section id="what-are-the-known-vpu-limitations">
+<h2>What Are the Known VPU Limitations?<a class="headerlink" href="#what-are-the-known-vpu-limitations" title="Link to this heading">¶</a></h2>
+<p>The VPU hardware cannot encode B-frames or decode 10-bit video. The other limits below were seen
+with the test content and software.</p>
+<ul class="simple">
+<li><p>No B-frame encoding and no 10-bit decoding (hardware limits).</p></li>
+<li><p>The encoder accepts 10-bit input, but the output is 8-bit.</p></li>
+<li><p>With the test content, CBR / VBR bitrate stopped rising below high targets. See
+<a class="reference internal" href="#delivered-bitrate-with-cbr-and-vbr">Delivered Bitrate with CBR and VBR</a>.</p></li>
+<li><p>VPU-encoded 2160p60 streams signal 59 fps inside the stream. 1080p60 streams signal 60 fps. Set
+the frame rate explicitly when muxing.</p></li>
+<li><p>With <code class="docutils literal notranslate"><span class="pre">rotate=90</span></code> / <code class="docutils literal notranslate"><span class="pre">270</span></code>, the caps after the encoder still showed 1920 × 1080. Check the
+resolution of the encoded output.</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="terminology">
+<h2>Terminology<a class="headerlink" href="#terminology" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Video processing unit (VPU):</strong> Hardware block for video encoding and decoding</p></li>
+<li><p><strong>B-frame:</strong> Bidirectionally predicted frame. It can add frame-reordering latency</p></li>
+<li><p><strong>Direct Memory Access Buffer (DMA-BUF):</strong> Linux buffer-sharing mechanism. It passes frames
+between compatible elements</p></li>
+<li><p><strong>Group of pictures (GOP):</strong> Pattern of intra-coded and predicted frames. In this note, the GOP
+size is the key frame interval (<code class="docutils literal notranslate"><span class="pre">video_gop_size</span></code>)</p></li>
+<li><p><strong>Quantization parameter (QP):</strong> Value that sets the trade-off between compression and quality</p></li>
+</ul>
+<p>Measurement terms, such as maximum throughput and late frame, are defined in
+<a class="reference internal" href="#measurement-terms">Measurement Terms</a>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+<div class="related-pages">
+  <a class="next-page" href="../ethernet/index.html">
+    <div class="page-info">
+      <div class="context"><span>Next</span></div>
+      <div class="title">MR-NavQ95 Ethernet Guide</div>
+    </div>
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+  </a>
+  <a class="prev-page" href="../display/index.html">
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+    <div class="page-info">
+      <div class="context"><span>Previous</span></div>
+      
+      <div class="title">MIPI-DSI Display Application Note</div>
+      
+    </div>
+  </a>
+</div>
+<div class="bottom-of-page">
+  <div class="left-details">
+    <div class="copyright">Copyright 2026 NXP</div>
+    Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+    
+    <a href="https://github.com/pradyunsg/furo">Furo</a>
+    
+  </div>
+  <div class="right-details">
+  </div>
+</div>
+
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">MR-NavQ95 VPU Performance with GStreamer</a><ul>
+<li><a class="reference internal" href="#overview">Overview</a></li>
+<li><a class="reference internal" href="#what-performance-does-the-vpu-deliver">What Performance Does the VPU Deliver?</a></li>
+<li><a class="reference internal" href="#which-codecs-and-formats-does-the-vpu-support">Which Codecs and Formats Does the VPU Support?</a></li>
+<li><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li><a class="reference internal" href="#how-do-you-use-the-vpu-with-gstreamer">How Do You Use the VPU with GStreamer?</a><ul>
+<li><a class="reference internal" href="#which-gstreamer-elements-are-used-for-measurement">Which GStreamer Elements Are Used for Measurement?</a></li>
+<li><a class="reference internal" href="#how-do-you-decode-h-264-and-hevc-with-gstreamer">How Do You Decode H.264 and HEVC with GStreamer?</a><ul>
+<li><a class="reference internal" href="#h-264-decoding-at-maximum-throughput">H.264 Decoding at Maximum Throughput</a></li>
+<li><a class="reference internal" href="#hevc-decoding-at-maximum-throughput">HEVC Decoding at Maximum Throughput</a></li>
+<li><a class="reference internal" href="#decoding-to-system-memory">Decoding to System Memory</a></li>
+<li><a class="reference internal" href="#downscaling-in-the-vpu-while-decoding">Downscaling in the VPU While Decoding</a></li>
+<li><a class="reference internal" href="#decoding-with-frame-reordering-disabled">Decoding with Frame Reordering Disabled</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-do-you-encode-h-264-and-hevc-with-gstreamer">How Do You Encode H.264 and HEVC with GStreamer?</a><ul>
+<li><a class="reference internal" href="#h-264-encoder-pipeline-fragment">H.264 Encoder Pipeline Fragment</a></li>
+<li><a class="reference internal" href="#hevc-encoder-pipeline-fragment">HEVC Encoder Pipeline Fragment</a></li>
+<li><a class="reference internal" href="#encoder-settings">Encoder Settings</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-do-you-transcode-and-re-encode-video-with-gstreamer">How Do You Transcode and Re-Encode Video with GStreamer?</a><ul>
+<li><a class="reference internal" href="#transcode-h-264-to-hevc">Transcode H.264 to HEVC</a></li>
+<li><a class="reference internal" href="#re-encode-to-a-file-and-wrap-it-in-mp4">Re-Encode to a File and Wrap It in MP4</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-do-you-process-multiple-video-streams-concurrently">How Do You Process Multiple Video Streams Concurrently?</a></li>
+<li><a class="reference internal" href="#how-do-you-encode-and-decode-jpeg">How Do You Encode and Decode JPEG?</a><ul>
+<li><a class="reference internal" href="#encode-raw-nv12-frames-to-motion-jpeg">Encode Raw NV12 Frames to Motion JPEG</a></li>
+<li><a class="reference internal" href="#decode-motion-jpeg">Decode Motion JPEG</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#measured-vpu-performance">Measured VPU Performance</a><ul>
+<li><a class="reference internal" href="#how-was-the-vpu-performance-tested">How Was the VPU Performance Tested?</a><ul>
+<li><a class="reference internal" href="#measurement-terms">Measurement Terms</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-is-the-h-264-and-hevc-decode-performance">What Is the H.264 and HEVC Decode Performance?</a><ul>
+<li><a class="reference internal" href="#maximum-single-stream-decode-throughput">Maximum Single-Stream Decode Throughput</a></li>
+<li><a class="reference internal" href="#decoder-output-format-and-downscaling">Decoder Output Format and Downscaling</a></li>
+<li><a class="reference internal" href="#real-time-single-stream-playback">Real-Time Single-Stream Playback</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-is-the-h-264-and-hevc-encode-performance">What Is the H.264 and HEVC Encode Performance?</a><ul>
+<li><a class="reference internal" href="#maximum-single-stream-encode-throughput">Maximum Single-Stream Encode Throughput</a></li>
+<li><a class="reference internal" href="#delivered-bitrate-with-cbr-and-vbr">Delivered Bitrate with CBR and VBR</a></li>
+<li><a class="reference internal" href="#delivered-bitrate-with-fixed-qp">Delivered Bitrate with Fixed QP</a></li>
+<li><a class="reference internal" href="#effect-of-gop-size">Effect of GOP Size</a></li>
+<li><a class="reference internal" href="#effect-of-h-264-profile-and-entropy-coding">Effect of H.264 Profile and Entropy Coding</a></li>
+<li><a class="reference internal" href="#effect-of-slices-intra-refresh-rate-control-and-deblocking">Effect of Slices, Intra Refresh, Rate Control and Deblocking</a></li>
+<li><a class="reference internal" href="#effect-of-input-pixel-format">Effect of Input Pixel Format</a></li>
+<li><a class="reference internal" href="#effect-of-rotation-and-flipping">Effect of Rotation and Flipping</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-is-the-jpeg-encode-and-decode-performance">What Is the JPEG Encode and Decode Performance?</a></li>
+<li><a class="reference internal" href="#how-many-video-streams-can-the-vpu-process-concurrently">How Many Video Streams Can the VPU Process Concurrently?</a><ul>
+<li><a class="reference internal" href="#maximum-multi-stream-decoder-throughput">Maximum Multi-Stream Decoder Throughput</a></li>
+<li><a class="reference internal" href="#real-time-multi-stream-decode-results">Real-Time Multi-Stream Decode Results</a></li>
+<li><a class="reference internal" href="#maximum-multi-stream-encoder-throughput">Maximum Multi-Stream Encoder Throughput</a></li>
+<li><a class="reference internal" href="#combined-decode-and-encode-performance">Combined Decode and Encode Performance</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-is-the-transcoding-performance">What Is the Transcoding Performance?</a></li>
+<li><a class="reference internal" href="#how-much-memory-does-the-vpu-use-and-how-long-does-it-take-to-start">How Much Memory Does the VPU Use and How Long Does It Take to Start?</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#how-do-you-size-a-vpu-workload">How Do You Size a VPU Workload?</a><ul>
+<li><a class="reference internal" href="#worked-example">Worked Example</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-is-the-video-codec-latency">What Is the Video Codec Latency?</a></li>
+<li><a class="reference internal" href="#how-do-you-troubleshoot-vpu-and-gstreamer-issues">How Do You Troubleshoot VPU and GStreamer Issues?</a><ul>
+<li><a class="reference internal" href="#why-is-the-decode-latency-tens-of-milliseconds">Why Is the Decode Latency Tens of Milliseconds?</a></li>
+<li><a class="reference internal" href="#why-does-v4l2jpegenc-not-negotiate">Why Does v4l2jpegenc Not Negotiate?</a></li>
+<li><a class="reference internal" href="#why-are-timestamps-or-latency-wrong-with-h264-or-h265-files">Why Are Timestamps or Latency Wrong with .h264 or .h265 Files?</a></li>
+<li><a class="reference internal" href="#why-are-frames-late-with-multiple-concurrent-streams">Why Are Frames Late with Multiple Concurrent Streams?</a></li>
+<li><a class="reference internal" href="#why-is-the-delivered-bitrate-lower-than-the-cbr-or-vbr-target">Why Is the Delivered Bitrate Lower Than the CBR or VBR Target?</a></li>
+<li><a class="reference internal" href="#why-is-performance-lower-than-in-this-note">Why Is Performance Lower Than in This Note?</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-are-the-known-vpu-limitations">What Are the Known VPU Limitations?</a></li>
+<li><a class="reference internal" href="#terminology">Terminology</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../../_static/pinout-hover.js?v=f98146ba"></script>
+    <script src="../../../../_static/wide-toggle.js?v=4ea41619"></script>
+    </body>
+</html>

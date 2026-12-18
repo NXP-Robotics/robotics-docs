@@ -1,0 +1,7 @@
+Betaflight
+==========
+
+Betaflight is an open-source flight controller firmware for multirotor
+vehicles. The Betaflight documentation for each platform:
+
+- :doc:`MR-NavQ95 </platforms/mr-navq95/flight-stack/betaflight/betaflight-documentation>`

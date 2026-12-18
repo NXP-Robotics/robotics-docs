@@ -1,0 +1,5 @@
+# Robots policy for the NXP Robotics SDK documentation.
+User-agent: *
+Allow: /
+
+Sitemap: https://nxp-robotics.github.io/robotics-docs/sitemap.xml

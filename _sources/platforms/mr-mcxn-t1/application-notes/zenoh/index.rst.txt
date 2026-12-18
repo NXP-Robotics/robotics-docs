@@ -1,0 +1,14 @@
+Zenoh Communication using ZROS
+==============================
+
+The MR-MCXN-T1 node applications publish their sensor samples as CDR-encoded
+``px4_msgs`` over zenoh, either to a zenoh router (ROS 2) or directly to PX4.
+The application note describes the common node configuration and the
+connection scenarios. The application pages describe how to build, flash, and
+check each node application.
+
+.. toctree::
+   :maxdepth: 2
+
+   Overview <overview/index>
+   Applications <applications/index>

@@ -1,0 +1,1072 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="LimeSDR-Micro SDR Application Note" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://nxp-robotics.github.io/robotics-docs/platforms/mr-navq95/application-notes/limesdr-micro/index.html" />
+<meta property="og:site_name" content="NXP Robotics SDK Documentation" />
+<meta property="og:description" content="Introduction: This application note describes the LimeSDR-Micro software-defined radio(SDR) module on the MR-NavQ95 vehicle computer (based on the NXP i.MX 95 applications processor), and shows how..." />
+<meta property="og:image" content="https://nxp-robotics.github.io/robotics-docs/_static/images/NXP_Logo_RGB_Colour.png" />
+<meta property="og:image:alt" content="NXP" />
+<meta name="description" content="Introduction: This application note describes the LimeSDR-Micro software-defined radio(SDR) module on the MR-NavQ95 vehicle computer (based on the NXP i.MX 95 applications processor), and shows how..." />
+<link rel="index" title="Index" href="../../../../genindex.html"><link rel="search" title="Search" href="../../../../search.html"><link rel="next" title="RTK GNSS on MR-NavQ95" href="../rtk-gnss/index.html"><link rel="prev" title="Remote ID Transmitter" href="../remote-id-transmitter/bluetooth-remote-id-transmitter.html">
+        <link rel="canonical" href="https://nxp-robotics.github.io/robotics-docs/platforms/mr-navq95/application-notes/limesdr-micro/index.html">
+        <link rel="prefetch" href="../../../../_static/nxp_logo_small.png" as="image">
+
+    <link rel="shortcut icon" href="../../../../_static/nxp_logo_small.png"><!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
+        <title>LimeSDR-Micro SDR Application Note - NXP Robotics SDK</title>
+      <link rel="stylesheet" type="text/css" href="../../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../../../_static/custom.css?v=4fc7706e" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/fontawesome.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/solid.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/brands.min.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --font-stack: Poppins, sans-serif;
+  --font-stack--headings: Poppins SemiBold, Poppins, sans-serif;
+  --color-foreground-primary: #262626;
+  --color-foreground-secondary: #262626;
+  --color-sidebar-link-text--top-level: #262626;
+  --color-brand-primary: #0EAFE0;
+  --color-brand-content: #0EAFE0;
+  --color-brand-visited: #0EAFE0;
+  --sidebar-item-spacing-horizontal: 0.6rem;
+  --sidebar-item-spacing-vertical: 0.3rem;
+  --sidebar-caption-font-size: 0.7rem;
+  --admonition-font-size: 0.7rem;
+  --color-sidebar-background: #ffffff;
+  --color-background-primary: #fafafb;
+  --color-background-secondary: #ffffff;
+  --color-sidebar-item-background--hover: #dff4fa;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #BFBFBF;
+  --color-brand-content: #0EAFE0;
+  --color-brand-visited: #0EAFE0;
+  --color-foreground-primary: #e2e2e2;
+  --color-foreground-secondary: #e2e2e2;
+  --color-sidebar-link-text--top-level: #e2e2e2;
+  --color-sidebar-background: #121212;
+  --color-background-primary: #1e1e1e;
+  --color-background-secondary: #121212;
+  --color-sidebar-item-background--hover: #292929;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #BFBFBF;
+  --color-brand-content: #0EAFE0;
+  --color-brand-visited: #0EAFE0;
+  --color-foreground-primary: #e2e2e2;
+  --color-foreground-secondary: #e2e2e2;
+  --color-sidebar-link-text--top-level: #e2e2e2;
+  --color-sidebar-background: #121212;
+  --color-background-primary: #1e1e1e;
+  --color-background-secondary: #121212;
+  --color-sidebar-item-background--hover: #292929;
+  
+      }
+    }
+  }
+</style>
+
+<script>
+  try {
+    if (localStorage.getItem("robotics-docs-wide") === "1") {
+      document.documentElement.classList.add("wide-content");
+    }
+  } catch (e) {}
+</script>
+</head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../../index.html"><div class="brand">NXP Robotics SDK</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../../index.html">
+  <div class="sidebar-logo-container">
+    <img loading="lazy" decoding="async" class="sidebar-logo" src="../../../../_static/nxp_logo_small.png" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">NXP Robotics SDK</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../overview/index.html">Robotics SDK Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../overview/resources.html">Resources</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">System</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../system/drone/index.html">Drone</a><input aria-label="Toggle navigation of Drone" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../system/drone/drone-integration-guide/index.html">Drone Integration Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../system/amr/index.html">AMR</a><input aria-label="Toggle navigation of AMR" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../system/amr/amr-integration-guide/index.html">AMR Integration Guide</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release Notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../release-notes/nxp-robotics-sdk-release-notes.html">Release Notes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../../sdk/index.html">SDK Setup and Build</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Capabilities</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../capabilities/perception/index.html">Perception</a><input aria-label="Toggle navigation of Perception" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../capabilities/perception/smart-vision.html">Smart Vision</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../capabilities/navigation/index.html">Navigation</a><input aria-label="Toggle navigation of Navigation" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../capabilities/navigation/vslam.html">VSLAM</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../../capabilities/flight-stacks/index.html">Drone Flight Stacks</a><input aria-label="Toggle navigation of Drone Flight Stacks" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../../capabilities/flight-stacks/px4/index.html">PX4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../../capabilities/flight-stacks/betaflight/index.html">Betaflight</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul class="current">
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../../index.html">MR-NavQ95</a><input aria-label="Toggle navigation of MR-NavQ95" checked="" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../overview.html">Overview</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../getting-started/index.html">Getting Started</a><input aria-label="Toggle navigation of Getting Started" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../getting-started/mr-navq95-quick-start.html">Deploy and Run Quick Start</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../user-manual/index.html">User Manual</a><input aria-label="Toggle navigation of User Manual" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../user-manual/introduction.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user-manual/finding-resources.html">Finding platform resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user-manual/getting-ready.html">Getting ready</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user-manual/hardware.html">Getting to know the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user-manual/installing-software-tools.html">Installing and configuring software tools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user-manual/configuring-the-hardware.html">Configuring the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user-manual/abbreviations.html">Abbreviations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../user-manual/references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../index.html">Application Notes</a><input aria-label="Toggle navigation of Application Notes" checked="" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="../hardware-overview/index.html">Hardware Architecture and Reference Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../camera/index.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../display/index.html">MIPI-DSI Display</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../vpu/index.html">VPU (Hardware Video Codec)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ethernet/index.html">Ethernet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../modem/index.html">Cellular Modem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../audio/index.html">Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../eiq-neutron-npu/index.html">eIQ Neutron NPU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../ara-240-dnpu/index.html">ARA-240 DNPU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../remote-id-transmitter/bluetooth-remote-id-transmitter.html">Remote ID Transmitter</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">LimeSDR-Micro</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../rtk-gnss/index.html">RTK GNSS</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../middleware/index.html">Middleware</a><input aria-label="Toggle navigation of Middleware" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../middleware/ros2/index.html">ROS2</a><input aria-label="Toggle navigation of ROS2" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../middleware/ros2/ros2-setup.html">ROS2 Setup on NavQ95</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../middleware/ros2/ros2-multinode.html">ROS2 Multinode on NavQ95</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../flight-stack/index.html">Flight Stack</a><input aria-label="Toggle navigation of Flight Stack" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../flight-stack/px4/px4-documentation.html">PX4 Documentation Reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../flight-stack/betaflight/betaflight-documentation.html">Betaflight</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../product-notices/index.html">Product Notices</a><input aria-label="Toggle navigation of Product Notices" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../product-notices/cable-issues/index.html">Cable issues in initial kits</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../mr-vmu-tropic/index.html">MR-VMU-Tropic</a><input aria-label="Toggle navigation of MR-VMU-Tropic" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../mr-vmu-tropic/overview.html">Overview</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-vmu-tropic/getting-started/index.html">Getting Started</a><input aria-label="Toggle navigation of Getting Started" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/getting-started/mr-vmu-tropic-quick-start.html">Deploy and Run Quick Start</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-vmu-tropic/user-manual/index.html">User Manual</a><input aria-label="Toggle navigation of User Manual" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/user-manual/introduction.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/user-manual/finding-resources.html">Finding platform resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/user-manual/getting-ready.html">Getting ready</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/user-manual/hardware.html">Getting to know the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/user-manual/configuring-the-hardware.html">Configuring the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/user-manual/abbreviations.html">Abbreviations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/user-manual/references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-vmu-tropic/application-notes/index.html">Application Notes</a><input aria-label="Toggle navigation of Application Notes" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/application-notes/hardware-overview/index.html">Hardware Architecture and Reference Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/application-notes/fuse-programming/index.html">Programming Boot Configuration Fuses</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-vmu-tropic/flight-stack/index.html">Flight Stack</a><input aria-label="Toggle navigation of Flight Stack" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-tropic/flight-stack/px4/px4-documentation.html">PX4 Documentation Reference</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../mr-vmu-rt1176/index.html">MR-VMU-RT1176</a><input aria-label="Toggle navigation of MR-VMU-RT1176" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../mr-vmu-rt1176/overview.html">Overview</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-vmu-rt1176/getting-started/index.html">Getting Started</a><input aria-label="Toggle navigation of Getting Started" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/getting-started/mr-vmu-rt1176-quick-start.html">Deploy and Run Quick Start</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-vmu-rt1176/user-manual/index.html">User Manual</a><input aria-label="Toggle navigation of User Manual" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/user-manual/introduction.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/user-manual/finding-resources.html">Finding platform resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/user-manual/getting-ready.html">Getting ready</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/user-manual/hardware.html">Getting to know the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/user-manual/configuring-the-hardware.html">Configuring the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/user-manual/abbreviations.html">Abbreviations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/user-manual/references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-vmu-rt1176/application-notes/index.html">Application Notes</a><input aria-label="Toggle navigation of Application Notes" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/application-notes/hardware-overview/index.html">Hardware Architecture and Reference Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/application-notes/fuse-programming/index.html">Programming Boot Configuration Fuses</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-vmu-rt1176/flight-stack/index.html">Flight Stack</a><input aria-label="Toggle navigation of Flight Stack" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-vmu-rt1176/flight-stack/px4/px4-documentation.html">PX4 Documentation Reference</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../mr-mcxn-t1/index.html">MR-MCXN-T1</a><input aria-label="Toggle navigation of MR-MCXN-T1" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../mr-mcxn-t1/overview.html">Overview</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-mcxn-t1/getting-started/index.html">Getting Started</a><input aria-label="Toggle navigation of Getting Started" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/getting-started/mr-mcxn-t1-quick-start.html">Deploy and Run Quick Start</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-mcxn-t1/user-manual/index.html">User Manual</a><input aria-label="Toggle navigation of User Manual" class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" role="switch" type="checkbox"/><label for="toctree-checkbox-26"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/user-manual/introduction.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/user-manual/finding-resources.html">Finding platform resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/user-manual/getting-ready.html">Getting ready</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/user-manual/hardware.html">Getting to know the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/user-manual/configuring-the-hardware.html">Configuring the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/user-manual/abbreviations.html">Abbreviations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/user-manual/references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/index.html">Application Notes</a><input aria-label="Toggle navigation of Application Notes" class="toctree-checkbox" id="toctree-checkbox-27" name="toctree-checkbox-27" role="switch" type="checkbox"/><label for="toctree-checkbox-27"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/hardware-overview/index.html">Hardware Architecture and Reference Design</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/zenoh/index.html">Zenoh Communication using ZROS</a><input aria-label="Toggle navigation of Zenoh Communication using ZROS" class="toctree-checkbox" id="toctree-checkbox-28" name="toctree-checkbox-28" role="switch" type="checkbox"/><label for="toctree-checkbox-28"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/zenoh/overview/index.html">Overview</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/zenoh/applications/index.html">Applications</a><input aria-label="Toggle navigation of Applications" class="toctree-checkbox" id="toctree-checkbox-29" name="toctree-checkbox-29" role="switch" type="checkbox"/><label for="toctree-checkbox-29"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/zenoh/applications/gnss/index.html">GNSS Node</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/zenoh/applications/io_exp/index.html">IO GNSS Node</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/zenoh/applications/oflo/index.html">Optical Flow Node</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../mr-mcxn-t1/application-notes/zenoh/applications/uwb_ranging/index.html">UWB Ranging Node</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/index.html">MR-ESC-AM32</a><input aria-label="Toggle navigation of MR-ESC-AM32" class="toctree-checkbox" id="toctree-checkbox-30" name="toctree-checkbox-30" role="switch" type="checkbox"/><label for="toctree-checkbox-30"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/overview.html">Overview</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/getting-started/index.html">Getting Started</a><input aria-label="Toggle navigation of Getting Started" class="toctree-checkbox" id="toctree-checkbox-31" name="toctree-checkbox-31" role="switch" type="checkbox"/><label for="toctree-checkbox-31"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/getting-started/mr-esc-am32-mcxa133-quick-start.html">Deploy and Run Quick Start</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/index.html">User Manual</a><input aria-label="Toggle navigation of User Manual" class="toctree-checkbox" id="toctree-checkbox-32" name="toctree-checkbox-32" role="switch" type="checkbox"/><label for="toctree-checkbox-32"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/introduction.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/finding-resources.html">Finding platform resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/getting-ready.html">Getting ready</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/hardware.html">Getting to know the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/board-components.html">Board components and connectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/firmware-features.html">Firmware features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/installing-software-tools.html">Installing and configuring software tools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/configuring-the-hardware.html">Configuring the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/abbreviations.html">Abbreviations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/user-manual/references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/application-notes/index.html">Application Notes</a><input aria-label="Toggle navigation of Application Notes" class="toctree-checkbox" id="toctree-checkbox-33" name="toctree-checkbox-33" role="switch" type="checkbox"/><label for="toctree-checkbox-33"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../mr-esc-am32-mcxa133/application-notes/hardware-overview/index.html">Hardware Architecture and Reference Design</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div><div class="sidebar-download">
+  <a class="sidebar-download-link"
+     href="../../../../nxp-robotics-sdk.pdf"
+     download>
+    <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+    <span>Download full documentation (PDF)</span>
+  </a>
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../../../_sources/platforms/mr-navq95/application-notes/limesdr-micro/index.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="limesdr-micro-sdr-application-note">
+<h1>LimeSDR-Micro SDR Application Note<a class="headerlink" href="#limesdr-micro-sdr-application-note" title="Link to this heading">¶</a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h2>
+<p>This application note describes the <strong>LimeSDR-Micro</strong> software-defined radio
+(SDR) module on the <strong>MR-NavQ95</strong> vehicle computer (based on the NXP
+i.MX 95 applications processor), and shows how to bring the radio up and use
+it from the Cortex-A55 Linux side. It covers the SDR data path, how the module is
+integrated into the MR-NavQ95 Linux image, bring-up and verification with the
+LimeSuiteNG CLI tools (<code class="docutils literal notranslate"><span class="pre">limeConfig</span> <span class="pre">--initialize</span></code>, <code class="docutils literal notranslate"><span class="pre">frontendDelayTest</span></code>), and
+examples for capturing and plotting raw IQ data with the bundled <code class="docutils literal notranslate"><span class="pre">iq_capture</span></code>
+SoapySDR example.</p>
+<p>It is intended for engineers integrating an SDR into a robotics application on
+MR-NavQ95, whether the radio is used for spectrum capture, signal analysis, or as
+an input to a SoapySDR / GNU Radio processing graph.</p>
+</section>
+<section id="sdr-subsystem-architecture">
+<h2>SDR subsystem architecture<a class="headerlink" href="#sdr-subsystem-architecture" title="Link to this heading">¶</a></h2>
+<p>LimeSDR-Micro is a member of Lime Microsystems’ LimeSDR family of low-cost,
+open-source software-defined radios. Like its siblings it is built around the
+Lime Microsystems <strong>LMS7002M</strong> field-programmable RF transceiver, which provides
+a fully configurable RF front end plus data converters, so the same hardware can
+be retuned in software across a wide frequency range for receive and transmit.</p>
+<p>On MR-NavQ95 the LimeSDR-Micro subsystem connects to i.MX 95 host over PCIe through
+the on-board LA9310. RF samples flow from the LMS7002M front end, across the PCIe
+link via the <code class="docutils literal notranslate"><span class="pre">la9310-limesdr</span></code> driver, into the LimeSuiteNG library, and are then
+exposed to applications either through the LimeSuiteNG API/CLI or through its
+SoapySDR driver module (driver key <code class="docutils literal notranslate"><span class="pre">limesuiteng</span></code>). From SoapySDR the radio is usable
+by any SoapySDR-based application (<code class="docutils literal notranslate"><span class="pre">SoapySDRUtil</span></code>, the <code class="docutils literal notranslate"><span class="pre">iq_capture</span></code> example,
+custom C/C++/Python).</p>
+<p>Key characteristics (see the vendor page at <a class="reference external" href="https://limemicro.com/" rel="noreferer noopener" target="_blank">https://limemicro.com/</a> and the
+LimeSuiteNG project at <a class="reference external" href="https://github.com/myriadrf/LimeSuiteNG" rel="noreferer noopener" target="_blank">https://github.com/myriadrf/LimeSuiteNG</a> for
+authoritative specs):</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Property</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Transceiver</p></td>
+<td><p>Lime Microsystems LMS7002M RFIC (full-duplex TX/RX)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Tuning range</p></td>
+<td><p>~10 MHz - 3.5 GHz (LMS7002M nominal)</p></td>
+</tr>
+<tr class="row-even"><td><p>RX front-end ports</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LNAH</span></code> (high band), <code class="docutils literal notranslate"><span class="pre">LNAL</span></code> (low band)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Host interface</p></td>
+<td><p>PCIe via on-board LA9310, <code class="docutils literal notranslate"><span class="pre">la9310-limesdr</span></code> driver</p></td>
+</tr>
+<tr class="row-even"><td><p>Software stack</p></td>
+<td><p>LimeSuiteNG (library + CLI + SoapySDR module <code class="docutils literal notranslate"><span class="pre">limesuiteng</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Note: Always confirm the exact tuning limits, connector pinout and RF
+specifications for your specific LimeSDR-Micro revision against the vendor
+documentation. The numbers above are indicative of the LMS7002M-based family.</em></p>
+</section>
+<section id="software-integration-on-mr-navq95">
+<h2>Software integration on MR-NavQ95<a class="headerlink" href="#software-integration-on-mr-navq95" title="Link to this heading">¶</a></h2>
+<p>The MR-NavQ95 Cortex-A Linux image ships everything needed to use the
+LimeSDR-Micro out of the box:</p>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">la9310-limesdr</span></code></strong> - the LA9310 host-side driver that binds the
+LimeSDR-Micro over PCIe.</p></li>
+<li><p><strong>LimeSuiteNG library + CLI tools</strong> - <code class="docutils literal notranslate"><span class="pre">limeDevice</span></code>, <code class="docutils literal notranslate"><span class="pre">limeConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">limeSPI</span></code>,
+<code class="docutils literal notranslate"><span class="pre">limeTRX</span></code>, plus the helper utilities <code class="docutils literal notranslate"><span class="pre">frontendDelayTest</span></code>, all on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.
+Device firmware and udev rules are installed too.</p></li>
+<li><p><strong>SoapySDR driver module</strong> - the LimeSuiteNG SoapySDR support module (driver
+key <code class="docutils literal notranslate"><span class="pre">limesuiteng</span></code>) plus SoapySDR itself, so the radio is usable from any
+SoapySDR application (<code class="docutils literal notranslate"><span class="pre">SoapySDRUtil</span></code>, GNU Radio, the <code class="docutils literal notranslate"><span class="pre">iq_capture</span></code> example).</p></li>
+<li><p><strong>Development packages + examples</strong> - headers, CMake and the <code class="docutils literal notranslate"><span class="pre">iq_capture</span></code> SDR
+example (prebuilt binary on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, with its sources under
+<code class="docutils literal notranslate"><span class="pre">/usr/share/sdr-examples/soapysdr-iq-capture/</span></code>) for building SDR apps natively
+on the target.</p></li>
+</ul>
+<p><em>Note: Only the LimeSuiteNG command-line tools and library are installed. The
+LimeSuiteNG GUI is intentionally not built or shipped on this image, so the radio
+is configured and used entirely from the command line and from SoapySDR
+applications.</em></p>
+</section>
+<section id="setup">
+<h2>Setup<a class="headerlink" href="#setup" title="Link to this heading">¶</a></h2>
+<section id="verify-that-limesdr-micro-is-detected">
+<h3>Verify that LimeSDR-Micro is detected<a class="headerlink" href="#verify-that-limesdr-micro-is-detected" title="Link to this heading">¶</a></h3>
+<p>After boot, check the PCIe device and that the <code class="docutils literal notranslate"><span class="pre">la9310-limesdr</span></code> module is loaded:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>lspci<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>lime<span class="w">        </span><span class="c1"># or the LA9310/Lime bridge entry</span>
+lsmod<span class="w">  </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>lime
+dmesg<span class="w">  </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>-e<span class="w"> </span>lime<span class="w"> </span>-e<span class="w"> </span>la9310
+</pre></div>
+</div>
+</section>
+<section id="enumerate-with-limesuiteng">
+<h3>Enumerate with LimeSuiteNG<a class="headerlink" href="#enumerate-with-limesuiteng" title="Link to this heading">¶</a></h3>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>limeDevice<span class="w">            </span><span class="c1"># list detected LimeSDR devices</span>
+</pre></div>
+</div>
+</section>
+<section id="verify-the-soapysdr-driver-is-visible">
+<h3>Verify the SoapySDR driver is visible<a class="headerlink" href="#verify-the-soapysdr-driver-is-visible" title="Link to this heading">¶</a></h3>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>SoapySDRUtil<span class="w"> </span>--find
+SoapySDRUtil<span class="w"> </span>--probe<span class="o">=</span><span class="s2">"driver=limesuiteng"</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">--probe</span></code> output lists the RX/TX channels, available antenna ports, gain
+ranges and sample-rate limits for the connected radio - useful for picking the
+correct <code class="docutils literal notranslate"><span class="pre">--antenna</span></code> value in the capture example below.</p>
+</section>
+</section>
+<section id="usage">
+<h2>Usage<a class="headerlink" href="#usage" title="Link to this heading">¶</a></h2>
+<section id="initialize-the-radio-limeconfig-initialize">
+<h3>Initialize the radio (<code class="docutils literal notranslate"><span class="pre">limeConfig</span> <span class="pre">--initialize</span></code>)<a class="headerlink" href="#initialize-the-radio-limeconfig-initialize" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">limeConfig</span></code> is the LimeSuiteNG CLI tool that applies a configuration to the
+radio. The <code class="docutils literal notranslate"><span class="pre">--initialize</span></code> action brings the board to a known-good default state
+(loads the default chip configuration / initializes the LMS7002M front end). Run
+it once after boot (or whenever you want to reset the radio to defaults) before
+streaming.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initialize the first detected LimeSDR to its default configuration</span>
+limeConfig<span class="w"> </span>--initialize
+</pre></div>
+</div>
+<p>If more than one device is present, or you want to target a specific one, select
+it with a device argument (use the handle reported by <code class="docutils literal notranslate"><span class="pre">limeDevice</span></code> /
+<code class="docutils literal notranslate"><span class="pre">SoapySDRUtil</span> <span class="pre">--find</span></code>), for example:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>limeConfig<span class="w"> </span>--device<span class="o">=</span>&lt;handle&gt;<span class="w"> </span>--initialize
+</pre></div>
+</div>
+<p>Expected result: the command returns success and <code class="docutils literal notranslate"><span class="pre">dmesg</span></code> shows the radio being
+initialized. Run <code class="docutils literal notranslate"><span class="pre">limeConfig</span> <span class="pre">--help</span></code> on the target for the exact set of flags
+supported by your installed LimeSuiteNG version, as option names can vary
+slightly between releases.</p>
+<p><em>Note: The tool is <code class="docutils literal notranslate"><span class="pre">limeConfig</span></code> (LimeSuiteNG), not “lineConfig”. If a command is
+not found, confirm the <code class="docutils literal notranslate"><span class="pre">limesuiteng</span></code> package is installed (<code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">limeConfig</span></code>).</em></p>
+<section id="full-rx-tx-configuration-example">
+<h4>Full RX/TX configuration example<a class="headerlink" href="#full-rx-tx-configuration-example" title="Link to this heading">¶</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">limeConfig</span> <span class="pre">--initialize</span></code> also accepts options to set up both the RX and TX
+chains in one call. The following configures a 2.402 GHz setup (RX and TX both
+at 2.402 GHz, 10 Msps, 5 MHz LPF):</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>limeConfig<span class="w"> </span>--initialize<span class="w"> </span>--rxen<span class="o">=</span><span class="m">1</span><span class="w"> </span>--txen<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--rxlo<span class="o">=</span><span class="m">2</span>.402e9<span class="w"> </span>--txlo<span class="o">=</span>2402e6<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--txpath<span class="o">=</span>Band2<span class="w"> </span>--rxpath<span class="o">=</span>LNAH<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--txlpf<span class="o">=</span>5e6<span class="w"> </span>--rxlpf<span class="o">=</span>5e6<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--rxgain<span class="o">=</span><span class="m">40</span><span class="w"> </span>--txgain<span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--samplerate<span class="o">=</span>10e6
+</pre></div>
+</div>
+<p>What the options do:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--rxen=1</span> <span class="pre">--txen=1</span></code> - enable both the receive and transmit chains.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--rxlo</span></code> / <code class="docutils literal notranslate"><span class="pre">--txlo</span></code> - RX / TX local-oscillator (center) frequency (both
+2.402 GHz here; <code class="docutils literal notranslate"><span class="pre">2.402e9</span></code> and <code class="docutils literal notranslate"><span class="pre">2402e6</span></code> are the same value).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--rxpath=LNAL</span></code> / <code class="docutils literal notranslate"><span class="pre">--txpath=Band2</span></code> - select the RX LNA input and TX output
+band path.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--rxlpf=5e6</span> <span class="pre">--txlpf=5e6</span></code> - RX / TX analog low-pass filter bandwidth.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--rxgain=40</span> <span class="pre">--txgain=10</span></code> - RX / TX gain in dB.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--samplerate=10e6</span></code> - 10 Msps (known-good rate; above the ~3.84 Msps
+LA9310 floor; see Troubleshooting).</p></li>
+</ul>
+<p>Below command is for putting RF into loopback mode, by poking few LMS7002M registers
+(address,value pairs in hex, e.g. <code class="docutils literal notranslate"><span class="pre">010C88C5</span></code> = write <code class="docutils literal notranslate"><span class="pre">0x88C5</span></code> to register <code class="docutils literal notranslate"><span class="pre">0x010C</span></code>).</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>limeSPI<span class="w"> </span>write<span class="w"> </span>-c<span class="w"> </span>LMS7002M<span class="w"> </span>-s<span class="w"> </span>010C88C5,010D0117,0113017D,01016001
+</pre></div>
+</div>
+<p><em>Note: Register values and path names are board/use-case specific. Use
+<code class="docutils literal notranslate"><span class="pre">limeConfig</span> <span class="pre">--help</span></code> and <code class="docutils literal notranslate"><span class="pre">limeSPI</span> <span class="pre">--help</span></code> for the exact options of your installed
+LimeSuiteNG version.</em></p>
+</section>
+</section>
+<section id="front-end-delay-test-frontenddelaytest">
+<h3>Front-end delay test (<code class="docutils literal notranslate"><span class="pre">frontendDelayTest</span></code>)<a class="headerlink" href="#front-end-delay-test-frontenddelaytest" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">frontendDelayTest</span></code> is one of the LimeSuiteNG CLI utility helpers. It exercises
+the RF front end and measures/validates the front-end delay path - useful as a
+quick hardware/datapath sanity check after <code class="docutils literal notranslate"><span class="pre">limeConfig</span> <span class="pre">--initialize</span></code>.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="c1"># Initialize first, then run the front-end delay test</span>
+limeConfig<span class="w"> </span>--initialize<span class="w"> </span>--rxen<span class="o">=</span><span class="m">1</span><span class="w"> </span>--txen<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--rxlo<span class="o">=</span><span class="m">2</span>.402e9<span class="w"> </span>--txlo<span class="o">=</span>2402e6<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--txpath<span class="o">=</span>Band2<span class="w"> </span>--rxpath<span class="o">=</span>LNAH<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--txlpf<span class="o">=</span>5e6<span class="w"> </span>--rxlpf<span class="o">=</span>5e6<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--rxgain<span class="o">=</span><span class="m">40</span><span class="w"> </span>--txgain<span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--samplerate<span class="o">=</span>10e6
+
+<span class="c1"># run test</span>
+frontendDelayTest
+</pre></div>
+</div>
+<p>Check the available options for your build:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>frontendDelayTest<span class="w"> </span>--help
+</pre></div>
+</div>
+<p>A successful run reports the measured delay figures without errors. If it fails
+immediately, re-run <code class="docutils literal notranslate"><span class="pre">limeConfig</span> <span class="pre">--initialize</span></code> and confirm the PCIe link and
+firmware are up (see Setup).</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>TDD<span class="w"> </span>switch<span class="w"> </span>offsets<span class="w"> </span>on:0<span class="w"> </span>off:0
+Samples<span class="w"> </span>to<span class="w"> </span>skip:<span class="w"> </span><span class="m">0</span>
+burst<span class="w"> </span>start<span class="w"> </span>@<span class="w"> </span><span class="m">80000</span>
+burst<span class="w"> </span>start<span class="w"> </span>@<span class="w"> </span><span class="m">100493</span>
+burst<span class="w"> </span>start<span class="w"> </span>@<span class="w"> </span><span class="m">120986</span>
+burst<span class="w"> </span>start<span class="w"> </span>@<span class="w"> </span><span class="m">141479</span>
+Chirp<span class="w"> </span>expected<span class="w"> </span>@<span class="w"> </span><span class="m">80000</span>
+Tx<span class="w"> </span>chirp<span class="w"> </span>sent<span class="w"> </span>@<span class="w"> </span><span class="m">80000</span><span class="w"> </span>length:<span class="w"> </span><span class="m">4109</span>
+Rx<span class="w"> </span>Ch0<span class="w"> </span>chirp<span class="w"> </span>found<span class="w"> </span>@<span class="w"> </span><span class="m">80018</span>,<span class="w"> </span>samples<span class="w"> </span>diff:18,<span class="w"> </span><span class="nb">time</span><span class="w"> </span>diff:<span class="w"> </span>0us<span class="w"> </span>,<span class="w"> </span>signal<span class="w"> </span>correlation:<span class="w"> </span><span class="m">445</span>.01
+</pre></div>
+</div>
+<p>A correct result will tell test chirp was found at a small time offset &lt; 1uS.</p>
+</section>
+<section id="raw-iq-capture-iq-capture">
+<h3>Raw IQ capture (<code class="docutils literal notranslate"><span class="pre">iq_capture</span></code>)<a class="headerlink" href="#raw-iq-capture-iq-capture" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">iq_capture</span></code> is a minimal SoapySDR C++ application that captures raw IQ samples
+from the LimeSDR into a file with the main RX parameters configurable on the
+command line. It uses only the SoapySDR C++ API plus the installed <code class="docutils literal notranslate"><span class="pre">limesuiteng</span></code>
+SoapySDR module - no GNU Radio dependency.</p>
+<p>On the rootfs the prebuilt binary is on <code class="docutils literal notranslate"><span class="pre">PATH</span></code> as <code class="docutils literal notranslate"><span class="pre">iq_capture</span></code>, and the full
+sources are under <code class="docutils literal notranslate"><span class="pre">/usr/share/sdr-examples/soapysdr-iq-capture/</span></code>.</p>
+<section id="prerequisites-already-on-the-image">
+<h4>Prerequisites (already on the image)<a class="headerlink" href="#prerequisites-already-on-the-image" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">soapysdr</span></code> + <code class="docutils literal notranslate"><span class="pre">soapysdr-dev</span></code> (headers + <code class="docutils literal notranslate"><span class="pre">SoapySDRConfig.cmake</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">limesuiteng-soapy</span></code> (the <code class="docutils literal notranslate"><span class="pre">limesuiteng</span></code> SoapySDR factory module)</p></li>
+<li><p>native toolchain + <code class="docutils literal notranslate"><span class="pre">cmake</span></code></p></li>
+</ul>
+<p>Sanity-check the driver:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>SoapySDRUtil<span class="w"> </span>--find
+SoapySDRUtil<span class="w"> </span>--probe<span class="o">=</span><span class="s2">"driver=limesuiteng"</span>
+</pre></div>
+</div>
+</section>
+<section id="build-natively-on-the-target">
+<h4>Build natively on the target<a class="headerlink" href="#build-natively-on-the-target" title="Link to this heading">¶</a></h4>
+<p>The prebuilt <code class="docutils literal notranslate"><span class="pre">iq_capture</span></code> is already installed, but to rebuild from the shipped
+sources:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/usr/share/sdr-examples/soapysdr-iq-capture
+cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build
+cmake<span class="w"> </span>--build<span class="w"> </span>build
+</pre></div>
+</div>
+<p>The resulting binary is <code class="docutils literal notranslate"><span class="pre">build/iq_capture</span></code>. (<code class="docutils literal notranslate"><span class="pre">find_package(SoapySDR)</span></code> uses the
+CMake config package from <code class="docutils literal notranslate"><span class="pre">soapysdr-dev</span></code>; no pkg-config needed.)</p>
+</section>
+<section id="run">
+<h4>Run<a class="headerlink" href="#run" title="Link to this heading">¶</a></h4>
+<p>Bring the radio up first, then capture.</p>
+<p>Default capture - 2,000,000 complex samples at 2.4 GHz, 10 Msps,
+40 MHz bandwidth, into <code class="docutils literal notranslate"><span class="pre">/tmp/iq.cf32</span></code>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>limeConfig<span class="w"> </span>--initialize<span class="w"> </span>--rxen<span class="o">=</span><span class="m">1</span><span class="w"> </span>--txen<span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--rxlo<span class="o">=</span>2402e6<span class="w"> </span>--txlo<span class="o">=</span>2402e6<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--txpath<span class="o">=</span>Band2<span class="w"> </span>--rxpath<span class="o">=</span>LNAH<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--txlpf<span class="o">=</span>5e6<span class="w"> </span>--rxlpf<span class="o">=</span>5e6<span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--rxgain<span class="o">=</span><span class="m">40</span><span class="w"> </span>--txgain<span class="o">=</span><span class="m">10</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>--samplerate<span class="o">=</span>10e6
+
+iq_capture
+</pre></div>
+</div>
+<p>FM broadcast band, 4 Msps, 40 dB gain, 10M samples:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>iq_capture<span class="w"> </span>--freq<span class="w"> </span>98e6<span class="w"> </span>--rate<span class="w"> </span>4e6<span class="w"> </span>--gain<span class="w"> </span><span class="m">40</span><span class="w"> </span>--nsamples<span class="w"> </span><span class="m">10000000</span><span class="w"> </span>--out<span class="w"> </span>/tmp/fm.cf32
+</pre></div>
+</div>
+<p>2400 MHz ISM example on the high-band LNA:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>iq_capture<span class="w"> </span>--freq<span class="w"> </span>2400e6<span class="w"> </span>--rate<span class="w"> </span>10e6<span class="w"> </span>--bw<span class="w"> </span>40e6<span class="w"> </span>--gain<span class="w"> </span><span class="m">40</span><span class="w"> </span>--antenna<span class="w"> </span>LNAH<span class="w"> </span>--channel<span class="w"> </span><span class="m">0</span>
+</pre></div>
+</div>
+<p>Options:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Default</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--args</span></code></p></td>
+<td><p>SoapySDR device args</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">driver=limesuiteng</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--freq</span></code></p></td>
+<td><p>RX center frequency (Hz)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2.4e9</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--rate</span></code></p></td>
+<td><p>Sample rate (Hz)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">10e6</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--bw</span></code></p></td>
+<td><p>Analog LPF bandwidth (Hz)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">40e6</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--gain</span></code></p></td>
+<td><p>Overall RX gain (dB)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">30</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--antenna</span></code></p></td>
+<td><p>Antenna port name</p></td>
+<td><p>device default</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--channel</span></code></p></td>
+<td><p>RX channel index</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--ppm</span></code></p></td>
+<td><p>Frequency correction (ppm)</p></td>
+<td><p>unset</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--format</span></code></p></td>
+<td><p>Sample/file format: <code class="docutils literal notranslate"><span class="pre">cf32</span></code> or <code class="docutils literal notranslate"><span class="pre">cs16</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cf32</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--nsamples</span></code></p></td>
+<td><p>Complex samples to capture (<code class="docutils literal notranslate"><span class="pre">0</span></code> = until Ctrl-C)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">2000000</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--out</span></code></p></td>
+<td><p>Output file path</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/tmp/iq.&lt;format&gt;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="antenna-channel-selection">
+<h4>Antenna / channel selection<a class="headerlink" href="#antenna-channel-selection" title="Link to this heading">¶</a></h4>
+<p>The LimeSDR-Micro has a single RX channel, so use <code class="docutils literal notranslate"><span class="pre">--channel</span> <span class="pre">0</span></code> (the default).
+RX antenna port names come from the driver - list them with
+<code class="docutils literal notranslate"><span class="pre">SoapySDRUtil</span> <span class="pre">--probe=&quot;driver=limesuiteng&quot;</span></code> (look at the <code class="docutils literal notranslate"><span class="pre">Rx</span></code> section’s
+<code class="docutils literal notranslate"><span class="pre">Antennas:</span></code> list). Typical ports:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Port</p></th>
+<th class="head"><p>Band</p></th>
+<th class="head"><p>Typical use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">LNAH</span></code></p></td>
+<td><p>high band (best above ~1.5-2 GHz)</p></td>
+<td><p>2.4 GHz ISM, GNSS L1, etc.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">LNAL</span></code></p></td>
+<td><p>low band (up to a few hundred MHz)</p></td>
+<td><p>FM ~100 MHz, VHF</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="output-format">
+<h4>Output format<a class="headerlink" href="#output-format" title="Link to this heading">¶</a></h4>
+<p>The file holds raw interleaved IQ with no header:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cf32</span></code>: interleaved <code class="docutils literal notranslate"><span class="pre">complex&lt;float&gt;</span></code> - 8 bytes per complex sample.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cs16</span></code>: interleaved <code class="docutils literal notranslate"><span class="pre">int16</span></code> I,Q - 4 bytes per complex sample.</p></li>
+</ul>
+<p>File size is therefore <code class="docutils literal notranslate"><span class="pre">nsamples</span> <span class="pre">*</span> <span class="pre">bytes_per_sample</span></code>.</p>
+<p>Loading in NumPy:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># cf32</span>
+<span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="s2">"iq.cf32"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">complex64</span><span class="p">)</span>
+
+<span class="c1"># cs16</span>
+<span class="n">raw</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">fromfile</span><span class="p">(</span><span class="s2">"iq.cs16"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int16</span><span class="p">)</span>
+<span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">raw</span><span class="p">[</span><span class="mi">0</span><span class="p">::</span><span class="mi">2</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span><span class="n">j</span> <span class="o">*</span> <span class="n">raw</span><span class="p">[</span><span class="mi">1</span><span class="p">::</span><span class="mi">2</span><span class="p">])</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">complex64</span><span class="p">)</span> <span class="o">/</span> <span class="mf">32768.0</span>
+</pre></div>
+</div>
+</section>
+<section id="plot-the-capture">
+<h4>Plot the capture<a class="headerlink" href="#plot-the-capture" title="Link to this heading">¶</a></h4>
+<p>A helper <code class="docutils literal notranslate"><span class="pre">plot_iq.py</span></code> (installed alongside the sources) plots the time-domain
+I/Q and an averaged spectrum. It handles both <code class="docutils literal notranslate"><span class="pre">cf32</span></code> and <code class="docutils literal notranslate"><span class="pre">cs16</span></code> and takes the
+sample rate used at capture. Requires <code class="docutils literal notranslate"><span class="pre">python3-numpy</span></code> and <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>.</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/usr/share/sdr-examples/soapysdr-iq-capture
+
+<span class="c1"># cf32 capture, baseband spectrum</span>
+python3<span class="w"> </span>plot_iq.py<span class="w"> </span>/tmp/iq.cf32<span class="w"> </span>--rate<span class="w"> </span>10e6
+
+<span class="c1"># cs16 capture</span>
+python3<span class="w"> </span>plot_iq.py<span class="w"> </span>/tmp/iq.cs16<span class="w"> </span>--rate<span class="w"> </span>10e6<span class="w"> </span>--format<span class="w"> </span>cs16
+
+<span class="c1"># label the spectrum with absolute RF (center freq used at capture)</span>
+python3<span class="w"> </span>plot_iq.py<span class="w"> </span>/tmp/iq.cf32<span class="w"> </span>--rate<span class="w"> </span>10e6<span class="w"> </span>--freq<span class="w"> </span>2400e6
+</pre></div>
+</div>
+<p>Plots are executed on host PC due to missing dependencies on NavQ95 (e.g. Xserver)</p>
+<a class="reference internal image-reference" href="../../../../_images/limesdrmicro_spectrum_dump.png"><img loading="lazy" decoding="async" alt="Spectrum dump with LimeSDRMicro" class="align-center" src="../../../../_images/limesdrmicro_spectrum_dump.png" style="width: 820px;" />
+</a>
+<p>The format is inferred from the file extension (<code class="docutils literal notranslate"><span class="pre">.cs16</span></code> -&gt; cs16, otherwise
+cf32); override with <code class="docutils literal notranslate"><span class="pre">--format</span></code>. The plotter’s format must match how the file
+was captured - reading a <code class="docutils literal notranslate"><span class="pre">cf32</span></code> file as int16 (or vice versa) produces garbage.</p>
+</section>
+</section>
+</section>
+<section id="integration-with-the-robotics-stack">
+<h2>Integration with the robotics stack<a class="headerlink" href="#integration-with-the-robotics-stack" title="Link to this heading">¶</a></h2>
+<p>Because the radio is exposed through SoapySDR (driver key <code class="docutils literal notranslate"><span class="pre">limesuiteng</span></code>), it is
+usable by any SoapySDR-based software:</p>
+<ul class="simple">
+<li><p><strong>GNU Radio</strong> - build flowgraphs with the Soapy source/sink blocks.</p></li>
+<li><p><strong>Custom SoapySDR apps</strong> - the <code class="docutils literal notranslate"><span class="pre">iq_capture</span></code> example is the minimal template
+for capture; link against <code class="docutils literal notranslate"><span class="pre">soapysdr-dev</span></code> and build natively on the target.</p></li>
+</ul>
+</section>
+<section id="troubleshooting">
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Likely cause</p></th>
+<th class="head"><p>Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">limeDevice</span></code> / <code class="docutils literal notranslate"><span class="pre">SoapySDRUtil</span> <span class="pre">--find</span></code> lists nothing</p></td>
+<td><p>PCIe link or driver not up</p></td>
+<td><p>Check <code class="docutils literal notranslate"><span class="pre">lspci</span></code>, <code class="docutils literal notranslate"><span class="pre">lsmod</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">lime</span></code>, <code class="docutils literal notranslate"><span class="pre">dmesg</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">-i</span> <span class="pre">-e</span> <span class="pre">lime</span> <span class="pre">-e</span> <span class="pre">la9310</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">setSampleRate</span> <span class="pre">...</span> <span class="pre">Failed</span></code> at low rates</p></td>
+<td><p>LA9310 system-clock floor (~30 MHz, derived from the sample rate at ~8x) refuses rates below ~<strong>3.84 Msps</strong></p></td>
+<td><p>Use a higher rate (the 10 Msps default is fine); avoid e.g. <code class="docutils literal notranslate"><span class="pre">--rate</span> <span class="pre">2e6</span></code> on this radio</p></td>
+</tr>
+<tr class="row-even"><td><p>Aliased / out-of-band energy in the capture</p></td>
+<td><p>Analog LPF (<code class="docutils literal notranslate"><span class="pre">--bw</span></code>) wider than the digitized Nyquist span (+/- rate/2)</p></td>
+<td><p>Set <code class="docutils literal notranslate"><span class="pre">--bw</span></code> close to <code class="docutils literal notranslate"><span class="pre">--rate</span></code> for an alias-free baseband</p></td>
+</tr>
+<tr class="row-odd"><td><p>Many <code class="docutils literal notranslate"><span class="pre">O</span></code> / <code class="docutils literal notranslate"><span class="pre">SOAPY_SDR_OVERFLOW</span></code> overruns</p></td>
+<td><p>Host cannot keep up; samples dropped</p></td>
+<td><p>Lower <code class="docutils literal notranslate"><span class="pre">--rate</span></code> or write to faster storage; the overflow count is reported at exit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">limeConfig:</span> <span class="pre">command</span> <span class="pre">not</span> <span class="pre">found</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">limesuiteng</span></code> package / <code class="docutils literal notranslate"><span class="pre">PATH</span></code> issue</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">limeConfig</span></code>; confirm the package is installed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frontendDelayTest</span></code> fails immediately</p></td>
+<td><p>Radio not initialized / link down</p></td>
+<td><p>Re-run <code class="docutils literal notranslate"><span class="pre">limeConfig</span> <span class="pre">--initialize</span></code>, confirm PCIe link and firmware (see Setup)</p></td>
+</tr>
+<tr class="row-even"><td><p>Garbage when plotting</p></td>
+<td><p>Plotter format does not match capture format</p></td>
+<td><p>Pass the matching <code class="docutils literal notranslate"><span class="pre">--format</span></code> (<code class="docutils literal notranslate"><span class="pre">cf32</span></code> vs <code class="docutils literal notranslate"><span class="pre">cs16</span></code>) to <code class="docutils literal notranslate"><span class="pre">plot_iq.py</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><em>Note: The LimeSuiteNG CLI tools are <code class="docutils literal notranslate"><span class="pre">limeDevice</span></code>, <code class="docutils literal notranslate"><span class="pre">limeConfig</span></code>, <code class="docutils literal notranslate"><span class="pre">limeSPI</span></code>,
+<code class="docutils literal notranslate"><span class="pre">limeTRX</span></code>, etc.; the utility helper is <code class="docutils literal notranslate"><span class="pre">frontendDelayTest</span></code>.
+Use <code class="docutils literal notranslate"><span class="pre">&lt;tool&gt;</span> <span class="pre">--help</span></code> on the target for the exact options of your installed
+version.</em></p>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Lime Microsystems: <a class="reference external" href="https://limemicro.com/" rel="noreferer noopener" target="_blank">https://limemicro.com/</a></p></li>
+<li><p>LimeSuiteNG (driver/library/CLI + SoapySDR + GNU Radio support):
+<a class="reference external" href="https://github.com/myriadrf/LimeSuiteNG" rel="noreferer noopener" target="_blank">https://github.com/myriadrf/LimeSuiteNG</a></p></li>
+<li><p>SoapySDR: <a class="reference external" href="https://github.com/pothosware/SoapySDR" rel="noreferer noopener" target="_blank">https://github.com/pothosware/SoapySDR</a></p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+<div class="related-pages">
+  <a class="next-page" href="../rtk-gnss/index.html">
+    <div class="page-info">
+      <div class="context"><span>Next</span></div>
+      <div class="title">RTK GNSS on MR-NavQ95</div>
+    </div>
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+  </a>
+  <a class="prev-page" href="../remote-id-transmitter/bluetooth-remote-id-transmitter.html">
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+    <div class="page-info">
+      <div class="context"><span>Previous</span></div>
+      
+      <div class="title">Remote ID Transmitter</div>
+      
+    </div>
+  </a>
+</div>
+<div class="bottom-of-page">
+  <div class="left-details">
+    <div class="copyright">Copyright 2026 NXP</div>
+    Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+    
+    <a href="https://github.com/pradyunsg/furo">Furo</a>
+    
+  </div>
+  <div class="right-details">
+  </div>
+</div>
+
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">LimeSDR-Micro SDR Application Note</a><ul>
+<li><a class="reference internal" href="#introduction">Introduction</a></li>
+<li><a class="reference internal" href="#sdr-subsystem-architecture">SDR subsystem architecture</a></li>
+<li><a class="reference internal" href="#software-integration-on-mr-navq95">Software integration on MR-NavQ95</a></li>
+<li><a class="reference internal" href="#setup">Setup</a><ul>
+<li><a class="reference internal" href="#verify-that-limesdr-micro-is-detected">Verify that LimeSDR-Micro is detected</a></li>
+<li><a class="reference internal" href="#enumerate-with-limesuiteng">Enumerate with LimeSuiteNG</a></li>
+<li><a class="reference internal" href="#verify-the-soapysdr-driver-is-visible">Verify the SoapySDR driver is visible</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#usage">Usage</a><ul>
+<li><a class="reference internal" href="#initialize-the-radio-limeconfig-initialize">Initialize the radio (<code class="docutils literal notranslate"><span class="pre">limeConfig</span> <span class="pre">--initialize</span></code>)</a><ul>
+<li><a class="reference internal" href="#full-rx-tx-configuration-example">Full RX/TX configuration example</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#front-end-delay-test-frontenddelaytest">Front-end delay test (<code class="docutils literal notranslate"><span class="pre">frontendDelayTest</span></code>)</a></li>
+<li><a class="reference internal" href="#raw-iq-capture-iq-capture">Raw IQ capture (<code class="docutils literal notranslate"><span class="pre">iq_capture</span></code>)</a><ul>
+<li><a class="reference internal" href="#prerequisites-already-on-the-image">Prerequisites (already on the image)</a></li>
+<li><a class="reference internal" href="#build-natively-on-the-target">Build natively on the target</a></li>
+<li><a class="reference internal" href="#run">Run</a></li>
+<li><a class="reference internal" href="#antenna-channel-selection">Antenna / channel selection</a></li>
+<li><a class="reference internal" href="#output-format">Output format</a></li>
+<li><a class="reference internal" href="#plot-the-capture">Plot the capture</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#integration-with-the-robotics-stack">Integration with the robotics stack</a></li>
+<li><a class="reference internal" href="#troubleshooting">Troubleshooting</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../../_static/pinout-hover.js?v=f98146ba"></script>
+    <script src="../../../../_static/wide-toggle.js?v=4ea41619"></script>
+    </body>
+</html>

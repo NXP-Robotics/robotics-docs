@@ -103,11 +103,27 @@ ros2 launch imx_smart_vision camera_image_segmentation.launch.py \
 ros2 topic echo /detections
 ```
 
-**On the external machine** - Start RViz2 on the development PC.
+The detection results are printed in this terminal as the pipeline publishes them.
+
+### Visualization on the external machine
+
+The external machine (development PC) needs ROS 2 Jazzy. Run the following commands in the shell that starts RViz2, replacing `<navq-ip>` with the IP address of the board:
 
 ```bash
+sudo apt install ros-jazzy-rmw-zenoh-cpp
+source /opt/ros/jazzy/setup.bash
+export RMW_IMPLEMENTATION=rmw_zenoh_cpp
+export ZENOH_CONFIG_OVERRIDE='mode="client";connect/endpoints=["tcp/<navq-ip>:7447"]'
+```
+
+With the Zenoh router and a pipeline running on the board, check that the board topics are visible, then start RViz2 from the same shell:
+
+```bash
+ros2 topic list
 rviz2
 ```
+
+`ros2 topic list` must show the camera topics `/image_raw` and `/camera_info`, published by the board. Run it before starting RViz2: once RViz2 subscribes to a topic, that topic is listed even if nothing publishes it.
 
 In RViz2, click **Add** > **By topic** and select the topic you want to display.
 
@@ -117,8 +133,6 @@ In RViz2, click **Add** > **By topic** and select the topic you want to display.
 | Depth estimation | `/depth/image` |
 | Segmentation | `/segmentation/image` |
 | Object detection | `/detections` |
-
-The detection results are printed in this terminal as the pipeline publishes them.
 
 ## 5. Demo Behavior
 ### Each launch file automatically starts:

@@ -146,7 +146,7 @@ pyocd flash -t mimx95_cm7_mx25um --base-address 0x28020000 \
 
 > Note: In the unlikely event where the flashing fails with `flash init timed out [__main__]` multiple times, flashing using the CM33 AP may be attempted by following these steps:
 >
-> 1. Reboot the NavQ95 platform in Serial Downloader Mode, see [Serial Downloader mode (configuring-the-hardware.md#flashing-the-cortex-a-linux-image)]
+> 1. Reboot the NavQ95 platform in Serial Downloader mode. See step 2 of [Flashing the Cortex-A Linux Image](configuring-the-hardware.md#flashing-the-cortex-a-linux-image).
 >
 > 2. Write the image to NOR FLASH  via the M33 core with `pyocd flash -t mimx95_cm33_mx25um --base-address 0x28020000 nxp_imx95_default.mcuboot.bin -f 10m`
 >

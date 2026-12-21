@@ -130,8 +130,8 @@ variants:
 
 <!-- Check that the three GitHub links above exist. -->
 
-The main change is that the SD card controller (USDHC2) moves from Linux to the
-Cortex-M7. The full list of resource changes is in
+The only change is that the SD card controller (USDHC2) moves from Linux to the
+Cortex-M7. The details are in
 [Boot image resource changes](#boot-image-resource-changes).
 
 What this means for Linux:
@@ -432,19 +432,15 @@ header:
 ### Boot image resource changes
 
 The Betaflight System Manager configuration differs from the default one in
-these resources:
+one resource only:
 
 | Resource | Default (PX4) | Betaflight | Used by Betaflight for |
 | --- | --- | --- | --- |
 | USDHC2 and the SD2 pads (SD card slot) | Owned by Cortex-A55 (Linux) | Owned by Cortex-M7 | Blackbox logging on the microSD card |
-| GPIO1 | No access from Cortex-M7 | Cortex-M7 access | ICM-45686 chip select (`GPIO1_IO11`) |
-| IOMUXC | No access from Cortex-M7 | Cortex-M7 access | Pin multiplexing done by the firmware |
 
 All other Cortex-M7 resources used by Betaflight (LPUART2, LPUART5, LPUART6,
 LPUART7, LPSPI1, LPI2C1, LPI2C6, FlexIO1, TPM3 to TPM5, FlexCAN2, FlexCAN3,
 ADC, FlexSPI1 NOR) are assigned to the Cortex-M7 in both configurations.
-
-<!-- IOMUXC access is a temporary measure until pin multiplexing goes through the System Manager (SCMI). Remove that row when it changes. -->
 
 ### Memory layout
 

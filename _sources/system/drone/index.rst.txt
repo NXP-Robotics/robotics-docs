@@ -1,0 +1,7 @@
+Drone
+=====
+
+.. toctree::
+    :maxdepth: 1
+
+    Drone Integration Guide <drone-integration-guide/index>

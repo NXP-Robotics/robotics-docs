@@ -1,0 +1,13 @@
+Application Notes
+=================
+
+Hardware- and design-level application notes for the MR-ESC-AM32: the
+ESC hardware architecture and reference design, aimed at hardware engineers and
+ESC designers, and the throttle input protocols and telemetry of the AM32
+firmware.
+
+.. toctree::
+   :maxdepth: 1
+
+   Hardware Architecture and Reference Design <hardware-overview/index>
+   Input Protocols and Telemetry <input-protocols/index>

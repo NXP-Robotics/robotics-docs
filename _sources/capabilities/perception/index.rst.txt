@@ -1,0 +1,9 @@
+Perception
+==========
+
+Camera-based perception running on the MR-NavQ95 accelerators.
+
+.. toctree::
+   :maxdepth: 1
+
+   Smart Vision <smart-vision>

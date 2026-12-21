@@ -1,0 +1,1308 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="AMR Integration Guide" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://nxp-robotics.github.io/robotics-docs/system/amr/amr-integration-guide/index.html" />
+<meta property="og:site_name" content="NXP Robotics SDK Documentation" />
+<meta property="og:description" content="NXP Robotics SDK v0.8.0 The NXP Robotics SDK provides software, reference configurations, and documentation for building distributed robotics systems using NXP compute, real-time control, sensing, ..." />
+<meta property="og:image" content="https://nxp-robotics.github.io/robotics-docs/_static/images/NXP_Logo_RGB_Colour.png" />
+<meta property="og:image:alt" content="NXP" />
+<meta name="description" content="NXP Robotics SDK v0.8.0 The NXP Robotics SDK provides software, reference configurations, and documentation for building distributed robotics systems using NXP compute, real-time control, sensing, ..." />
+<link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html"><link rel="next" title="NXP Robotics SDK — Release Notes" href="../../../release-notes/nxp-robotics-sdk-release-notes.html"><link rel="prev" title="AMR" href="../index.html">
+        <link rel="canonical" href="https://nxp-robotics.github.io/robotics-docs/system/amr/amr-integration-guide/index.html">
+        <link rel="prefetch" href="../../../_static/nxp_logo_small.png" as="image">
+
+    <link rel="shortcut icon" href="../../../_static/nxp_logo_small.png"><!-- Generated with Sphinx 8.1.3 and Furo 2025.12.19 -->
+        <title>AMR Integration Guide - NXP Robotics SDK</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=4fc7706e" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/fontawesome.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/solid.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/brands.min.css" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --font-stack: Poppins, sans-serif;
+  --font-stack--headings: Poppins SemiBold, Poppins, sans-serif;
+  --color-foreground-primary: #262626;
+  --color-foreground-secondary: #262626;
+  --color-sidebar-link-text--top-level: #262626;
+  --color-brand-primary: #0EAFE0;
+  --color-brand-content: #0EAFE0;
+  --color-brand-visited: #0EAFE0;
+  --sidebar-item-spacing-horizontal: 0.6rem;
+  --sidebar-item-spacing-vertical: 0.3rem;
+  --sidebar-caption-font-size: 0.7rem;
+  --admonition-font-size: 0.7rem;
+  --color-sidebar-background: #ffffff;
+  --color-background-primary: #fafafb;
+  --color-background-secondary: #ffffff;
+  --color-sidebar-item-background--hover: #dff4fa;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #BFBFBF;
+  --color-brand-content: #0EAFE0;
+  --color-brand-visited: #0EAFE0;
+  --color-foreground-primary: #e2e2e2;
+  --color-foreground-secondary: #e2e2e2;
+  --color-sidebar-link-text--top-level: #e2e2e2;
+  --color-sidebar-background: #121212;
+  --color-background-primary: #1e1e1e;
+  --color-background-secondary: #121212;
+  --color-sidebar-item-background--hover: #292929;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #BFBFBF;
+  --color-brand-content: #0EAFE0;
+  --color-brand-visited: #0EAFE0;
+  --color-foreground-primary: #e2e2e2;
+  --color-foreground-secondary: #e2e2e2;
+  --color-sidebar-link-text--top-level: #e2e2e2;
+  --color-sidebar-background: #121212;
+  --color-background-primary: #1e1e1e;
+  --color-background-secondary: #121212;
+  --color-sidebar-item-background--hover: #292929;
+  
+      }
+    }
+  }
+</style>
+
+<script>
+  try {
+    if (localStorage.getItem("robotics-docs-wide") === "1") {
+      document.documentElement.classList.add("wide-content");
+    }
+  } catch (e) {}
+</script>
+</head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">NXP Robotics SDK</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
+  <div class="sidebar-logo-container">
+    <img loading="lazy" decoding="async" class="sidebar-logo" src="../../../_static/nxp_logo_small.png" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">NXP Robotics SDK</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview/index.html">Robotics SDK Introduction</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../overview/resources.html">Resources</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">System</span></p>
+<ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../drone/index.html">Drone</a><input aria-label="Toggle navigation of Drone" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../drone/drone-integration-guide/index.html">Drone Integration Guide</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">AMR</a><input aria-label="Toggle navigation of AMR" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">AMR Integration Guide</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Release Notes</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../release-notes/nxp-robotics-sdk-release-notes.html">Release Notes</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../sdk/index.html">SDK Setup and Build</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Capabilities</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../capabilities/perception/index.html">Perception</a><input aria-label="Toggle navigation of Perception" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../capabilities/perception/smart-vision.html">Smart Vision</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../capabilities/navigation/index.html">Navigation</a><input aria-label="Toggle navigation of Navigation" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../capabilities/navigation/vslam.html">VSLAM</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../capabilities/flight-stacks/index.html">Drone Flight Stacks</a><input aria-label="Toggle navigation of Drone Flight Stacks" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../capabilities/flight-stacks/px4/index.html">PX4</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../capabilities/flight-stacks/betaflight/index.html">Betaflight</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Platforms</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../platforms/mr-navq95/index.html">MR-NavQ95</a><input aria-label="Toggle navigation of MR-NavQ95" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../platforms/mr-navq95/overview.html">Overview</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-navq95/getting-started/index.html">Getting Started</a><input aria-label="Toggle navigation of Getting Started" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/getting-started/mr-navq95-quick-start.html">Deploy and Run Quick Start</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-navq95/user-manual/index.html">User Manual</a><input aria-label="Toggle navigation of User Manual" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/user-manual/introduction.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/user-manual/finding-resources.html">Finding platform resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/user-manual/getting-ready.html">Getting ready</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/user-manual/hardware.html">Getting to know the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/user-manual/installing-software-tools.html">Installing and configuring software tools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/user-manual/configuring-the-hardware.html">Configuring the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/user-manual/abbreviations.html">Abbreviations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/user-manual/references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/index.html">Application Notes</a><input aria-label="Toggle navigation of Application Notes" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/hardware-overview/index.html">Hardware Architecture and Reference Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/camera/index.html">Camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/display/index.html">MIPI-DSI Display</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/vpu/index.html">VPU (Hardware Video Codec)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/ethernet/index.html">Ethernet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/modem/index.html">Cellular Modem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/audio/index.html">Audio</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/eiq-neutron-npu/index.html">eIQ Neutron NPU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/ara-240-dnpu/index.html">ARA-240 DNPU</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/remote-id-transmitter/bluetooth-remote-id-transmitter.html">Remote ID Transmitter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/limesdr-micro/index.html">LimeSDR-Micro</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/rtk-gnss/index.html">RTK GNSS</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-navq95/middleware/index.html">Middleware</a><input aria-label="Toggle navigation of Middleware" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../platforms/mr-navq95/middleware/ros2/index.html">ROS2</a><input aria-label="Toggle navigation of ROS2" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../platforms/mr-navq95/middleware/ros2/ros2-setup.html">ROS2 Setup on NavQ95</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../../platforms/mr-navq95/middleware/ros2/ros2-multinode.html">ROS2 Multinode on NavQ95</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-navq95/flight-stack/index.html">Flight Stack</a><input aria-label="Toggle navigation of Flight Stack" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/flight-stack/px4/px4-documentation.html">PX4 Documentation Reference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/flight-stack/px4/px4-on-navq95.html">PX4 on the MR-NavQ95 Cortex-M7</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/flight-stack/betaflight/betaflight-documentation.html">Betaflight</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-navq95/product-notices/index.html">Product Notices</a><input aria-label="Toggle navigation of Product Notices" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-navq95/product-notices/cable-issues/index.html">Cable issues in initial kits</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../platforms/mr-vmu-tropic/index.html">MR-VMU-Tropic</a><input aria-label="Toggle navigation of MR-VMU-Tropic" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../platforms/mr-vmu-tropic/overview.html">Overview</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-vmu-tropic/getting-started/index.html">Getting Started</a><input aria-label="Toggle navigation of Getting Started" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-tropic/getting-started/mr-vmu-tropic-quick-start.html">Deploy and Run Quick Start</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-vmu-tropic/user-manual/index.html">User Manual</a><input aria-label="Toggle navigation of User Manual" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-tropic/user-manual/introduction.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-tropic/user-manual/finding-resources.html">Finding platform resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-tropic/user-manual/getting-ready.html">Getting ready</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-tropic/user-manual/hardware.html">Getting to know the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-tropic/user-manual/configuring-the-hardware.html">Configuring the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-tropic/user-manual/abbreviations.html">Abbreviations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-tropic/user-manual/references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-vmu-tropic/application-notes/index.html">Application Notes</a><input aria-label="Toggle navigation of Application Notes" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-tropic/application-notes/hardware-overview/index.html">Hardware Architecture and Reference Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-tropic/application-notes/fuse-programming/index.html">Programming Boot Configuration Fuses</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-vmu-tropic/flight-stack/index.html">Flight Stack</a><input aria-label="Toggle navigation of Flight Stack" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-tropic/flight-stack/px4/px4-documentation.html">PX4 Documentation Reference</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../platforms/mr-vmu-rt1176/index.html">MR-VMU-RT1176</a><input aria-label="Toggle navigation of MR-VMU-RT1176" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../platforms/mr-vmu-rt1176/overview.html">Overview</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-vmu-rt1176/getting-started/index.html">Getting Started</a><input aria-label="Toggle navigation of Getting Started" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-rt1176/getting-started/mr-vmu-rt1176-quick-start.html">Deploy and Run Quick Start</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-vmu-rt1176/user-manual/index.html">User Manual</a><input aria-label="Toggle navigation of User Manual" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-rt1176/user-manual/introduction.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-rt1176/user-manual/finding-resources.html">Finding platform resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-rt1176/user-manual/getting-ready.html">Getting ready</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-rt1176/user-manual/hardware.html">Getting to know the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-rt1176/user-manual/configuring-the-hardware.html">Configuring the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-rt1176/user-manual/abbreviations.html">Abbreviations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-rt1176/user-manual/references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-vmu-rt1176/application-notes/index.html">Application Notes</a><input aria-label="Toggle navigation of Application Notes" class="toctree-checkbox" id="toctree-checkbox-22" name="toctree-checkbox-22" role="switch" type="checkbox"/><label for="toctree-checkbox-22"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-rt1176/application-notes/hardware-overview/index.html">Hardware Architecture and Reference Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-rt1176/application-notes/fuse-programming/index.html">Programming Boot Configuration Fuses</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-vmu-rt1176/flight-stack/index.html">Flight Stack</a><input aria-label="Toggle navigation of Flight Stack" class="toctree-checkbox" id="toctree-checkbox-23" name="toctree-checkbox-23" role="switch" type="checkbox"/><label for="toctree-checkbox-23"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-vmu-rt1176/flight-stack/px4/px4-documentation.html">PX4 Documentation Reference</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/index.html">MR-MCXN-T1</a><input aria-label="Toggle navigation of MR-MCXN-T1" class="toctree-checkbox" id="toctree-checkbox-24" name="toctree-checkbox-24" role="switch" type="checkbox"/><label for="toctree-checkbox-24"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/overview.html">Overview</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/getting-started/index.html">Getting Started</a><input aria-label="Toggle navigation of Getting Started" class="toctree-checkbox" id="toctree-checkbox-25" name="toctree-checkbox-25" role="switch" type="checkbox"/><label for="toctree-checkbox-25"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/getting-started/mr-mcxn-t1-quick-start.html">Deploy and Run Quick Start</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/user-manual/index.html">User Manual</a><input aria-label="Toggle navigation of User Manual" class="toctree-checkbox" id="toctree-checkbox-26" name="toctree-checkbox-26" role="switch" type="checkbox"/><label for="toctree-checkbox-26"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/user-manual/introduction.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/user-manual/finding-resources.html">Finding platform resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/user-manual/getting-ready.html">Getting ready</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/user-manual/hardware.html">Getting to know the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/user-manual/configuring-the-hardware.html">Configuring the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/user-manual/abbreviations.html">Abbreviations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/user-manual/references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/application-notes/index.html">Application Notes</a><input aria-label="Toggle navigation of Application Notes" class="toctree-checkbox" id="toctree-checkbox-27" name="toctree-checkbox-27" role="switch" type="checkbox"/><label for="toctree-checkbox-27"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/application-notes/hardware-overview/index.html">Hardware Architecture and Reference Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/application-notes/zros/index.html">ZROS Publish/Subscribe</a></li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/application-notes/zenoh/index.html">Zenoh Communication using ZROS</a><input aria-label="Toggle navigation of Zenoh Communication using ZROS" class="toctree-checkbox" id="toctree-checkbox-28" name="toctree-checkbox-28" role="switch" type="checkbox"/><label for="toctree-checkbox-28"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/application-notes/zenoh/overview/index.html">Overview</a></li>
+<li class="toctree-l4 has-children"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/application-notes/zenoh/applications/index.html">Applications</a><input aria-label="Toggle navigation of Applications" class="toctree-checkbox" id="toctree-checkbox-29" name="toctree-checkbox-29" role="switch" type="checkbox"/><label for="toctree-checkbox-29"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l5"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/application-notes/zenoh/applications/gnss/index.html">GNSS Node</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/application-notes/zenoh/applications/io_exp/index.html">IO GNSS Node</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/application-notes/zenoh/applications/oflo/index.html">Optical Flow Node</a></li>
+<li class="toctree-l5"><a class="reference internal" href="../../../platforms/mr-mcxn-t1/application-notes/zenoh/applications/uwb_ranging/index.html">UWB Ranging Node</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/index.html">MR-ESC-AM32</a><input aria-label="Toggle navigation of MR-ESC-AM32" class="toctree-checkbox" id="toctree-checkbox-30" name="toctree-checkbox-30" role="switch" type="checkbox"/><label for="toctree-checkbox-30"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/overview.html">Overview</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/getting-started/index.html">Getting Started</a><input aria-label="Toggle navigation of Getting Started" class="toctree-checkbox" id="toctree-checkbox-31" name="toctree-checkbox-31" role="switch" type="checkbox"/><label for="toctree-checkbox-31"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/getting-started/mr-esc-am32-mcxa133-quick-start.html">Deploy and Run Quick Start</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/user-manual/index.html">User Manual</a><input aria-label="Toggle navigation of User Manual" class="toctree-checkbox" id="toctree-checkbox-32" name="toctree-checkbox-32" role="switch" type="checkbox"/><label for="toctree-checkbox-32"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/user-manual/introduction.html">Introduction</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/user-manual/finding-resources.html">Finding platform resources</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/user-manual/getting-ready.html">Getting ready</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/user-manual/hardware.html">Getting to know the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/user-manual/board-components.html">Board components and connectors</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/user-manual/firmware-features.html">Firmware features</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/user-manual/installing-software-tools.html">Installing and configuring software tools</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/user-manual/configuring-the-hardware.html">Configuring the hardware</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/user-manual/abbreviations.html">Abbreviations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/user-manual/references.html">References</a></li>
+</ul>
+</li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/application-notes/index.html">Application Notes</a><input aria-label="Toggle navigation of Application Notes" class="toctree-checkbox" id="toctree-checkbox-33" name="toctree-checkbox-33" role="switch" type="checkbox"/><label for="toctree-checkbox-33"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/application-notes/hardware-overview/index.html">Hardware Architecture and Reference Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../platforms/mr-esc-am32-mcxa133/application-notes/input-protocols/index.html">Input Protocols and Telemetry</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div><div class="sidebar-download">
+  <a class="sidebar-download-link"
+     href="../../../nxp-robotics-sdk.pdf"
+     download>
+    <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+    <span>Download full documentation (PDF)</span>
+  </a>
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../../_sources/system/amr/amr-integration-guide/index.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="amr-integration-guide">
+<h1>AMR Integration Guide<a class="headerlink" href="#amr-integration-guide" title="Link to this heading">¶</a></h1>
+<p>NXP Robotics SDK v0.8.0</p>
+<p>The NXP Robotics SDK provides software, reference configurations, and
+documentation for building distributed robotics systems using NXP
+compute, real-time control, sensing, connectivity, and motor-control
+platforms.</p>
+<p>This guide presents the system-level architecture of an autonomous
+mobile robot (AMR) built with NXP Robotics SDK v0.8.0. It explains how
+the supported platforms work together, identifies the software and
+communication mechanisms used between them, and describes the
+end-to-end data paths validated for this release. Platform-specific
+hardware setup, software installation, flashing, and configuration
+procedures remain in the corresponding user manuals and application
+notes, and in the robotics-navigation repository.</p>
+<p>NXP Robotics SDK v0.8.0 is the first release that adds a navigation
+baseline for AMRs: ROS 2 Jazzy and a Nav2 navigation stack
+running on the MR-NavQ95, delivered with reference robot
+implementations.</p>
+<p>The <a class="reference external" href="https://github.com/nxp-robotics/robotics-navigation" rel="noreferer noopener" target="_blank">Navigation Stack</a> is a
+collection of ready-to-install modules for autonomous ROS 2 robots, with a manager to
+install and launch them. The reference robots of v0.8.0 are listed in Section 2.1.</p>
+<p>The AMR architecture in this guide is a reference
+integration baseline rather than a mandatory product architecture.
+Individual products may use a subset of the platforms or replace
+particular components according to their performance, safety, cost,
+size, and fault-containment requirements.</p>
+<p>Only configurations explicitly marked Supported have been enabled
+and validated within the stated v0.8.0 validation scope. Preview
+elements are available for evaluation but are not yet fully validated.
+Planned elements illustrate intended roadmap direction and are not part
+of the supported release.</p>
+<section id="how-to-read-this-document">
+<h2>How to read this document<a class="headerlink" href="#how-to-read-this-document" title="Link to this heading">¶</a></h2>
+<p>Status is shown consistently throughout, in both the tables and the
+diagrams:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Yes</p></td>
+<td><p>Supported — enabled and validated in v0.8.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>Preview</p></td>
+<td><p>Preview — available in v0.8.0 for evaluation, validation ongoing</p></td>
+</tr>
+<tr class="row-even"><td><p>Planned</p></td>
+<td><p>Planned — on the roadmap for a later release</p></td>
+</tr>
+<tr class="row-odd"><td><p>—</p></td>
+<td><p>Not applicable to this platform</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In the diagrams, solid boxes are available in v0.8.0 and dashed/dimmed
+boxes are planned.</p>
+</section>
+<section id="overview">
+<h2>1. Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>A typical NXP AMR is built from the same two cooperating software
+domains as other NXP robots, running across one or more boards:</p>
+<ul class="simple">
+<li><p>Compute domain (Linux / Application Processor) — the high-level
+“brain”: ROS 2, the Nav2 navigation stack (mapping, localization,
+planning, and control), sensor drivers, the camera and vision
+pipeline, on-device AI inference, and connectivity. This runs on the
+Cortex-A cores of the MR-NavQ95 (i.MX 95), optionally accelerated by
+an Ara240 vision-AI NPU module.</p></li>
+<li><p>Real-time domain (RTOS / firmware) — the deterministic “reflexes”:
+the robot base (wheel motor control and odometry) and the sensor and
+I/O nodes. The robot base controller is robot-specific; the
+MR-MCXN-T1 sensor/I-O nodes run Zephyr, and the Cortex-M7 core of the MR-NavQ95 is available for real-time services.</p></li>
+</ul>
+<p>The two domains are joined by a common, ROS 2-native communication
+fabric — ROS 2 over Zenoh on the Linux side, zenoh-pico on the
+microcontroller nodes, and RPMsg between the cores of the i.MX 95 —
+carried physically over 100BASE-T1 automotive Ethernet and the standard
+sensor and device buses (MIPI-CSI, USB, SPI, I2C, UART). The robot base
+receives velocity commands (<code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code>) and returns wheel odometry.</p>
+<a class="reference internal image-reference" href="../../../_images/fig1-software-domains.svg"><img loading="lazy" decoding="async" alt="The two software domains of an NXP AMR and how they connect" class="align-center" src="../../../_images/fig1-software-domains.svg" style="width: 820px;" />
+</a>
+<p>Figure 1 — The two software domains of an NXP AMR and how they connect.</p>
+</section>
+<section id="the-platforms-at-a-glance">
+<h2>2. The platforms at a glance<a class="headerlink" href="#the-platforms-at-a-glance" title="Link to this heading">¶</a></h2>
+<p>The following hardware platforms are used in the AMR reference
+architecture. The MR-NavQ95 is the robot computer; the other NXP
+platforms are real-time nodes on the 100BASE-T1 fabric. The robot base
+(chassis, motor drivers, and base controller) is robot-specific; v0.8.0
+supports the reference robots listed in Section 2.1. For board
+bring-up, flashing, and pin-level detail, follow the per-platform
+documentation in the SDK repository (robotics-docs).</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Platform</p></th>
+<th class="head"><p>Silicon</p></th>
+<th class="head"><p>Role in the system</p></th>
+<th class="head"><p>Domain(s)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MR-NavQ95</p></td>
+<td><p>i.MX 95 (A55, M7, and Neutron NPU)</p></td>
+<td><p>Robot computer — navigation, perception, AI, ROS 2, connectivity</p></td>
+<td><p>Compute and Real-time</p></td>
+</tr>
+<tr class="row-odd"><td><p>MR-MCXN-T1</p></td>
+<td><p>MCX N947 (Cortex-M33)</p></td>
+<td><p>Sensor and I/O node on 100BASE-T1 Ethernet (GNSS, optical flow, I/O, UWB shields)</p></td>
+<td><p>Real-time</p></td>
+</tr>
+<tr class="row-even"><td><p>Ara240 (add-on)</p></td>
+<td><p>Vision-AI NPU (M.2)</p></td>
+<td><p>Vision-AI accelerator for the MR-NavQ95</p></td>
+<td><p>Compute</p></td>
+</tr>
+<tr class="row-odd"><td><p>Robot base</p></td>
+<td><p>Robot-specific</p></td>
+<td><p>Wheel motor control, encoders, odometry; accepts <code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code></p></td>
+<td><p>Real-time</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p>Note: The Ara240 is an optional companion NPU module on the MR-NavQ95 M.2
+connector. The i.MX 95 on-SoC Neutron NPU provides AI inference on its own; the
+Ara240 adds headroom for heavier vision workloads. See the
+<a class="reference internal" href="../../../platforms/mr-navq95/application-notes/eiq-neutron-npu/index.html"><span class="std std-doc">eIQ Neutron NPU</span></a> and
+<a class="reference internal" href="../../../platforms/mr-navq95/application-notes/ara-240-dnpu/index.html"><span class="std std-doc">ARA-240 DNPU</span></a> Application Notes.</p>
+</div></blockquote>
+<section id="robots-supported-in-v0-8-0">
+<h3>2.1 Robots supported in v0.8.0<a class="headerlink" href="#robots-supported-in-v0-8-0" title="Link to this heading">¶</a></h3>
+<p>The Navigation Stack is the same for every robot, plus a
+small per-robot recipe (components, parameters, robot model, and launch
+files). Three robot implementations are provided in v0.8.0:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Robot</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head text-center"><p>Real hardware</p></th>
+<th class="head text-center"><p>Simulation</p></th>
+<th class="head"><p>Typical use</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Waveshare UGV Rover</p></td>
+<td><p>Differential-drive rover with 2D LiDAR</p></td>
+<td class="text-center"><p>Yes</p></td>
+<td class="text-center"><p>Yes (Gazebo)</p></td>
+<td><p>Reference AMR on real hardware and in simulation</p></td>
+</tr>
+<tr class="row-odd"><td><p>CogniPilot B3RB</p></td>
+<td><p>Ackermann-steered rover</p></td>
+<td class="text-center"><p>—</p></td>
+<td class="text-center"><p>Yes (Gazebo)</p></td>
+<td><p>Simulated Ackermann reference</p></td>
+</tr>
+<tr class="row-even"><td><p>Nav2 loopback</p></td>
+<td><p>Minimal Nav2 loopback simulator</p></td>
+<td class="text-center"><p>—</p></td>
+<td class="text-center"><p>Yes</p></td>
+<td><p>Quick start and framework check without sensors or a robot</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p>Note: The Navigation Stack (the robot catalog, the robot and component
+recipes, and the installer scripts) is delivered through the robotics-navigation
+repository, tagged and pinned to the SDK release baseline. Deployment from Git,
+APT packages, or local sources is supported. See the robotics-navigation
+documentation for installation and per-robot instructions; this guide does not
+repeat those steps.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="hardware-view">
+<h2>3. Hardware view<a class="headerlink" href="#hardware-view" title="Link to this heading">¶</a></h2>
+<p>At the hardware level, an NXP AMR is organized around the MR-NavQ95
+robot computer as the central compute hub, with navigation sensors
+(2D LiDAR, cameras, IMU) attached directly, sensor/I-O nodes
+distributed on automotive Ethernet, and a robot base that drives the
+wheel motors.</p>
+<a class="reference internal image-reference" href="../../../_images/fig2-hardware-topology.svg"><img loading="lazy" decoding="async" alt="AMR hardware topology (v0.8.0)" class="align-center" src="../../../_images/fig2-hardware-topology.svg" style="width: 820px;" />
+</a>
+<p>Figure 2 — AMR hardware topology (v0.8.0). The MR-NavQ95 hosts both the
+Compute (A55) and Real-time (M7) domains; sensor nodes share a
+100BASE-T1 Ethernet fabric; the robot base receives velocity commands from Nav2.
+Dashed boxes are planned.</p>
+<section id="interconnects">
+<h3>Interconnects<a class="headerlink" href="#interconnects" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Interconnect</p></th>
+<th class="head"><p>Where it is used</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>100BASE-T1 Ethernet (SJA1110 and TJA1103)</p></td>
+<td><p>Between MR-NavQ95 and MR-MCXN-T1 nodes</p></td>
+<td><p>The system data backbone; carries the Zenoh fabric between nodes. See the Ethernet Application Note.</p></td>
+</tr>
+<tr class="row-odd"><td><p>RPMsg</p></td>
+<td><p>Between the i.MX 95 A55 and M7 on the MR-NavQ95</p></td>
+<td><p>Inter-core messaging inside the robot computer.</p></td>
+</tr>
+<tr class="row-even"><td><p>MIPI-CSI</p></td>
+<td><p>Cameras → MR-NavQ95</p></td>
+<td><p>Camera capture into the vision pipeline. See the Camera Application Note.</p></td>
+</tr>
+<tr class="row-odd"><td><p>USB / UART</p></td>
+<td><p>2D LiDAR, depth camera, robot base controller</p></td>
+<td><p>Sensor and base-controller links; the exact interface depends on the device and the robot.</p></td>
+</tr>
+<tr class="row-even"><td><p>Serial / USB (robot-specific)</p></td>
+<td><p>MR-NavQ95 ↔ robot base controller</p></td>
+<td><p>Carries velocity commands (<code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code>) to the base and odometry / IMU data back (Waveshare UGV Rover reference).</p></td>
+</tr>
+<tr class="row-odd"><td><p>CAN / CAN-FD</p></td>
+<td><p>Robot base, auxiliary devices</p></td>
+<td><p>Field bus for motor controllers and peripherals where the robot uses it.</p></td>
+</tr>
+<tr class="row-even"><td><p>SPI / I2C / UART</p></td>
+<td><p>On-board sensors and peripherals</p></td>
+<td><p>Standard MCU sensor buses on the MR-MCXN-T1 shields.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Wi-Fi / Bluetooth / LTE</p></td>
+<td><p>MR-NavQ95</p></td>
+<td><p>Operator UI (RViz2), teleoperation, and fleet connectivity.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="software-layer-model">
+<h2>4. Software layer model<a class="headerlink" href="#software-layer-model" title="Link to this heading">¶</a></h2>
+<p>The NXP Robotics SDK is organized as a set of layered software building
+blocks spanning compute, communication, real-time control, and hardware
+platforms. For an AMR, the application software on the MR-NavQ95 is
+made of three groups: Navigation &amp; Localization (Nav2, SLAM, odometry),
+Perception &amp; AI (vision pipeline, eIQ inference, sensor-node topics), and Robot
+integration (robot recipes, base driver, simulation and visualization).
+These groups exchange information as ROS 2 topics and actions through
+the underlying communication infrastructure.</p>
+<a class="reference internal image-reference" href="../../../_images/fig3-software-layer-model.svg"><img loading="lazy" decoding="async" alt="The v0.8.0 AMR software layer model" class="align-center" src="../../../_images/fig3-software-layer-model.svg" style="width: 820px;" />
+</a>
+<p>Figure 3 — The v0.8.0 AMR software layer model.</p>
+<p>The layers, top to bottom:</p>
+<ul class="simple">
+<li><p>Robotics Applications — the Nav2 navigation sample (map, localize,
+navigate), the reference robots, and Vision AI applications.</p></li>
+<li><p>Application software (ROS 2 Jazzy) — Navigation &amp; Localization (Nav2
+planner, controller and behaviour-tree navigator, SLAM Toolbox, AMCL,
+odometry and EKF), Perception &amp; AI (vision pipeline nodes, eIQ AI,
+MR-MCXN-T1 sensor-node topics), and Robot integration (robot recipes and launch,
+base driver, Gazebo, RViz2).</p></li>
+<li><p>Middleware &amp; Communication — Zenoh (rmw_zenoh_cpp / zenoh-pico /
+zenohd), CDR / Micro-CDR serialization, inter-core RPMsg, TF2 and
+ROS 2 actions.</p></li>
+<li><p>Real-time OS &amp; BSP — Linux (A55, Ubuntu), Zephyr RTOS, and MCUboot
+secure boot.</p></li>
+<li><p>Sensors, Actuators &amp; Hardware — cameras (MIPI-CSI), 2D LiDAR, IMU and
+wheel encoders, GNSS, optical flow / UWB, wheel motors, 100BASE-T1 (SJA1110
+/ TJA1103) and CAN-FD.</p></li>
+</ul>
+<section id="navigation-stack">
+<h3>4.1 Navigation Stack<a class="headerlink" href="#navigation-stack" title="Link to this heading">¶</a></h3>
+<p>Figure 4 shows the Navigation Stack inside a running robot. It is
+the same for every robot; only the per-robot recipe (components,
+parameters, robot model, and launch files) changes. In simulation,
+Gazebo replaces the hardware drivers and devices, so the same Navigation Stack runs
+unchanged against a simulated robot.</p>
+<a class="reference internal image-reference" href="../../../_images/fig9-amr-autonomy-stack.svg"><img loading="lazy" decoding="async" alt="AMR Navigation Stack on the MR-NavQ95" class="align-center" src="../../../_images/fig9-amr-autonomy-stack.svg" style="width: 820px;" />
+</a>
+<p>Figure 4 — AMR Navigation Stack on the MR-NavQ95: applications, Nav2, world model,
+and hardware drivers, with the main ROS 2 topics and the per-robot recipe.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Level</p></th>
+<th class="head"><p>Components (v0.8.0)</p></th>
+<th class="head"><p>Main ROS 2 interfaces</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Applications</p></td>
+<td><p>RViz2 operator UI, NavigateToPose client, teleoperation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/goal_pose</span></code>, <code class="docutils literal notranslate"><span class="pre">NavigateToPose</span></code> action, <code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Navigation</p></td>
+<td><p>Nav2: BT navigator, planner (global costmap), controller (local costmap), behaviours (recovery), collision monitor (optional)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/plan</span></code>, <code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>World model</p></td>
+<td><p>Odometry (wheel odometry, EKF), mapping and localization (SLAM Toolbox, AMCL), perception, robot model and TF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/odom</span></code>, <code class="docutils literal notranslate"><span class="pre">/map</span></code>, <code class="docutils literal notranslate"><span class="pre">/tf</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Hardware</p></td>
+<td><p>Base driver, LiDAR driver, camera driver, IMU driver, sensor-node topics</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/scan</span></code>, <code class="docutils literal notranslate"><span class="pre">/image</span></code>, <code class="docutils literal notranslate"><span class="pre">/imu</span></code>, <code class="docutils literal notranslate"><span class="pre">/joint_states</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="the-communication-fabric">
+<h2>5. The communication fabric<a class="headerlink" href="#the-communication-fabric" title="Link to this heading">¶</a></h2>
+<p>The AMR uses the same communication fabric as other NXP robots.
+Distributed sensor and application data are exchanged through a
+Zenoh-based data plane, consisting of rmw_zenoh_cpp for ROS 2
+applications on the MR-NavQ95, zenohd as the local Zenoh router,
+and zenoh-pico on resource-constrained microcontroller nodes such as
+the MR-MCXN-T1. This enables supported
+MCU-generated data to be consumed by the navigation stack as standard
+ROS 2 topics without requiring a user-developed gateway application.
+Within the i.MX 95 device, communication between the Cortex-A55 and
+Cortex-M7 cores is provided through RPMsg.</p>
+<a class="reference internal image-reference" href="../../../_images/fig4-zenoh-fabric.svg"><img loading="lazy" decoding="async" alt="The Zenoh-based ROS 2 fabric" class="align-center" src="../../../_images/fig4-zenoh-fabric.svg" style="width: 820px;" />
+</a>
+<p>Figure 5 — The Zenoh-based ROS 2 fabric. A microcontroller node using zenoh-pico
+interoperates directly with ROS 2 on the MR-NavQ95 through zenohd and rmw_zenoh_cpp.</p>
+<blockquote>
+<div><p>Note: For the exact configuration and validation of the T1-node Zenoh link
+(static T1 IP, SJA-switch network fixes, zenoh client-mode setup, and
+verification with <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span></code>), see the
+<a class="reference internal" href="../../../platforms/mr-navq95/middleware/ros2/ros2-multinode.html"><span class="std std-doc">ROS 2 Multinode Communication guide</span></a>.
+This document does not repeat those steps.</p>
+</div></blockquote>
+</section>
+<section id="reference-architecture-amr">
+<h2>6. Reference architecture (AMR)<a class="headerlink" href="#reference-architecture-amr" title="Link to this heading">¶</a></h2>
+<p>The following reference architecture shows how the SDK components
+combine for an AMR. Solid boxes are available in v0.8.0; dashed/dimmed
+boxes are planned for a later release.</p>
+<p>The MR-NavQ95 hosts ROS 2, the Nav2 navigation stack, the sensor
+drivers, perception, AI, and connectivity on Linux (A55). Navigation
+sensors (2D LiDAR, cameras) attach directly to the MR-NavQ95; sensor
+nodes attach over 100BASE-T1 Ethernet. The robot base controller
+receives <code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code> commands and returns odometry. An operator sends
+navigation goals from RViz2 or drives the robot manually through
+teleoperation.</p>
+<a class="reference internal image-reference" href="../../../_images/fig5-amr-reference-architecture.svg"><img loading="lazy" decoding="async" alt="AMR reference architecture" class="align-center" src="../../../_images/fig5-amr-reference-architecture.svg" style="width: 820px;" />
+</a>
+<p>Figure 6 — AMR reference architecture. Solid = v0.8.0; dashed = planned.
+VSLAM, depth camera and 3D LiDAR, additional T1 nodes (radar, BMS), an NXP motion controller, mobile manipulation, and TSN/gPTP are on the
+roadmap.</p>
+<section id="flexible-robot-base">
+<h3>Flexible robot base<a class="headerlink" href="#flexible-robot-base" title="Link to this heading">¶</a></h3>
+<p>The navigation stack interacts with the robot base only through standard
+ROS 2 interfaces: velocity commands (<code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code>) go to the base, and
+odometry, IMU and joint-state data come back. An existing robot base
+controller can therefore be kept and integrated through its own driver
+node, as in the Waveshare UGV Rover reference. A dedicated NXP motion controller
+(wheel motor control, encoders, odometry) connected over the T1 fabric
+or CAN-FD is planned for a later release.</p>
+</section>
+<section id="amr-capability-matrix-v0-8-0">
+<h3>AMR capability matrix (v0.8.0)<a class="headerlink" href="#amr-capability-matrix-v0-8-0" title="Link to this heading">¶</a></h3>
+<p>The capability matrix maps each software-layer component to the platform
+that hosts it and its v0.8.0 status.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
+<th class="head"><p>Component</p></th>
+<th class="head"><p>Platform</p></th>
+<th class="head"><p>v0.8.0</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Applications</p></td>
+<td><p>Nav2 navigation sample (route planning and navigation with RViz2)</p></td>
+<td><p>MR-NavQ95</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>Reference robots: Waveshare UGV Rover (real + simulated), CogniPilot B3RB (simulated), Nav2 loopback</p></td>
+<td><p>MR-NavQ95, Gazebo</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p>Vision AI / eIQ</p></td>
+<td><p>MR-NavQ95 (+ Ara240)</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>Mobile manipulation</p></td>
+<td><p>MR-NavQ95</p></td>
+<td><p>Planned</p></td>
+</tr>
+<tr class="row-even"><td><p>Application SW – Navigation &amp; Localization</p></td>
+<td><p>ROS 2 (Jazzy), Nav2 (planner, controller, BT navigator, behaviours)</p></td>
+<td><p>MR-NavQ95</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>SLAM Toolbox, AMCL, odometry, EKF</p></td>
+<td><p>MR-NavQ95</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p>VSLAM (RealSense depth, learned features)</p></td>
+<td><p>MR-NavQ95</p></td>
+<td><p>Planned</p></td>
+</tr>
+<tr class="row-odd"><td><p>Application SW – Perception &amp; AI</p></td>
+<td><p>Vision pipeline nodes, eIQ inference</p></td>
+<td><p>MR-NavQ95 (+ Ara240)</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Application SW – Robot integration</p></td>
+<td><p>Robot catalog, robot / component recipes, installer (Git, APT, local sources)</p></td>
+<td><p>MR-NavQ95</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>Gazebo simulation, RViz2</p></td>
+<td><p>Host PC / MR-NavQ95</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>Middleware &amp; Communication</p></td>
+<td><p>Zenoh (rmw_zenoh_cpp / zenoh-pico / zenohd), CDR / Micro-CDR, RPMsg</p></td>
+<td><p>(all)</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td><p>TSN / gPTP</p></td>
+<td><p>MR-NavQ95, MR-MCXN-T1</p></td>
+<td><p>Planned</p></td>
+</tr>
+<tr class="row-even"><td><p>Real-time OS &amp; BSP</p></td>
+<td><p>Linux (Ubuntu), Zephyr, MCUboot</p></td>
+<td><p>MR-NavQ95, MR-MCXN-T1</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Services &amp; Drivers</p></td>
+<td><p>Camera (MIPI-CSI), Ethernet (SJA1110 and TJA1103), Wi-Fi / BT / LTE</p></td>
+<td><p>MR-NavQ95</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p>2D LiDAR, IMU and base drivers (per robot recipe)</p></td>
+<td><p>MR-NavQ95</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Hardware</p></td>
+<td><p>MR-NavQ95, MR-MCXN-T1, Ara240</p></td>
+<td><p>(all)</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td><p>Radar node, BMS node, NXP motion controller, Dual Ara240</p></td>
+<td><p>MR-NavQ95, T1 nodes</p></td>
+<td><p>Planned</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="end-to-end-data-flows">
+<h2>7. End-to-end data flows<a class="headerlink" href="#end-to-end-data-flows" title="Link to this heading">¶</a></h2>
+<p>This section describes the data flows that the SDK enables for AMRs in
+v0.8.0.</p>
+<section id="navigation">
+<h3>7.1 Navigation<a class="headerlink" href="#navigation" title="Link to this heading">¶</a></h3>
+<p>The navigation data flow runs entirely on the MR-NavQ95 A55, except for
+the robot base. The drivers publish LiDAR scans, IMU data and wheel
+odometry; odometry (optionally fused with the IMU in an EKF) provides
+the <code class="docutils literal notranslate"><span class="pre">odom</span> <span class="pre">→</span> <span class="pre">base_link</span></code> transform; SLAM Toolbox builds the map, or AMCL
+localizes the robot in an existing map, and provides the
+<code class="docutils literal notranslate"><span class="pre">map</span> <span class="pre">→</span> <span class="pre">odom</span></code> transform; Nav2 plans a path on the global costmap,
+follows it with the controller on the local costmap, and sends velocity
+commands to the robot base.</p>
+<a class="reference internal image-reference" href="../../../_images/fig10-navigation-dataflow.svg"><img loading="lazy" decoding="async" alt="AMR navigation data flow" class="align-center" src="../../../_images/fig10-navigation-dataflow.svg" style="width: 840px;" />
+</a>
+<p>Figure 7 — AMR navigation data flow, from sensors to the robot base.</p>
+<p>The following table records the navigation setups validated as of the
+current release.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setup variant</p></th>
+<th class="head"><p>Data path</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Waveshare UGV Rover — real robot</p></td>
+<td><p>LiDAR + odometry → SLAM / localization → Nav2 on MR-NavQ95 → <code class="docutils literal notranslate"><span class="pre">/cmd_vel</span></code> → Waveshare UGV Rover base; goals from RViz2</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Waveshare UGV Rover — Gazebo simulation</p></td>
+<td><p>Simulated world in Gazebo → same Navigation Stack → simulated base</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p>CogniPilot B3RB — Gazebo simulation</p></td>
+<td><p>Simulated Ackermann rover → same Navigation Stack</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p>Nav2 loopback</p></td>
+<td><p>Nav2 loopback simulator → Nav2 on MR-NavQ95 (no sensors, no robot)</p></td>
+<td><p>Yes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<div><p>Note: AMR bring-up and RViz2 navigation are part of the v0.8.0 system
+validation. Step-by-step instructions for installing the Navigation Stack,
+selecting a robot, and running the navigation sample are in the
+robotics-navigation repository.</p>
+</div></blockquote>
+</section>
+<section id="distributed-sensor-data-mr-mcxn-t1">
+<h3>7.2 Distributed sensor data (MR-MCXN-T1)<a class="headerlink" href="#distributed-sensor-data-mr-mcxn-t1" title="Link to this heading">¶</a></h3>
+<p>A sensor connected to an MR-MCXN-T1 node (optical flow, GNSS, the I/O
+expander, or UWB) is encoded as a message and
+published over the Zenoh fabric. On the MR-NavQ95 A55 it is consumed as
+a normal ROS 2 topic, for example by a localization node.</p>
+<a class="reference internal image-reference" href="../../../_images/fig6-distributed-sensor-dataflow.svg"><img loading="lazy" decoding="async" alt="Distributed sensor to ROS 2 data flow" class="align-center" src="../../../_images/fig6-distributed-sensor-dataflow.svg" style="width: 840px;" />
+</a>
+<p>Figure 8 — Distributed sensor to ROS 2 data flow.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Setup variant</p></th>
+<th class="head"><p>Data path</p></th>
+<th class="head text-center"><p>MR-MCXN-T1 OFLO (optical-flow shield)</p></th>
+<th class="head text-center"><p>MR-MCXN-T1 F9P / GNSS (F9P GNSS shield)</p></th>
+<th class="head text-center"><p>MR-MCXN-T1 IO (IO expander shield)</p></th>
+<th class="head text-center"><p>MR-MCXN-T1 UWB (SR250 UWB shield)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Routed Zenoh → ROS 2 (MR-NavQ95)</p></td>
+<td><p>T1 node → TCP client → Zenoh router (MR-NavQ95 Ubuntu / A55) → ROS 2 on A55 (<code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">list</span></code> / <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span></code>)</p></td>
+<td class="text-center"><p>✅</p></td>
+<td class="text-center"><p>✅</p></td>
+<td class="text-center"><p>✅</p></td>
+<td class="text-center"><p>Preview</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="camera-and-vision-ai">
+<h3>7.3 Camera and Vision AI<a class="headerlink" href="#camera-and-vision-ai" title="Link to this heading">¶</a></h3>
+<p>Two complementary views describe the Vision-AI data path. They serve
+different purposes:</p>
+<ul class="simple">
+<li><p>Conceptual view (Figure 9) — shows the logical stages (capture,
+inference, post-process) and where inference is offloaded (Neutron NPU
+or Ara240). Use it to understand the flow at a glance and to see the
+accelerator choice.</p></li>
+<li><p>Concrete pipeline view (Figure 10) — shows an actual GStreamer /
+NNStreamer pipeline on the i.MX 95, mapping each processing function
+to the specific hardware accelerator that executes it. It can be used
+as a template when building or profiling a real pipeline.</p></li>
+</ul>
+<a class="reference internal image-reference" href="../../../_images/fig7-camera-vision-ai-conceptual.svg"><img loading="lazy" decoding="async" alt="Conceptual camera-to-Vision-AI data flow" class="align-center" src="../../../_images/fig7-camera-vision-ai-conceptual.svg" style="width: 840px;" />
+</a>
+<p>Figure 9 — Conceptual camera-to-Vision-AI data flow. Models run on the Neutron
+NPU or the Ara240 module. See the eIQ Neutron NPU and ARA-240 DNPU Application
+Notes.</p>
+<p>Figure 10 shows an example pipeline for an object-detection model. Camera
+frames are captured with libcamerasrc, corrected and rotated, then split
+into an inference branch (downscale → tensor conversion → model
+inference on the NPU → tensor sink → user post-processing) and a display
+branch (colour conversion → overlay → display). Each block is annotated
+with the i.MX 95 hardware accelerator that runs it (3D GPU, DPU, or
+NPU); the AI model itself is generic and can be replaced with any
+supported detector.</p>
+<a class="reference internal image-reference" href="../../../_images/fig8-vision-ai-pipeline.svg"><img loading="lazy" decoding="async" alt="Example Vision-AI pipeline on the i.MX 95 (GStreamer + NNStreamer)" class="align-center" src="../../../_images/fig8-vision-ai-pipeline.svg" style="width: 820px;" />
+</a>
+<p>Figure 10 — Example Vision-AI pipeline on the i.MX 95 (GStreamer + NNStreamer).
+Processing functions are mapped to the specific hardware accelerators; the AI
+model name is generic.</p>
+<blockquote>
+<div><p>Note: For building and running the camera and Vision-AI pipeline (drivers,
+models, and the eIQ / Neutron and Ara240 runtimes), see the
+<a class="reference internal" href="../../../platforms/mr-navq95/application-notes/camera/index.html"><span class="std std-doc">Camera</span></a>,
+<a class="reference internal" href="../../../platforms/mr-navq95/application-notes/eiq-neutron-npu/index.html"><span class="std std-doc">eIQ Neutron NPU</span></a>, and
+<a class="reference internal" href="../../../platforms/mr-navq95/application-notes/ara-240-dnpu/index.html"><span class="std std-doc">ARA-240 DNPU</span></a> Application
+Notes in the SDK documentation. This document does not duplicate that content.</p>
+</div></blockquote>
+</section>
+</section>
+<section id="roadmap-direction">
+<h2>8. Roadmap direction<a class="headerlink" href="#roadmap-direction" title="Link to this heading">¶</a></h2>
+<p>The following items extend the AMR architecture in later releases. They
+are shown as planned elements in the diagrams and are not part of the
+v0.8.0 validated scope:</p>
+<ul class="simple">
+<li><p>Visual SLAM — RealSense-based VSLAM first, then learned features
+accelerated on the Neutron NPU and the Ara240.</p></li>
+<li><p>UWB navigation — UWB ranging from the MR-MCXN-T1 UWB shield fused with
+odometry for positioning, docking, and follow-me.</p></li>
+<li><p>NXP motion controller — wheel motor control, encoders, and odometry
+on an NXP MCU, connected over CAN-FD or the T1 fabric.</p></li>
+<li><p>Mobile manipulation — an arm and gripper on the AMR base.</p></li>
+<li><p>Deterministic networking — TSN and gPTP time synchronization on the
+T1 fabric.</p></li>
+</ul>
+</section>
+<section id="abbreviations">
+<h2>Abbreviations<a class="headerlink" href="#abbreviations" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Acronym</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AMCL</p></td>
+<td><p>Adaptive Monte Carlo Localization</p></td>
+</tr>
+<tr class="row-odd"><td><p>AMR</p></td>
+<td><p>Autonomous mobile robot</p></td>
+</tr>
+<tr class="row-even"><td><p>BT</p></td>
+<td><p>Behavior tree</p></td>
+</tr>
+<tr class="row-odd"><td><p>CAN</p></td>
+<td><p>Controller Area Network</p></td>
+</tr>
+<tr class="row-even"><td><p>DNPU</p></td>
+<td><p>Discrete neural processing unit</p></td>
+</tr>
+<tr class="row-odd"><td><p>EKF</p></td>
+<td><p>Extended Kalman filter</p></td>
+</tr>
+<tr class="row-even"><td><p>LiDAR</p></td>
+<td><p>Light detection and ranging</p></td>
+</tr>
+<tr class="row-odd"><td><p>MIPI-CSI</p></td>
+<td><p>Mobile Industry Processor Interface Camera Serial Interface</p></td>
+</tr>
+<tr class="row-even"><td><p>NPU</p></td>
+<td><p>Neural processing unit</p></td>
+</tr>
+<tr class="row-odd"><td><p>RPMsg</p></td>
+<td><p>Remote Processor Messaging</p></td>
+</tr>
+<tr class="row-even"><td><p>ROS 2</p></td>
+<td><p>Robot Operating System 2</p></td>
+</tr>
+<tr class="row-odd"><td><p>RTOS</p></td>
+<td><p>Real-time operating system</p></td>
+</tr>
+<tr class="row-even"><td><p>SDK</p></td>
+<td><p>Software development kit</p></td>
+</tr>
+<tr class="row-odd"><td><p>SLAM</p></td>
+<td><p>Simultaneous localization and mapping</p></td>
+</tr>
+<tr class="row-even"><td><p>TSN</p></td>
+<td><p>Time-Sensitive Networking</p></td>
+</tr>
+<tr class="row-odd"><td><p>UWB</p></td>
+<td><p>Ultra-wideband</p></td>
+</tr>
+<tr class="row-even"><td><p>VSLAM</p></td>
+<td><p>Visual SLAM</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/hardware-overview/index.html"><span class="std std-doc">MR-NavQ95 Hardware Architecture and Reference Design</span></a></p></li>
+<li><p><a class="reference internal" href="../../../platforms/mr-mcxn-t1/application-notes/hardware-overview/index.html"><span class="std std-doc">MR-MCXN-T1 Hardware Architecture and Reference Design</span></a></p></li>
+<li><p><a class="reference internal" href="../../../platforms/mr-navq95/middleware/ros2/ros2-setup.html"><span class="std std-doc">ROS 2 Setup</span></a></p></li>
+<li><p><a class="reference internal" href="../../../platforms/mr-navq95/middleware/ros2/ros2-multinode.html"><span class="std std-doc">ROS 2 Multinode Communication</span></a></p></li>
+<li><p><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/camera/index.html"><span class="std std-doc">Camera Application Note</span></a></p></li>
+<li><p><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/ethernet/index.html"><span class="std std-doc">Automotive Ethernet Application Note</span></a></p></li>
+<li><p><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/eiq-neutron-npu/index.html"><span class="std std-doc">eIQ Neutron NPU Application Note</span></a></p></li>
+<li><p><a class="reference internal" href="../../../platforms/mr-navq95/application-notes/ara-240-dnpu/index.html"><span class="std std-doc">ARA-240 DNPU Application Note</span></a></p></li>
+<li><p><a class="reference internal" href="../../../platforms/mr-mcxn-t1/application-notes/zenoh/overview/index.html"><span class="std std-doc">MR-MCXN-T1 Zenoh communication overview</span></a></p></li>
+<li><p><a class="reference external" href="https://docs.nav2.org/" rel="noreferer noopener" target="_blank">Nav2 documentation</a></p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+<div class="related-pages">
+  <a class="next-page" href="../../../release-notes/nxp-robotics-sdk-release-notes.html">
+    <div class="page-info">
+      <div class="context"><span>Next</span></div>
+      <div class="title">NXP Robotics SDK — Release Notes</div>
+    </div>
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+  </a>
+  <a class="prev-page" href="../index.html">
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+    <div class="page-info">
+      <div class="context"><span>Previous</span></div>
+      
+      <div class="title">AMR</div>
+      
+    </div>
+  </a>
+</div>
+<div class="bottom-of-page">
+  <div class="left-details">
+    <div class="copyright">Copyright 2026 NXP</div>
+    Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+    
+    <a href="https://github.com/pradyunsg/furo">Furo</a>
+    
+  </div>
+  <div class="right-details">
+  </div>
+</div>
+
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">AMR Integration Guide</a><ul>
+<li><a class="reference internal" href="#how-to-read-this-document">How to read this document</a></li>
+<li><a class="reference internal" href="#overview">1. Overview</a></li>
+<li><a class="reference internal" href="#the-platforms-at-a-glance">2. The platforms at a glance</a><ul>
+<li><a class="reference internal" href="#robots-supported-in-v0-8-0">2.1 Robots supported in v0.8.0</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#hardware-view">3. Hardware view</a><ul>
+<li><a class="reference internal" href="#interconnects">Interconnects</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#software-layer-model">4. Software layer model</a><ul>
+<li><a class="reference internal" href="#navigation-stack">4.1 Navigation Stack</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#the-communication-fabric">5. The communication fabric</a></li>
+<li><a class="reference internal" href="#reference-architecture-amr">6. Reference architecture (AMR)</a><ul>
+<li><a class="reference internal" href="#flexible-robot-base">Flexible robot base</a></li>
+<li><a class="reference internal" href="#amr-capability-matrix-v0-8-0">AMR capability matrix (v0.8.0)</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#end-to-end-data-flows">7. End-to-end data flows</a><ul>
+<li><a class="reference internal" href="#navigation">7.1 Navigation</a></li>
+<li><a class="reference internal" href="#distributed-sensor-data-mr-mcxn-t1">7.2 Distributed sensor data (MR-MCXN-T1)</a></li>
+<li><a class="reference internal" href="#camera-and-vision-ai">7.3 Camera and Vision AI</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#roadmap-direction">8. Roadmap direction</a></li>
+<li><a class="reference internal" href="#abbreviations">Abbreviations</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/documentation_options.js?v=486e5634"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=f281be69"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script src="../../../_static/pinout-hover.js?v=f98146ba"></script>
+    <script src="../../../_static/wide-toggle.js?v=4ea41619"></script>
+    </body>
+</html>

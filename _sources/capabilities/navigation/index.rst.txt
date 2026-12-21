@@ -1,0 +1,13 @@
+Navigation
+==========
+
+Enables robots to autonomously perceive their environment, localize themselves and navigate.
+
+Navigation is delivered through the `Navigation Stack <https://github.com/nxp-robotics/robotics-navigation>`_,
+a collection of ready-to-install modules for autonomous ROS 2 robots, with a manager to
+install and launch them.
+
+.. toctree::
+   :maxdepth: 1
+
+   VSLAM <vslam>
